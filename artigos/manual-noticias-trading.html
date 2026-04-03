@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de Notícias — Impacto, Como Tirar Partido, Dicas & Tools (PT-PT) — Confluência</title>
+  <meta name="description" content="> **Objetivo**: guia prático para navegar **notícias económicas**: o que mexem, como operar, e ferramentas para automatizar o teu “briefing” diário. >...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Manual de Notícias — Impacto, Como Tirar Partido, Dicas & Tools (PT-PT)">
+  <meta property="og:description" content="> **Objetivo**: guia prático para navegar **notícias económicas**: o que mexem, como operar, e ferramentas para automatizar o teu “briefing” diário. >...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/manual-noticias-trading.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manual de Notícias — Impacto, Como Tirar Partido, Dicas & Tools (PT-PT)">
+  <meta name="twitter:description" content="> **Objetivo**: guia prático para navegar **notícias económicas**: o que mexem, como operar, e ferramentas para automatizar o teu “briefing” diário. >...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/manual-noticias-trading.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Manual de Notícias — Impacto, Como Tirar Partido, Dicas & Tools (PT-PT)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Manual de Notícias — Impacto, Como Tirar Partido, Dicas & Tools (PT-PT)</h1>
+    <p class="article-excerpt-lead">> **Objetivo**: guia prático para navegar **notícias económicas**: o que mexem, como operar, e ferramentas para automatizar o teu “briefing” diário. >...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">5 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Manual de Notícias — Impacto, Como Tirar Partido, Dicas & Tools (PT-PT)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Manual de Notícias — Impacto, Como Tirar Partido, Dicas &amp; Tools (PT-PT)</h1>
+<blockquote>
+<p><strong>Objetivo</strong>: guia prático para navegar <strong>notícias económicas</strong>: o que mexem, como operar, e ferramentas para automatizar o teu “briefing” diário.<br />
+<strong>Fuso</strong>: Europa/Lisboa. Usa sempre calendário atualizado do dia.</p>
+</blockquote>
+<hr />
+<h2>1) Calendário essencial (o que interessa mesmo)</h2>
+<blockquote>
+<p>Horas típicas em Lisboa; <strong>confirma sempre</strong> no calendário económico.</p>
+</blockquote>
+<ul>
+<li>
+<p><strong>Inflação (CPI/PPI, Core CPI)</strong> — EUA 13:30; UE 10:00–11:00<br />
+<strong>Impacto</strong>: USD, Ouro, Índices.<br />
+<strong>Leitura</strong>: inflação ↑ ⇒ expectativas de juros ↑ ⇒ USD↑, bolsas↓, ouro↓ (<em>cuidado com risk-off</em>).</p>
+</li>
+<li>
+<p><strong>Emprego EUA (NFP + Desemprego + AHE)</strong> — Sexta 13:30 (1.ª do mês)<br />
+<strong>Impacto</strong>: USD, Ouro, Índices; rendimentos de treasuries.<br />
+<strong>Leitura</strong>: NFP forte ⇒ USD↑; efeito nas bolsas depende da narrativa “juros vs. crescimento”.</p>
+</li>
+<li>
+<p><strong>PMIs / ISM (manufatura/serviços)</strong> — EUA 14:45/15:00; UE de manhã<br />
+<strong>Impacto</strong>: EUR/GBP, Índices. <strong>Linha de 50</strong> = expansão/contração.</p>
+</li>
+<li>
+<p><strong>Vendas a Retalho (Retail Sales)</strong> — EUA 13:30<br />
+<strong>Impacto</strong>: USD, tech/consumo. Consumo forte sustenta crescimento/juros.</p>
+</li>
+<li>
+<p><strong>Política Monetária (FOMC/ECB/BoE/BoJ)</strong> — statement + conferência<br />
+<strong>Impacto</strong>: moeda local + risco global.<br />
+<strong>Leitura</strong>: <em>hawkish</em> ⇒ moeda↑, bolsas↓; <em>dovish</em> ⇒ moeda↓, bolsas↑. “Dot plot/guidance” conta mais que a taxa em si.</p>
+</li>
+<li>
+<p><strong>Taxa de Juro (surpresa)</strong> — decisões fora do consenso mexem muito a moeda/índices locais.</p>
+</li>
+<li>
+<p><strong>PIB (GDP)</strong> — trimestral<br />
+<strong>Impacto</strong>: menos imediato, mas redefine a narrativa macro.</p>
+</li>
+<li>
+<p><strong>Balança Comercial / Conta Corrente</strong> — sensível em JPY, CNY e exportadores.</p>
+</li>
+<li>
+<p><strong>EIA Crude Oil Report (Quartas 15:30)</strong><br />
+<strong>Impacto</strong>: WTI/Brent, CAD, NOK. <strong>Inventários</strong>: ↓ ⇒ WTI↑; ↑ ⇒ WTI↓ (surpresa vs. consenso).</p>
+</li>
+<li>
+<p><strong>OPEP+ (comunicados/decisões)</strong> — direção do WTI/Brent e equities de energia.</p>
+</li>
+<li>
+<p><strong>Sentimento (Michigan 15:00, ZEW/IFO manhã UE)</strong> — reforçam narrativa de crescimento/consumo.</p>
+</li>
+<li>
+<p><strong>China (PMIs, Crédito, Fixing CNY)</strong> — noite/madrugada<br />
+<strong>Impacto</strong>: sentimento global, metais, AUD/NZD.</p>
+</li>
+</ul>
+<hr />
+<h2>2) Quem mexe o quê — Atalhos por ativo</h2>
+<ul>
+<li>
+<p><strong>Forex majors (EURUSD, GBPUSD, USDJPY)</strong><br />
+<strong>Drivers</strong>: NFP, CPI, bancos centrais, PMIs/ISM.<br />
+<strong>Sessões</strong>: Londres <strong>08:00–11:00</strong>; Overlap <strong>13:30–16:00</strong>.</p>
+</li>
+<li>
+<p><strong>XAUUSD (Ouro)</strong><br />
+<strong>Drivers</strong>: CPI, NFP, FOMC; <em>risk-off/geopolítica</em>.<br />
+<strong>Leituras</strong>: DXY e yields 10Y; atenção a reversões em V.</p>
+</li>
+<li>
+<p><strong>Índices (GER40, US500, NAS100)</strong><br />
+<strong>Drivers</strong>: CPI, NFP, FOMC, ISM Serviços, Retail Sales, <strong>earnings</strong> (tech).<br />
+<strong>Aberturas</strong>: 08:00 GER40; 14:30 EUA (alta vol. 30–60 min).</p>
+</li>
+<li>
+<p><strong>Petróleo (WTI/Brent)</strong><br />
+<strong>Drivers</strong>: EIA (4.ª 15:30), OPEP+, geopolítica, PMIs (procura).</p>
+</li>
+<li>
+<p><strong>Cripto (BTC/ETH)</strong><br />
+<strong>Drivers</strong>: liquidez global (FOMC/CPI), ETFs/flows; fds = liquidez fina ⇒ <em>wicks</em>.</p>
+</li>
+</ul>
+<hr />
+<h2>3) Quando usar — Janelas de sessão (Lisboa)</h2>
+<ul>
+<li><strong>Ásia</strong> ~23:00–07:00 — menor vol.; bom p/ <strong>ranges</strong> (pares JPY).  </li>
+<li><strong>Londres</strong> <strong>08:00–11:00</strong> — <em>sweet spot</em> p/ Forex/GER40 (M5/M15 + âncora H1).  </li>
+<li><strong>Overlap Londres–NY</strong> <strong>13:30–16:00</strong> — pico de movimento: XAU, NAS100/US500, EURUSD.  </li>
+<li><strong>Fim NY</strong> <strong>20:00–21:30</strong> — <em>fade moves</em> e <em>mean reversion</em>.  </li>
+<li><strong>Cripto</strong> 24/7 — picos Dom <strong>23:00–02:00</strong> e 2.ª/6.ª <strong>12:00–18:00</strong>.</li>
+</ul>
+<hr />
+<h2>4) Playbooks para tirar partido</h2>
+<h3>A) Breakout de consenso (dados fortes/fracos vs. esperado)</h3>
+<ul>
+<li><strong>Preparação</strong>: marca <em>range</em> pré-evento em <strong>M5/M15</strong> + zonas <strong>H1</strong>.  </li>
+<li><strong>Execução</strong>:<br />
+  1) Evita clicar nos 1.ºs segundos (slippage/spread).<br />
+  2) Espera <strong>fecho M1–M5</strong> a favor do impulso.<br />
+  3) Entra no <strong>retest ao range</strong> ou <strong>EMA9/21</strong>, SL atrás do range.  </li>
+<li><strong>Gestão</strong>: TP <strong>1:2–1:3</strong>; deixa <em>runner</em> até nível <strong>H1/H4</strong>.</li>
+</ul>
+<h3>B) Fade de exagero (spike → mean reversion)</h3>
+<ul>
+<li><strong>Sinais</strong>: pavio muito grande na vela de notícia + RSI/Stoch divergente + regresso às <strong>BB</strong>.  </li>
+<li><strong>Execução</strong>: parcial; SL curto fora do spike; alvo curto <strong>1:1–1:1.5</strong> (setup agressivo).</li>
+</ul>
+<h3>C) Ouro em CPI/FOMC (impulso + FVG retest)</h3>
+<ul>
+<li><strong>Âncora</strong> <strong>H1/H4</strong>; <strong>FVGs</strong> marcadas em <strong>M5</strong>.  </li>
+<li><strong>Trigger</strong>: reteste da <strong>FVG</strong> a favor do 1.º impulso validado; <strong>SL 2.0–2.5×ATR(M5)</strong>.</li>
+</ul>
+<h3>D) Abertura de Índices (com/sem notícia)</h3>
+<ul>
+<li><strong>OR 30’ em M5</strong>.  </li>
+<li><strong>Pró-tendência</strong>: <em>OR Break + Pullback</em>. <strong>Misto</strong>: joga em range até clarificar.</li>
+</ul>
+<h3>E) EIA no WTI</h3>
+<ul>
+<li>Espera <strong>1–3 velas</strong> pós-15:30; confirma <strong>BB squeeze → expansion</strong>; usa <strong>ATR</strong> p/ stops.</li>
+</ul>
+<hr />
+<h2>5) Regras de ouro</h2>
+<ul>
+<li><strong>RRR ≥ 1:2.5</strong> — se não dá, não forces o trade.  </li>
+<li><strong>Reduz tamanho</strong> antes do evento; <strong>aumenta</strong> só após confirmação.  </li>
+<li><strong>Evita mercado</strong> nos 1.ºs segundos (spread/slippage); prefere <strong>limit</strong> no reteste.  </li>
+<li><strong>Calendário manda</strong>: evita grandes exposições 5–10 min <strong>antes</strong> de CPI/NFP/FOMC.  </li>
+<li><strong>Um setup, um motivo</strong>: notícia + nível técnico + trigger → sem “achismo”.  </li>
+<li><strong>Journal</strong>: regista <em>surpresa vs. consenso</em> e reação por ativo ⇒ constrói o teu <em>edge</em>.  </li>
+<li><strong>2 perdas seguidas na notícia?</strong> Pára nesse dia (modo sobrevivência).</li>
+</ul>
+<hr />
+<h2>6) TF ↔ Ativos (atalho visual)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">TF</th>
+<th style="text-align: left;">Forex Majors</th>
+<th style="text-align: left;">Ouro (XAU)</th>
+<th style="text-align: left;">Índices (GER40/US500/NAS)</th>
+<th style="text-align: left;">Cripto (BTC/ETH)</th>
+<th style="text-align: left;">Petróleo (WTI/Brent)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>M1</strong></td>
+<td style="text-align: left;">Só notícia/scalp</td>
+<td style="text-align: left;">Ruído alto</td>
+<td style="text-align: left;">Abertura 30’</td>
+<td style="text-align: left;">Pouco útil</td>
+<td style="text-align: left;">Micro-scalp</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>M5</strong></td>
+<td style="text-align: left;">Intraday ativo</td>
+<td style="text-align: left;">Impulsos NY</td>
+<td style="text-align: left;">1.ª hora sessão</td>
+<td style="text-align: left;">Alts voláteis</td>
+<td style="text-align: left;">Inventários/EIA</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>M15</strong></td>
+<td style="text-align: left;">TF decisão intraday</td>
+<td style="text-align: left;">Retestes H1/H4</td>
+<td style="text-align: left;">Breakouts controlados</td>
+<td style="text-align: left;">BTC/ETH limpo</td>
+<td style="text-align: left;">Swings curtos</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>M30</strong></td>
+<td style="text-align: left;">Gestão/confirmar</td>
+<td style="text-align: left;">Momentum pós-notícia</td>
+<td style="text-align: left;">Range → Trend</td>
+<td style="text-align: left;">Setups calmos</td>
+<td style="text-align: left;">Gestão risco</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>H1</strong></td>
+<td style="text-align: left;">Âncora intraday</td>
+<td style="text-align: left;">Âncora ouro</td>
+<td style="text-align: left;">Âncora intraday</td>
+<td style="text-align: left;">Âncora cripto</td>
+<td style="text-align: left;">Âncora intraday</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>H4</strong></td>
+<td style="text-align: left;">Swing 2–5 dias</td>
+<td style="text-align: left;">Swing principal</td>
+<td style="text-align: left;">Swing principal</td>
+<td style="text-align: left;">Swing core</td>
+<td style="text-align: left;">Swing core</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>D1</strong></td>
+<td style="text-align: left;">Macro swing</td>
+<td style="text-align: left;">Macro níveis</td>
+<td style="text-align: left;">Macro bull/bear</td>
+<td style="text-align: left;">Macro trend</td>
+<td style="text-align: left;">Macro trend</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7) Tools &amp; automação</h2>
+<ul>
+<li><strong>Calendário económico</strong>: TradingEconomics, ForexFactory, Investing (filtro “High impact”).  </li>
+<li><strong>Probabilidades de juros</strong>: <strong>CME FedWatch</strong> (EUA).  </li>
+<li><strong>Energia</strong>: <strong>EIA Weekly Petroleum Status</strong>, comunicados <strong>OPEP+</strong>.  </li>
+<li><strong>Sentimento/posicionamento</strong>: <strong>CFTC COT</strong> (semanal), índices <em>fear &amp; greed</em>.  </li>
+<li><strong>Fluxo/volatilidade</strong>: <em>Depth of Market</em> do broker, <em>vol dashboards</em>.  </li>
+<li><strong>Automação (DIY)</strong>:  </li>
+<li><strong>Google Apps Script</strong>: ler calendário (RSS/CSV) → enviar <em>briefing</em> às <strong>07:30</strong> e <strong>13:00</strong>.  </li>
+<li><strong>TradingView</strong>: alertas em zonas <strong>H1/H4</strong> marcadas na véspera; tags por tipo de notícia.  </li>
+<li><strong>Planilha/Jornal</strong>: coluna para <em>consenso</em>, <em>surpresa</em>, <em>direção 5m/15m</em>, <em>resultado</em>.</li>
+</ul>
+<hr />
+<h2>8) “Macros de bolso” (memória rápida)</h2>
+<ul>
+<li><strong>CPI/NFP/FOMC</strong>: mexem <strong>USD, Ouro, Índices</strong> → usa combo <strong>H1 âncora → M15 estrutura → M5 trigger</strong>.  </li>
+<li><strong>PMIs/ISM</strong>: confirmam narrativa do mês → bom p/ <strong>add-ons</strong> em tendência.  </li>
+<li><strong>EIA/OPEP+</strong>: mexem <strong>WTI/Brent</strong> → espera 1–3 velas; procura <strong>expansion → retest</strong>.  </li>
+<li><strong>Europa (CPI/PMIs/ECB)</strong>: mexem <strong>EUR/GER40</strong> de manhã <strong>08:00–11:00</strong>.</li>
+</ul>
+<hr />
+<h3>Aviso</h3>
+<p>Este manual é prático e opinativo. <strong>Não é conselho financeiro</strong>. Usa gestão de risco e validação própria.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Manual de Notícias — Impacto, Como Tirar Partido, Dicas & Tools (PT-PT)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

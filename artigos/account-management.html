@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Management — Physical & Mental Playbook (PT‑PT) — Confluência</title>
+  <meta name="description" content="**Ferramentas, dicas, gestão de risco, tipos de conta, tamanhos de posição, WR/RRR, exemplos práticos** > Objetivo: um guia prático e accionável para...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Account Management — Physical & Mental Playbook (PT‑PT)">
+  <meta property="og:description" content="**Ferramentas, dicas, gestão de risco, tipos de conta, tamanhos de posição, WR/RRR, exemplos práticos** > Objetivo: um guia prático e accionável para...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/account-management.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Account Management — Physical & Mental Playbook (PT‑PT)">
+  <meta name="twitter:description" content="**Ferramentas, dicas, gestão de risco, tipos de conta, tamanhos de posição, WR/RRR, exemplos práticos** > Objetivo: um guia prático e accionável para...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/account-management.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Account Management — Physical & Mental Playbook (PT‑PT)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Account Management — Physical & Mental Playbook (PT‑PT)</h1>
+    <p class="article-excerpt-lead">**Ferramentas, dicas, gestão de risco, tipos de conta, tamanhos de posição, WR/RRR, exemplos práticos** > Objetivo: um guia prático e accionável para...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">7 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Account Management — Physical & Mental Playbook (PT‑PT)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Account Management — Physical &amp; Mental Playbook (PT‑PT)</h1>
+<p><strong>Ferramentas, dicas, gestão de risco, tipos de conta, tamanhos de posição, WR/RRR, exemplos práticos</strong></p>
+<blockquote>
+<p>Objetivo: um guia prático e accionável para <strong>proteger a banca</strong>, <strong>maximizar longevidade</strong> e <strong>manter clareza mental</strong>. Inclui fórmulas de <em>position sizing</em>, tabelas de risco, exemplos multi‑ativos e <em>checklists</em> diários.</p>
+</blockquote>
+<hr />
+<h2>1) Fundamentos (as 6 leis)</h2>
+<ol>
+<li><strong>Risco fixo por trade</strong> (ex.: 0,5%–1,0% intraday; 1%–2% swing; <strong>máx. diário</strong> 2%–3%).  </li>
+<li><strong>RRR mínimo</strong> (ex.: ≥ <strong>1:2.5</strong>). Sem isso, <strong>não entras</strong>.  </li>
+<li><strong>Nº máx. de perdas seguidas</strong> por dia (ex.: <strong>2</strong>). Depois, parar.  </li>
+<li><strong>Tamanho variável por volatilidade</strong> (ATR, range). Podes reduzir 30–50% em dias de dados (CPI/NFP/EIA).  </li>
+<li><strong>Plano antes do clique</strong> (nível, trigger, SL, TPs, parcial).  </li>
+<li><strong>Jornal</strong> com métricas (WR, RRR, Expectância, Drawdown, Regime).</li>
+</ol>
+<hr />
+<h2>2) Física &amp; Mental — higiene do trader</h2>
+<ul>
+<li><strong>Sono</strong> 7–8h; <strong>hora de corte</strong> (ex.: 22:30) e evitar ecrãs 60 min antes.  </li>
+<li><strong>Respiração/Ritmo</strong>: 3–5 min <em>box breathing</em> antes de sessões; HRV↑ → reatividade↓.  </li>
+<li><strong>Nutrição</strong> pré‑sessão leve (hidratação + snack sal/eletrólitos); sem picos glicémicos.  </li>
+<li><strong>Ambiente</strong>: secretária limpa, iluminação neutra, lista de janelas mínima.  </li>
+<li><strong>Regra das 3 pausas</strong>: mini‑pausas 5 min a cada 60–90 min (olhos, costas).  </li>
+<li><strong>Psicologia prática</strong>:  </li>
+<li><strong>Registo de gatilhos</strong> (vingança, FOMO, medo de perder lucro).  </li>
+<li><strong>Ritual de fecho</strong>: snapshot dos gráficos + notas (o que correu bem/mal + 1 ajuste).  </li>
+<li><strong>Dia vermelho</strong>: reduzir risco para <strong>metade</strong> no dia seguinte; voltar ao normal após 2 dias verdes.</li>
+</ul>
+<hr />
+<h2>3) Tipos de conta (e implicações)</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Vantagens</th>
+<th>Riscos/Notas</th>
+<th>Adequado para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Retail CFD/FX</strong></td>
+<td>Alavancagem flexível, baixo capital inicial</td>
+<td><em>Over‑leverage</em>, swaps, execução variável</td>
+<td>Intraday/swing disciplinado</td>
+</tr>
+<tr>
+<td><strong>Futuros</strong> (mini/micro)</td>
+<td>Padronizado, volume real, custos claros</td>
+<td>Tamanho de tick fixo; margem; chamadas</td>
+<td>Intraday/swing em índices/commodities</td>
+</tr>
+<tr>
+<td><strong>Spot Cripto</strong></td>
+<td>24/7, sem <em>overnight</em></td>
+<td><em>Gaps</em> em notícias; liquidez variável</td>
+<td>Swing/posicional</td>
+</tr>
+<tr>
+<td><strong>Prop Firms</strong></td>
+<td>Capital maior, partilha de lucros</td>
+<td>Regras rígidas (DD diário/overall)</td>
+<td>Estratégias com baixo DD e consistência</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota</strong>: Revisa <strong>especificações de contrato</strong> (tick, valor do ponto, margem) do teu broker/plataforma antes de calcular tamanhos.</p>
+</blockquote>
+<hr />
+<h2>4) Matemática essencial — Risco, Tamanho, Expectância</h2>
+<ul>
+<li><strong>Position size (PS)</strong>:<br />
+  [ PS = \frac{Risco_€}{Stop_€} = \frac{Risco_\% \times Banca}{Distância_SL \times Valor_do_Ponto} ]</li>
+<li>
+<p><strong>Expectância por trade</strong>:<br />
+  [ E = WR \times R - (1 - WR) \times 1 ]<br />
+  onde <strong>R</strong> = RRR (ex.: 2.5) e as perdas são “1 risco”.<br />
+  Ex.: <strong>WR 42%</strong> com <strong>RRR 2.5</strong> ⇒ <strong>E = 0.42×2.5 − 0.58×1 = +0.47R</strong> por trade (positivo).</p>
+</li>
+<li>
+<p><strong>Kelly fracionado (opcional)</strong>:<br />
+  [ f^<em> \approx \frac{WR - (1 - WR)/R}{1} ]  Usa </em><em>½ Kelly</em><em> ou </em><em>¼ Kelly</em>* para segurança.</p>
+</li>
+<li>
+<p><strong>Risco de ruína (intuição)</strong>: <strong>DD profundo</strong> acontece com sequência de N perdas. Com 1% risco, 10 perdas seguidas = −9.6%; com 2% = −17.3%. Mantém risco baixo o suficiente para sobreviver a 10–15 perdas.</p>
+</li>
+</ul>
+<hr />
+<h2>5) WR &amp; RRR (o par sagrado)</h2>
+<ul>
+<li>Podes ganhar com <strong>WR baixo</strong> se o <strong>RRR</strong> for alto (ex.: WR 35–45% com RRR 2.5–3.0).  </li>
+<li>Aumentar WR <strong>encurtando SL</strong> geralmente <strong>piora</strong>; melhora alvos/entradas ou <strong>espera melhores setups</strong>.  </li>
+<li>Mantém <strong>RRR médio ≥ 2.5</strong> medido em 30–50 trades; se cair, revê filtros (regime, VWAP, volume).</li>
+</ul>
+<hr />
+<h2>6) Tabelas rápidas (exemplos de sizing) — <em>assumindo specs típicas</em></h2>
+<blockquote>
+<p><strong>Aviso</strong>: valores <strong>variam por broker</strong>. Confirma sempre. Exemplos ilustrativos.</p>
+</blockquote>
+<h3>6.1 EURUSD (FX) — 1 <em>standard lot</em> (100k) ≈ <strong>10 USD/pip</strong> (pip = 0.0001)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Banca</th>
+<th style="text-align: right;">Risco 1%</th>
+<th style="text-align: right;">SL (pips)</th>
+<th style="text-align: right;">PS (lotes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.000€</td>
+<td style="text-align: right;">10€</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>0.10</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000€</td>
+<td style="text-align: right;">50€</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;"><strong>0.33</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000€</td>
+<td style="text-align: right;">100€</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><strong>0.50</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">25.000€</td>
+<td style="text-align: right;">250€</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;"><strong>1.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fórmula</strong>: PS (lotes) = Risco€ / (SL(pips) × 10€/pip). (Se a tua conta é em EUR, converte rácios USD/EUR).</p>
+<h3>6.2 XAUUSD (Ouro) — <strong>1 lote = 100 oz</strong> ⇒ <strong>1$ de movimento = 100$</strong> (pip comum = <strong>0.01$</strong>)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Banca</th>
+<th style="text-align: right;">Risco 1%</th>
+<th style="text-align: right;">SL ($)</th>
+<th style="text-align: right;">PS (lotes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.000€</td>
+<td style="text-align: right;">10€</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;"><strong>0.10</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000€</td>
+<td style="text-align: right;">50€</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;"><strong>0.33</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000€</td>
+<td style="text-align: right;">100€</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;"><strong>0.50</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">25.000€</td>
+<td style="text-align: right;">250€</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;"><strong>1.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nota</strong>: Muitos brokers cotam XAU com 2 casas decimais (0.01). <strong>Confirma “tick size” e “tick value”</strong>.</p>
+<h3>6.3 GER40 (CFD) — típico <strong>1€ por ponto</strong> (futuros têm 25€/pt na EUREX)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Banca</th>
+<th style="text-align: right;">Risco 1%</th>
+<th style="text-align: right;">SL (pts)</th>
+<th style="text-align: right;">PS (contratos 1€/pt)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.000€</td>
+<td style="text-align: right;">10€</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>1.0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000€</td>
+<td style="text-align: right;">50€</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;"><strong>2.0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000€</td>
+<td style="text-align: right;">100€</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"><strong>5.0</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">25.000€</td>
+<td style="text-align: right;">250€</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;"><strong>10.0</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>6.4 BTCUSD (spot/CFD) — exemplo CFD <strong>1$ por 1 contrato</strong> (varia muito)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Banca</th>
+<th style="text-align: right;">Risco 1%</th>
+<th style="text-align: right;">SL ($)</th>
+<th style="text-align: right;">PS (contratos)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1.000€</td>
+<td style="text-align: right;">10€</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;"><strong>0.07</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000€</td>
+<td style="text-align: right;">50€</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;"><strong>0.20</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000€</td>
+<td style="text-align: right;">100€</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;"><strong>0.33</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">25.000€</td>
+<td style="text-align: right;">250€</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;"><strong>0.62</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Dica</strong>: se o <strong>PS calculado for “feio”</strong> (ex.: 0.37 lotes), <strong>arredonda para baixo</strong> e só sobes após validação.</p>
+</blockquote>
+<hr />
+<h2>7) Ferramentas &amp; Rotinas (stack recomendado)</h2>
+<ul>
+<li><strong>Calendário</strong>: TradingEconomics/ForexFactory (alertas high‑impact).  </li>
+<li><strong>Dashboard de risco</strong>: planilha com colunas: Data, Setup, Regime, Risco€, SL, PS, TP, Resultado R, Comentários.  </li>
+<li><strong>Jornal visual</strong>: screenshots do antes/depois e <em>post‑mortem</em>.  </li>
+<li><strong>Automação</strong>: Google Apps Script para resumo diário (07:30 / 13:00); alertas no TradingView (zonas H1/H4).  </li>
+<li><strong>Métricas semanais</strong>: WR, RRR médio, Expectância (E), n.º trades, DD, <em>kill switch</em> acionado?.</li>
+</ul>
+<hr />
+<h2>8) Gestão de posição (o que fazer depois de entrar)</h2>
+<ul>
+<li><strong>Parciais</strong>: 50% em <strong>1.5R</strong>; mover SL para BE só <strong>após</strong> estrutura confirmar (evita <em>stop‑out</em> por ruído).  </li>
+<li><strong>Trailing</strong>:  </li>
+<li>Intraday: <strong>Supertrend</strong> (ATR10, 2.8–3.2) ou <strong>EMA21 M15</strong>.  </li>
+<li>Swing: <strong>SMA50/H4</strong> ou <strong>Kijun/H1</strong>.  </li>
+<li><strong>Adicionar posição</strong> (<em>add‑on</em>) apenas se <strong>risco não aumenta</strong> (financia com lucro).  </li>
+<li><strong>Evitar</strong>: somar a perdedor, aumentar risco após perdas, mexer SL sem plano.</li>
+</ul>
+<hr />
+<h2>9) Drawdown &amp; recuperação (tabela de cabeça)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">DD</th>
+<th style="text-align: right;">Necessário para recuperar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">5.3%</td>
+</tr>
+<tr>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">11.1%</td>
+</tr>
+<tr>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">25.0%</td>
+</tr>
+<tr>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">42.9%</td>
+</tr>
+<tr>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regra</strong>: protege‑te de DD &gt; 20%. Reduz risco quando atinges <strong>DD 8–10%</strong> até voltar ao pico − 2%.</p>
+<hr />
+<h2>10) Regras de ouro (checklist de execução)</h2>
+<ul>
+<li>[ ] Risco por trade definido (ex.: 0.75% intraday, 1.5% swing).  </li>
+<li>[ ] RRR ≥ 2.5 e alvo lógico (VA edge/H1/H4).  </li>
+<li>[ ] Evento macro? (CPI/NFP/FOMC/EIA nas próximas 2h).  </li>
+<li>[ ] TFs alinhados (H1→M15→M5). VWAP/POC a favor? Volume confirma?  </li>
+<li>[ ] “O que invalida?” (nível + razão).  </li>
+<li>[ ] Plano de parciais e <em>trailing</em> escrito.  </li>
+<li>[ ] <em>Kill switch</em>: 2 perdas seguidas → parar o dia.</li>
+</ul>
+<hr />
+<h2>11) Exemplos completos (um por classe)</h2>
+<h3>11.1 EURUSD Intraday (London → Overlap)</h3>
+<ul>
+<li><strong>Banca</strong> 5.000€; <strong>Risco</strong> 1% (50€); <strong>SL</strong> 15 pips; valor pip ≈ 10€/pip/lot.  </li>
+<li><strong>PS</strong> = 50 / (15×10) = <strong>0.33 lotes</strong>.  </li>
+<li><strong>Setup</strong>: OR break + retest; H1 up; M15 HH/HL; M5 trigger.  </li>
+<li><strong>Gestão</strong>: parcial 1.5R; alvo 3R; <em>trail</em> EMA21 M15.  </li>
+<li><strong>Resultado esperado</strong>: WR 42–48% com RRR 2.5–3.0 ⇒ expectância positiva.</li>
+</ul>
+<h3>11.2 XAUUSD News Impulse (CPI)</h3>
+<ul>
+<li><strong>Banca</strong> 10.000€; <strong>Risco</strong> 0.75% (75€); <strong>SL</strong> 1.5$; 1 lote = 100$/1$.  </li>
+<li><strong>PS</strong> = 75 / (1.5×100) = <strong>0.50 lotes</strong>.  </li>
+<li><strong>Setup</strong>: impulso M5 cria FVG; reteste a favor de H1/VWAP.  </li>
+<li><strong>Gestão</strong>: parcial 1.5×ATR(M5); <em>runner</em> até H1‑EMA20.</li>
+</ul>
+<h3>11.3 GER40 ORB</h3>
+<ul>
+<li><strong>Banca</strong> 10.000€; <strong>Risco</strong> 1% (100€); <strong>SL</strong> 20 pts; contrato 1€/pt.  </li>
+<li><strong>PS</strong> = 100 / (20×1) = <strong>5 contratos</strong>.  </li>
+<li><strong>Setup</strong>: OR 30’, break + pullback com volume acima da média.  </li>
+<li><strong>Gestão</strong>: TP 1:2.5; sair antes das 11:30 se sem follow‑through.</li>
+</ul>
+<h3>11.4 BTCUSD Swing</h3>
+<ul>
+<li><strong>Banca</strong> 5.000€; <strong>Risco</strong> 0.5% (25€); <strong>SL</strong> 300$; contrato 1$ por 1 unidade (exemplo).  </li>
+<li><strong>PS</strong> = 25 / 300 = <strong>0.083</strong> (arredonda para <strong>0.08</strong>).  </li>
+<li><strong>Setup</strong>: D1 squeeze; H4 breakout; H1 retest.  </li>
+<li><strong>Gestão</strong>: parcial no POC; <em>trail</em> abaixo da EMA50 H4.</li>
+</ul>
+<hr />
+<h2>12) Red flags (sinais de alerta imediato)</h2>
+<ul>
+<li>Aumentar lote após perda (vingança).  </li>
+<li>Alargar SL porque “vai voltar”.  </li>
+<li>Operar fora das janelas definidas (FOMO).  </li>
+<li>Ignorar calendário.  </li>
+<li>Fazer 4.º/5.º trade para “recuperar o dia”.  </li>
+<li>Falta de diário/prints (sem <em>feedback loop</em>).</li>
+</ul>
+<hr />
+<h3>Conclusão</h3>
+<p>Gestão de conta é <strong>parar de morrer por mil cortes</strong>: risco baixo, disciplina de horários, setups claros, execução com <em>checklists</em>, e corpo/mente afinados. <strong>Sobrevive</strong> primeiro, <strong>cresce</strong> depois.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Account Management — Physical & Mental Playbook (PT‑PT)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

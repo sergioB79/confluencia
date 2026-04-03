@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regimes de Mercado — **Risk-On** vs **Risk-Off** (PT‑PT) + Glossário Extensivo — Confluência</title>
+  <meta name="description" content="> **Objetivo**: dar-te um mapa operacional para reconhecer e operar **Risk‑On** (procura por risco) vs **Risk‑Off** (aversão ao risco). Inclui sinais práticos,...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Regimes de Mercado — **Risk-On** vs **Risk-Off** (PT‑PT) + Glossário Extensivo">
+  <meta property="og:description" content="> **Objetivo**: dar-te um mapa operacional para reconhecer e operar **Risk‑On** (procura por risco) vs **Risk‑Off** (aversão ao risco). Inclui sinais práticos,...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/risk-on-off.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Regimes de Mercado — **Risk-On** vs **Risk-Off** (PT‑PT) + Glossário Extensivo">
+  <meta name="twitter:description" content="> **Objetivo**: dar-te um mapa operacional para reconhecer e operar **Risk‑On** (procura por risco) vs **Risk‑Off** (aversão ao risco). Inclui sinais práticos,...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/risk-on-off.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Regimes de Mercado — **Risk-On** vs **Risk-Off** (PT‑PT) + Glossário Extensivo</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Regimes de Mercado — **Risk-On** vs **Risk-Off** (PT‑PT) + Glossário Extensivo</h1>
+    <p class="article-excerpt-lead">> **Objetivo**: dar-te um mapa operacional para reconhecer e operar **Risk‑On** (procura por risco) vs **Risk‑Off** (aversão ao risco). Inclui sinais práticos,...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">10 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Regimes de Mercado — **Risk-On** vs **Risk-Off** (PT‑PT) + Glossário Extensivo">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Regimes de Mercado — <strong>Risk-On</strong> vs <strong>Risk-Off</strong> (PT‑PT) + Glossário Extensivo</h1>
+<blockquote>
+<p><strong>Objetivo</strong>: dar-te um mapa operacional para reconhecer e operar <strong>Risk‑On</strong> (procura por risco) vs <strong>Risk‑Off</strong> (aversão ao risco). Inclui sinais práticos, playbooks por ativo e <strong>glossário</strong> com os termos que usas no dia a dia (EIA, anchor, bias, expansão/contração, slope, etc.).<br />
+<strong>Timezone</strong>: Europa/Lisboa.<br />
+<strong>RRR base</strong>: ≥ 1:2.5; gestão de posição com ATR.</p>
+</blockquote>
+<hr />
+<h2>1) Definições operacionais</h2>
+<ul>
+<li><strong>Risk‑On</strong>: regime onde os investidores procuram ativos de maior risco em busca de retorno. Tendência a <strong>subir</strong>: índices (US500/NAS100/GER40), <em>high beta</em>, cripto, metais industriais, cíclicos. Moedas pró‑crescimento (AUD, NZD, NOK) tendem a valorizar; USD/JPY/CHF tendem a <strong>perder</strong> força (salvo exceções de juros).  </li>
+<li><strong>Risk‑Off</strong>: regime de aversão ao risco. Fluxo para “refúgio”: USD, JPY, CHF, Treasuries (yields ↓), Ouro (nem sempre, mas frequentemente), <em>staples</em>. Quedas nos índices/commodities cíclicas; <em>credit spreads</em> alargam.</li>
+</ul>
+<blockquote>
+<p><strong>Nota</strong>: regimes não são binários; podem alternar ao longo do dia. Operar o <strong>regime dominante</strong> no timeframe de decisão.</p>
+</blockquote>
+<hr />
+<h2>2) Painel de Sinais (detetar o regime)</h2>
+<table>
+<thead>
+<tr>
+<th>Sinal</th>
+<th>Risk‑On (típico)</th>
+<th>Risk‑Off (típico)</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Índices EUA (US500/NAS100)</strong></td>
+<td>↑ amplo e consistente</td>
+<td>↓ ou dispersão</td>
+<td>Breadth &gt; 60% reforça Risk‑On</td>
+</tr>
+<tr>
+<td><strong>GER40</strong></td>
+<td>↑ em conjunto com US</td>
+<td>↓ antecipando Europa</td>
+<td>Europa dita tom da manhã</td>
+</tr>
+<tr>
+<td><strong>VIX</strong> (vol implícita SPX)</td>
+<td>&lt; 15–18</td>
+<td>&gt; 20–25</td>
+<td>VIX a subir rápido = stress</td>
+</tr>
+<tr>
+<td><strong>DXY (USD)</strong></td>
+<td>Estável/↓ (se <em>carry</em> não domina)</td>
+<td>↑ (flight to quality)</td>
+<td>Em <em>carry</em> forte, USD pode subir em RO</td>
+</tr>
+<tr>
+<td><strong>Yields US 10Y</strong></td>
+<td>↑ moderado (crescimento)</td>
+<td>↓ forte (fuga p/ Treasuries)</td>
+<td>“Bear steepening” ≈ RO; “bull steepening” ≈ RO; “bull flattening” ≈ ROFF</td>
+</tr>
+<tr>
+<td><strong>Credit spreads</strong> (IG/HY)</td>
+<td>Apertam</td>
+<td>Alargam</td>
+<td>Proxy de stress financeiro</td>
+</tr>
+<tr>
+<td><strong>Ouro (XAU)</strong></td>
+<td>Neutro/↓</td>
+<td>↑ (refúgio)</td>
+<td>Pode divergir se USD e yields sobem muito</td>
+</tr>
+<tr>
+<td><strong>Petróleo (WTI)</strong></td>
+<td>↑ (procura)</td>
+<td>↓ (procura fraca/stress)</td>
+<td>Geopolítica pode quebrar a regra</td>
+</tr>
+<tr>
+<td><strong>Cripto (BTC/ETH)</strong></td>
+<td>↑ (beta de liquidez)</td>
+<td>↓ (desalavancagem)</td>
+<td>Weekends = liquidez fina</td>
+</tr>
+<tr>
+<td><strong>PMIs/ISM</strong></td>
+<td>&gt; 50 e a melhorar</td>
+<td>&lt; 50 e a piorar</td>
+<td>Narrativa de ciclo</td>
+</tr>
+<tr>
+<td><strong>Earnings</strong></td>
+<td><em>beats</em> amplos</td>
+<td><em>misses</em> + <em>guidance</em> fraco</td>
+<td>Temporada define o tom</td>
+</tr>
+<tr>
+<td><strong>Breadth/Avanço‑Queda</strong></td>
+<td>A/D ↑, McClellan &gt; 0</td>
+<td>A/D ↓, McClellan &lt; 0</td>
+<td>Dispersion vs Participation</td>
+</tr>
+</tbody>
+</table>
+<p><em>Atalho</em>: <strong>VIX + DXY + Yields</strong> dão uma leitura rápida do regime intradiário.</p>
+<hr />
+<h2>3) Como o regime mexe cada classe de ativo</h2>
+<h3>3.1 Índices (US500/NAS100/GER40)</h3>
+<ul>
+<li><strong>Risk‑On</strong>: tendência de alta sustentada; <em>trend days</em> mais prováveis; <em>buy-the-dip</em>. Setups: <strong>OR Break + Pullback</strong>; pullbacks a <strong>VWAP/EMA20</strong>.  </li>
+<li><strong>Risk‑Off</strong>: <em>gap‑downs</em>, <em>spikes</em> de VIX, <em>mean reversion</em> curta ou <em>trend down</em>. Setups: <strong>Break de suporte + reteste falhado</strong>, ou <em>fade</em> a pavios extremos com alvo curto.</li>
+</ul>
+<h3>3.2 Ouro (XAUUSD)</h3>
+<ul>
+<li><strong>Risk‑On</strong>: neutro/negativo se USD↑ e yields↑; positivo se USD↓ e <em>real yields</em> ↓.  </li>
+<li><strong>Risk‑Off</strong>: bid de refúgio; procura <strong>impulso + reteste</strong> em M5/M15 alinhado com H1/H4.</li>
+</ul>
+<h3>3.3 Forex</h3>
+<ul>
+<li><strong>Risk‑On</strong>: <strong>AUD/NZD/NOK</strong> ↑; <strong>USD/JPY/CHF</strong> tendem a neutralizar/ceder (dependendo de juros). <strong>EURUSD</strong> beneficia se Europa forte e USD fraco.  </li>
+<li><strong>Risk‑Off</strong>: <strong>USD/JPY/CHF</strong> ↑ (segurança), <em>carry trades</em> desfazem‑se (AUD/JPY ↓).</li>
+</ul>
+<h3>3.4 Petróleo (WTI/Brent)</h3>
+<ul>
+<li><strong>Risk‑On</strong>: sobe por procura e <em>beta</em> macro.  </li>
+<li><strong>Risk‑Off</strong>: cai por receio de procura; exceção se <strong>OPEP+</strong> restringe oferta.</li>
+</ul>
+<h3>3.5 Cripto (BTC/ETH)</h3>
+<ul>
+<li><strong>Risk‑On</strong>: aprecia com liquidez; <em>momentum/alt season</em> possível.  </li>
+<li><strong>Risk‑Off</strong>: deleveraging, <em>stop runs</em>, cuidado com <em>wicks</em>.</li>
+</ul>
+<hr />
+<h2>4) Playbooks por regime e por ativo</h2>
+<h3>4.1 Índices (US500/NAS100/GER40)</h3>
+<p><strong>Risk‑On — Trend Day Long</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> (EMA20/50 ascendentes, ADX14 &gt; 20).<br />
+- <strong>Estrutura</strong>: <strong>M15</strong> (máximos/ mínimos ascendentes, OR 30’ a favor).<br />
+- <strong>Trigger</strong>: <strong>M5</strong> (pullback a VWAP/EMA20; candle de continuação).<br />
+- <strong>Gestão</strong>: SL abaixo de OR/EMA20 M15; <strong>trail</strong> com Supertrend (ATR10, 2.8–3.2).<br />
+- <strong>Saídas</strong>: parciais em R = 1.5/2.5; <em>runner</em> até resistência H1/H4.</p>
+<p><strong>Risk‑Off — Breakdown / Reteste falhado</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> (EMA20/50 descendentes, VIX a subir).<br />
+- <strong>Estrutura</strong>: <strong>M15</strong> (perda de suporte diária).<br />
+- <strong>Trigger</strong>: <strong>M5</strong> (retest falhado a suporte perdido).<br />
+- <strong>Gestão</strong>: SL acima da zona quebrada; TP 1:2.5–1:3; encerrar perto do fecho se volatilidade cai.</p>
+<h3>4.2 XAUUSD (Ouro)</h3>
+<p><strong>Risk‑On — Mean Reversion curto</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> lateral/baixa; <strong>yields</strong> ↑.<br />
+- <strong>Trigger</strong>: <em>fade</em> a toques externos de <strong>BB 20/2.4</strong> em <strong>M5/M15</strong> com RSI &gt; 75/&lt;25 revertendo.<br />
+- <strong>Gestão</strong>: SL curto fora da banda; alvo <strong>1:1–1:1.5</strong>; é setup de baixa duração.</p>
+<p><strong>Risk‑Off — Impulso + FVG Retest (clássico)</strong><br />
+- <strong>Âncora</strong>: <strong>H4/H1</strong> (tendência up).<br />
+- <strong>Estrutura</strong>: <strong>M15</strong> (range → expansão).<br />
+- <strong>Trigger</strong>: <strong>M5</strong> (impulso de notícia/fluxo; marca <strong>FVG</strong>; entra no <strong>reteste</strong>).<br />
+- <strong>Gestão</strong>: SL 2.0–2.5×ATR(M5); parciais 1.5×ATR; <em>runner</em> até H1‑EMA20/H4‑zona.</p>
+<h3>4.3 Forex — EURUSD / GBPUSD / USDJPY</h3>
+<p><strong>Risk‑On — Trend‑following nos <em>majors</em> pró‑crescimento</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> (ADX14 &gt; 20, RSI &gt; 50 para longs).<br />
+- <strong>Estrutura</strong>: <strong>M15</strong> (pullbacks “limpos” à EMA20).<br />
+- <strong>Trigger</strong>: <strong>M5</strong> (quebra e reteste).<br />
+- <strong>Gestão</strong>: SL 1.5–2×ATR(M5); TP 2.5–3×; evita entrar 5–10 min antes de dados.</p>
+<p><strong>Risk‑Off — USD bid / JPY bid</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> (DXY↑, yields↓).<br />
+- <strong>Focus</strong>: <strong>USDJPY short</strong> (se yields caem) ou <strong>EURUSD short</strong> (se USD forte amplo).<br />
+- <strong>Trigger</strong>: M5 reteste a zona perdida; confirma com MACD histograma a favor.<br />
+- <strong>Gestão</strong>: SL além da zona; TP 1:2.5–1:3; protege perto de mínimos/máximos diários.</p>
+<h3>4.4 Petróleo (WTI)</h3>
+<p><strong>Risk‑On — Expansion após <em>squeeze</em></strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> (BB 20/2.1 <em>squeeze</em>).<br />
+- <strong>Trigger</strong>: <strong>M15/M5</strong> <em>break + retest</em>.<br />
+- <strong>Gestão</strong>: SL 2×ATR; TP 2.5–3×; atenção à <strong>EIA</strong> e <strong>OPEP+</strong>.</p>
+<p><strong>Risk‑Off — Pullback para vender</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> (tendência down).<br />
+- <strong>Trigger</strong>: <strong>M5</strong> reteste à EMA20/50; vela de rejeição.<br />
+- <strong>Gestão</strong>: SL acima do <em>swing</em>; TP em suportes H1/H4.</p>
+<h3>4.5 Cripto (BTC/ETH)</h3>
+<p><strong>Risk‑On — Momentum sustentável</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> (EMA21/50 ascendentes, ADX&gt;25).<br />
+- <strong>Trigger</strong>: <strong>M15/M5</strong> pullback a EMA/VWAP.<br />
+- <strong>Gestão</strong>: SL 2–2.5×ATR(M5); <em>take partials</em> em resistências intradiárias.</p>
+<p><strong>Risk‑Off — Deleveraging / “wicks”</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> down; liquidez fina.<br />
+- <strong>Play</strong>: <em>fade</em> oportunista com alvo curto após <em>stop runs</em> (apenas experiente).<br />
+- <strong>Gestão</strong>: tamanhos reduzidos; stops técnicos e sair rápido.</p>
+<hr />
+<h2>5) Transições de regime (como não ficar do lado errado)</h2>
+<p>1) <strong>Confirmação multi‑sinal</strong>: não mudes o <em>bias</em> por um único dado. Procura <strong>2–3 sinais</strong> (ex.: VIX↑ + DXY↑ + US500↓).<br />
+2) <strong>Alarme horário</strong>: rever <em>bias</em> às <strong>08:00, 13:30, 15:00/15:30</strong> (dados EUA).<br />
+3) <strong>Plano “se/então”</strong>: “Se VIX &gt; 22 e DXY rompe H1, <strong>então</strong> só shorts em índices até nova revisão.”<br />
+4) <strong>Tamanho dinâmico</strong>: reduz 30–50% quando sinais são mistos; normaliza quando convergem.<br />
+5) <strong>Jornal</strong>: regista as transições e a tua execução → edge cumulativo.</p>
+<hr />
+<h2>6) Checklist operacional (imprimir e colar)</h2>
+<ul>
+<li>[ ] Regime atual? (Risk‑On / Risk‑Off / Misto).  </li>
+<li>[ ] Sinais: VIX, DXY, Yields, Breadth, Ouro, WTI.  </li>
+<li>[ ] Sessão: Londres ou Overlap? Notícias nos próximos 30–60 min?  </li>
+<li>[ ] TF: H1 âncora; M15 estrutura; M5 trigger (ou H4/H1/M15 para swing).  </li>
+<li>[ ] Risco: SL por ATR; tamanho adaptado à volatilidade.  </li>
+<li>[ ] Gestão: parciais pré‑resistências; <em>runner</em> só com regime estável.  </li>
+<li>[ ] Psicologia: 2 perdas seguidas → parar. Sem FOMO.</li>
+</ul>
+<hr />
+<h1>Glossário Extensivo (A–Z)</h1>
+<blockquote>
+<p>Definições práticas e sucintas. Termos em inglês mantêm‑se quando são padrão de mercado.</p>
+</blockquote>
+<p><strong>A</strong><br />
+- <strong>ADX (Average Directional Index)</strong>: mede força da tendência (sem direção). &gt;20 indica tendência útil.<br />
+- <strong>Alfa (Alpha)</strong>: retorno acima do <em>benchmark</em> ajustado ao risco.<br />
+- <strong>Anchor (Âncora)</strong>: timeframe de referência para o <em>bias</em> (ex.: H1 ou H4).<br />
+- <strong>ATR (Average True Range)</strong>: medida de volatilidade usada para stops e <em>position sizing</em>.<br />
+- <strong>AHE (Average Hourly Earnings)</strong>: parte do NFP; salários/hora médios.</p>
+<p><strong>B</strong><br />
+- <strong>Backtest</strong>: teste histórico de uma estratégia.<br />
+- <strong>Basis / Term Structure</strong>: relação entre preços spot e futuros ao longo do tempo.<br />
+- <strong>Bias</strong>: inclinação direcional do teu plano (bullish/bearish/neutro).<br />
+- <strong>Bollinger Bands (BB)</strong>: bandas de volatilidade (média ± desvio).<br />
+- <strong>Breadth</strong>: participação do mercado (n.º de ações a subir vs. descer).</p>
+<p><strong>C</strong><br />
+- <strong>Carry Trade</strong>: financiar em moeda de juro baixo e aplicar em juro alto.<br />
+- <strong>CME FedWatch</strong>: ferramenta de probabilidades implícitas de juros da Fed.<br />
+- <strong>Confluência</strong>: alinhamento de múltiplos sinais (nível + indicador + fluxo).<br />
+- <strong>Contração/Expansão</strong>: <em>squeeze</em> de volatilidade seguido de movimento amplo.<br />
+- <strong>Core CPI/PPI</strong>: inflação excluindo energia/alimentos.<br />
+- <strong>Credit Spreads</strong>: diferença entre yields corporativas e soberanas (stress quando alargam).</p>
+<p><strong>D</strong><br />
+- <strong>DD (Drawdown)</strong>: queda do pico ao vale de capital.<br />
+- <strong>Divergência</strong>: preço e indicador não concordam (ex.: HH no preço; LH no RSI).<br />
+- <strong>DIX / GEX</strong>: proxies de fluxo/opções (avançado; contexto de opções).<br />
+- <strong>DXY</strong>: índice do dólar norte‑americano.</p>
+<p><strong>E</strong><br />
+- <strong>EIA</strong>: <em>U.S. Energy Information Administration</em> — relatório semanal de petróleo (inventários).<br />
+- <strong>EMA / SMA</strong>: médias móveis exponencial / simples.<br />
+- <strong>Earnings</strong>: resultados trimestrais das empresas (EPS, guidance).<br />
+- <strong>ECB / FOMC / BoE / BoJ</strong>: bancos centrais (Europa, EUA, Reino Unido, Japão).</p>
+<p><strong>F</strong><br />
+- <strong>Fade</strong>: operar contra um movimento extremo esperando reversão.<br />
+- <strong>FVG (Fair Value Gap)</strong>: gap entre velas (ineficiência) usado como zona de reteste.<br />
+- <strong>Fundo/Topo duplo (Double bottom/top)</strong>: padrão de reversão.</p>
+<p><strong>G</strong><br />
+- <strong>Gamma</strong>: sensibilidade delta/opções; regimes de <em>dealer positioning</em>. (Avançado)<br />
+- <strong>Guidance</strong>: orientação futura dada pela gestão nas <em>earnings</em>.</p>
+<p><strong>H</strong><br />
+- <strong>HH/HL / LL/LH</strong>: máximos e mínimos ascendentes / descendentes.<br />
+- <strong>Hedge</strong>: proteção de risco através de posição oposta.<br />
+- <strong>Histogram (MACD)</strong>: diferença entre MACD e <em>signal</em> (força do impulso).</p>
+<p><strong>I</strong><br />
+- <strong>Ichimoku</strong>: sistema de tendência com Kumo (nuvem), Tenkan/Kijun, Chikou.<br />
+- <strong>ISM/PMI</strong>: inquéritos de atividade (linha 50 = expansão).<br />
+- <strong>IG/HY</strong>: <em>Investment Grade</em> / <em>High Yield</em> (crédito).</p>
+<p><strong>J</strong><br />
+- <strong>JPY bid</strong>: procura por ienes (refúgio ou BoJ).</p>
+<p><strong>K</strong><br />
+- <strong>Kumo</strong>: nuvem Ichimoku (suporte/resistência dinâmicos).</p>
+<p><strong>L</strong><br />
+- <strong>Liquidity (Liquidez)</strong>: facilidade de execução sem mover preço significativamente.<br />
+- <strong>Limit/Market/Stop</strong>: tipos de ordens.<br />
+- <strong>Londres Overlap</strong>: interseção Londres–NY (13:30–16:00 Lisboa).</p>
+<p><strong>M</strong><br />
+- <strong>Mean Reversion</strong>: retorno à média após extremo.<br />
+- <strong>Momentum</strong>: continuidade direcional de preço.<br />
+- <strong>MRP (Mean Reversion Play)</strong>: estratégia de reversão à média.<br />
+- <strong>MACD</strong>: indicador de tendência/momentum (EMAs 12/26; sinal 9).</p>
+<p><strong>N</strong><br />
+- <strong>NFP</strong>: <em>Nonfarm Payrolls</em> — relatório de emprego dos EUA.<br />
+- <strong>Notional</strong>: exposição bruta de uma posição.</p>
+<p><strong>O</strong><br />
+- <strong>OPEP+</strong>: cartel de produtores de petróleo (decisões impactam WTI/Brent).<br />
+- <strong>OR (Opening Range)</strong>: intervalo de abertura (ex.: 30 minutos).</p>
+<p><strong>P</strong><br />
+- <strong>Pavios (Wicks)</strong>: sombras das velas; indicam rejeição/liquidez.<br />
+- <strong>PPI/CPI</strong>: inflação do produtor/consumidor.<br />
+- <strong>Pullback</strong>: regressão controlada à média/nível dentro da tendência.</p>
+<p><strong>Q</strong><br />
+- <strong>QoQ/YoY</strong>: variação trimestral/anual.</p>
+<p><strong>R</strong><br />
+- <strong>Range</strong>: intervalo lateral.<br />
+- <strong>Risk‑On/Risk‑Off</strong>: regimes de procura vs aversão ao risco.<br />
+- <strong>RRR (Risk‑Reward Ratio)</strong>: relação risco/retorno do trade.<br />
+- <strong>RSI</strong>: indicador de momentum (overbought/oversold).</p>
+<p><strong>S</strong><br />
+- <strong>Slope (Inclinação)</strong>: direção da média/linha (ex.: EMA20 ascendente).<br />
+- <strong>SL (Stop Loss)</strong>: preço de corte de perda.<br />
+- <strong>Spread</strong>: diferença compra/venda; também <em>credit spread</em>.<br />
+- <strong>Supertrend</strong>: seguidor de tendência baseado em ATR.<br />
+- <strong>Supply/Demand</strong>: zonas de oferta/demanda (ordens).</p>
+<p><strong>T</strong><br />
+- <strong>TP (Take Profit)</strong>: preço/nível de fecho com lucro.<br />
+- <strong>Trailing</strong>: mover SL com a tendência.<br />
+- <strong>Term Premium</strong>: componente de yield associada a prazos longos.<br />
+- <strong>TF (Timeframe)</strong>: horizonte temporal do gráfico.<br />
+- <strong>Tick/DOM</strong>: variação mínima / <em>Depth of Market</em> (níveis de ordem).</p>
+<p><strong>U</strong><br />
+- <strong>Upside/Downside</strong>: potencial de subida/descida.<br />
+- <strong>US10Y/US02Y</strong>: treasury yields de 10 e 2 anos.</p>
+<p><strong>V</strong><br />
+- <strong>VWAP</strong>: preço médio ponderado por volume.<br />
+- <strong>VIX</strong>: índice de volatilidade do S&amp;P500 (medo/risco).<br />
+- <strong>Vol Crush/Expansion</strong>: colapso/expansão de volatilidade implícita/realizada.</p>
+<p><strong>W</strong><br />
+- <strong>Wedge/Flag</strong>: padrões de continuação/reversão.<br />
+- <strong>WTI</strong>: crude oil (West Texas Intermediate).</p>
+<p><strong>Z</strong><br />
+- <strong>Z‑Score</strong>: desvio em relação à média (normalizado).</p>
+<hr />
+<h2>7) Integração com o teu fluxo Multi‑TF</h2>
+<ul>
+<li><strong>Âncora</strong>: usa <strong>H1</strong> para <em>bias</em> intraday (ou <strong>H4</strong> para swing).  </li>
+<li><strong>Estrutura</strong>: <strong>M15</strong> para zonas/ranges.  </li>
+<li><strong>Trigger</strong>: <strong>M5</strong> para entradas (break + reteste, FVG, EMA pullback).  </li>
+<li><strong>Filtro de regime</strong>: só tomas <strong>longs</strong> em índices quando <strong>Risk‑On</strong> confirmado; só <strong>shorts</strong> quando <strong>Risk‑Off</strong>.  </li>
+<li><strong>Risco</strong>: dimensiona por <strong>ATR</strong>; pausa após 2 perdas consecutivas.</li>
+</ul>
+<hr />
+<h3>Aviso</h3>
+<p>Material educacional. Não constitui conselho financeiro. Testa, mede, itera.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Regimes de Mercado — **Risk-On** vs **Risk-Off** (PT‑PT) + Glossário Extensivo')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>**Broker Sync** — Porquê, Onde e Quando Importa (PT‑PT) — Confluência</title>
+  <meta name="description" content="> Guia prático para garantires que **o que vês** (gráfico/cotações) é o que **executas** (ordens/fills). Cobre **sincronização de feeds**, horários/sessões,...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="**Broker Sync** — Porquê, Onde e Quando Importa (PT‑PT)">
+  <meta property="og:description" content="> Guia prático para garantires que **o que vês** (gráfico/cotações) é o que **executas** (ordens/fills). Cobre **sincronização de feeds**, horários/sessões,...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/broker-sync.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="**Broker Sync** — Porquê, Onde e Quando Importa (PT‑PT)">
+  <meta name="twitter:description" content="> Guia prático para garantires que **o que vês** (gráfico/cotações) é o que **executas** (ordens/fills). Cobre **sincronização de feeds**, horários/sessões,...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/broker-sync.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>**Broker Sync** — Porquê, Onde e Quando Importa (PT‑PT)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">**Broker Sync** — Porquê, Onde e Quando Importa (PT‑PT)</h1>
+    <p class="article-excerpt-lead">> Guia prático para garantires que **o que vês** (gráfico/cotações) é o que **executas** (ordens/fills). Cobre **sincronização de feeds**, horários/sessões,...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">7 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="**Broker Sync** — Porquê, Onde e Quando Importa (PT‑PT)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1><strong>Broker Sync</strong> — Porquê, Onde e Quando Importa (PT‑PT)</h1>
+<blockquote>
+<p>Guia prático para garantires que <strong>o que vês</strong> (gráfico/cotações) é o que <strong>executas</strong> (ordens/fills). Cobre <strong>sincronização de feeds</strong>, horários/sessões, especificações de símbolo/contrato, regras de execução (FIFO/hedging), latência, swaps/rollover, CFD vs futuros, e <em>checklists</em> para <strong>scalp/intraday/swing</strong>.<br />
+Ponto de partida: <strong>RRR ≥ 1:2.5</strong>, risco fixo por trade, e <strong>registar diferenças</strong> no diário.</p>
+</blockquote>
+<hr />
+<h2>1) O que é “Broker Sync”?</h2>
+<p>É o <strong>alinhamento</strong> entre:<br />
+1) <strong>Feed de preços</strong> (o gráfico que vês),<br />
+2) <strong>Servidor de execução</strong> (onde a ordem é aceite e preenchida),<br />
+3) <strong>Especificações do símbolo</strong> (tick size/valor, margem, alavancagem, sessões),<br />
+4) <strong>Relógios</strong> (timezone, DST, hora de rollover/fecho diário),<br />
+5) <strong>Plataformas</strong> (MT4/MT5/cTrader/TradingView/DOM).</p>
+<p>Se qualquer peça <strong>desalinha</strong>, surge: <strong>slippage inesperado</strong>, <strong>stop/TP em sítio “errado”</strong>, divergências de <strong>VWAP/Volume Profile</strong>, indicadores fora de sessão, e <em>backtests</em> que não batem com a execução real.</p>
+<hr />
+<h2>2) Onde normalmente “desincroniza” (camadas críticas)</h2>
+<h3>2.1 <strong>Horário/Timezone &amp; DST</strong></h3>
+<ul>
+<li><strong>Server time</strong> do broker define o <strong>fecho diário</strong> (e a ancoragem do <strong>VWAP diário</strong> e do <strong>candle D1</strong>).  </li>
+<li><strong>DST</strong> (mudança de hora) pode deslocar <strong>aberturas</strong> (08:00/14:30) e <strong>rollover</strong> (22:00/22:59).  </li>
+<li><strong>Impacto</strong>: OR 30’ deslocado, VWAP errado, <em>gaps</em> artificiais, <em>journal</em> inconsistente.  </li>
+<li><strong>Ação</strong>: alinhar timezone da plataforma com <strong>Europe/Lisbon</strong> (ou outra), confirmar <strong>horários do símbolo</strong> e atualizar após mudanças de DST.</li>
+</ul>
+<h3>2.2 <strong>Sessões &amp; “Trading Hours” por símbolo</strong></h3>
+<ul>
+<li>Cada símbolo tem <strong>janelas de trading</strong> (ex.: XAU pausa 22:00–23:00; índices com “cash session” vs “futuros”).  </li>
+<li><strong>Impacto</strong>: candles vazios, VWAP “partido”, indicadores que contam barras a menos/mais.  </li>
+<li><strong>Ação</strong>: usar <strong>Session Breaks</strong> corretos e, se possível, <strong>VWAP de sessão</strong> (cash vs globex).</li>
+</ul>
+<h3>2.3 <strong>Especificações do símbolo/contrato</strong></h3>
+<ul>
+<li><strong>Tick size/valor</strong>, <strong>lote mínimo</strong>, <strong>margem</strong>, <strong>alavancagem</strong>, <strong>stop distance</strong> mínimo, <strong>modo netting vs hedging</strong>.  </li>
+<li><strong>Impacto</strong>: <em>position sizing</em> errado, SL/TP rejeitado, custos de transação subestimados.  </li>
+<li><strong>Ação</strong>: guardar tabela por ativo (XAU, GER40, EURUSD, WTI, BTC) com <em>tick</em>, <em>valor do ponto</em>, tamanho mínimo, <em>stop level</em>, comissão/spread, <strong>swap</strong>.</li>
+</ul>
+<h3>2.4 <strong>Feed vs Execução (LPs)</strong></h3>
+<ul>
+<li>Broker pode usar <strong>LPs</strong> (liquidity providers) diferentes para <strong>gráfico</strong> e <strong>execução</strong>.  </li>
+<li><strong>Impacto</strong>: preço do gráfico não existe no servidor de exec, <em>requotes</em>, slippage positivo/negativo.  </li>
+<li><strong>Ação</strong>: comparar <strong>bid/ask</strong> em <strong>DOM/Depth</strong> e na janela de ordem; testar durante 1 semana (log de fills vs gráfico).</li>
+</ul>
+<h3>2.5 <strong>CFD vs Futuros/Spot — “basis”</strong></h3>
+<ul>
+<li><strong>CFDs</strong> replicam <strong>subjacente</strong> com <strong>ajustes</strong> (financiamento, <em>fair value</em>).  </li>
+<li><strong>Impacto</strong>: divergências intraday entre <strong>índice cash</strong>, <strong>futuros</strong> e <strong>CFD</strong> (VWAP/POC diferentes).  </li>
+<li><strong>Ação</strong>: escolher <strong>benchmarks</strong> estáveis (ex.: VWAP do futuro RTH) e entender o <strong>basis</strong>.</li>
+</ul>
+<h3>2.6 <strong>Swaps, Rollover &amp; Funding</strong></h3>
+<ul>
+<li><strong>Swaps</strong> (FX/CFD) no <strong>rollover</strong> (normalmente 22:00–23:00), <strong>triplo</strong> a meio da semana; <strong>funding</strong> em cripto <em>perpetuals</em>.  </li>
+<li><strong>Impacto</strong>: custos invisíveis em <em>swing</em>, <em>stop-outs</em> noturnos em alavancagem alta.  </li>
+<li><strong>Ação</strong>: registar <strong>swap médio</strong> por símbolo; reduzir alavancagem antes do rollover; evitar <em>overnight</em> sem plano.</li>
+</ul>
+<h3>2.7 <strong>Regras de execução (FIFO, Hedging, Partial Close)</strong></h3>
+<ul>
+<li>Algumas contas impõem <strong>FIFO</strong> (fechar a mais antiga primeiro), outras permitem <strong>hedging</strong> (long+short simultâneos).  </li>
+<li><strong>Impacto</strong>: não consegues <strong>partial close</strong> como planeado; scripts de gestão falham.  </li>
+<li><strong>Ação</strong>: confirmar <strong>modo da conta</strong> (netting vs hedging), <strong>FIFO</strong>, e testar <em>partial close</em> em demo.</li>
+</ul>
+<h3>2.8 <strong>Latência &amp; Localização</strong></h3>
+<ul>
+<li><strong>Ping</strong> à <em>trade server farm</em>/VPS e à tua máquina.  </li>
+<li><strong>Impacto</strong>: <em>slippage</em>, <em>timeouts</em>, <em>requotes</em> em scalp/news.  </li>
+<li><strong>Ação</strong>: usar <strong>VPS</strong> perto do servidor; medir ping na hora da sessão usada (08:00/14:30).</li>
+</ul>
+<hr />
+<h2>3) Quando “Broker Sync” mais importa (por estilo)</h2>
+<table>
+<thead>
+<tr>
+<th>Estilo</th>
+<th>Janelas</th>
+<th>Porquê é crítico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scalp (M1–M5)</strong></td>
+<td>Aberturas (08:00/14:30), pós-dados (13:30/15:00/15:30)</td>
+<td><strong>Latência</strong>, <strong>spread/stop distance</strong>, <strong>VWAP/OR</strong> ancorados corretamente</td>
+</tr>
+<tr>
+<td><strong>Intraday (M5–H1)</strong></td>
+<td>Londres &amp; Overlap</td>
+<td><strong>Sessões</strong> corretas, <strong>POC/VA</strong> de sessão, <em>tick volume</em> coerente</td>
+</tr>
+<tr>
+<td><strong>Swing (H4/D1)</strong></td>
+<td>Rollovers, fim‑de‑dia</td>
+<td><strong>Server time</strong> define D1; <strong>swaps</strong>/funding e horários do símbolo</td>
+</tr>
+<tr>
+<td><strong>Cripto 24/7</strong></td>
+<td>Fins‑de‑semana/liquidez fina</td>
+<td><strong>Funding</strong>, <strong>bases</strong> entre <em>venues</em>, <em>wash volume</em> em <em>alts</em></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4) Checklists operacionais</h2>
+<h3>4.1 Antes de começar (setup da conta/plataforma)</h3>
+<ul>
+<li>[ ] <strong>Timezone</strong> (Europe/Lisbon) e <strong>server time</strong> do broker registados.  </li>
+<li>[ ] <strong>Horário do símbolo</strong> (pausas, cash vs globex) confirmado.  </li>
+<li>[ ] <strong>Especificações</strong>: <em>tick</em>, <em>valor do ponto</em>, lote min, margem, <strong>stop level</strong>.  </li>
+<li>[ ] <strong>Modo</strong>: <strong>netting/hedging</strong>, <strong>FIFO</strong>, <em>partial close</em> permitido?  </li>
+<li>[ ] <strong>Custos</strong>: spread/comissão, <strong>swap</strong> (e dia de triplo).  </li>
+<li>[ ] <strong>VWAP</strong>: usas <strong>sessão correta</strong> (diário, RTH, globex)? <strong>Profile</strong>: sessão vs composite configurados.  </li>
+<li>[ ] <strong>VPS/Ping</strong>: &lt; 30–50 ms para scalp; &lt; 100 ms intraday.</li>
+</ul>
+<h3>4.2 Antes de cada sessão</h3>
+<ul>
+<li>[ ] <strong>Calendário</strong> (CPI/NFP/ISM/EIA/Fed).  </li>
+<li>[ ] <strong>Session Breaks</strong> visíveis; <strong>OR 30’</strong> definido.  </li>
+<li>[ ] <strong>Bid/Ask</strong> e <strong>DOM</strong> coerentes com o gráfico (sem <em>lags</em>).  </li>
+<li>[ ] <strong>Spread</strong> dentro do normal (senão, reduz tamanho).  </li>
+<li>[ ] <strong>Rollovers</strong> hoje? Ajustar risco/alavancagem.</li>
+</ul>
+<h3>4.3 Pós‑trade (auditoria)</h3>
+<ul>
+<li>[ ] <strong>Fill vs gráfico</strong>: diferença &gt; X ticks? anotar hora e símbolo.  </li>
+<li>[ ] <strong>Slippage</strong> médio por sessão.  </li>
+<li>[ ] Custos (comissão+swap) por trade; <strong>RRR real</strong> vs teórico.  </li>
+<li>[ ] Latência média (log do terminal/servidor).</li>
+</ul>
+<hr />
+<h2>5) Tabelas úteis (exemplos orientadores)</h2>
+<h3>5.1 Especificações típicas (ilustrativas — confirma no teu broker)</h3>
+<table>
+<thead>
+<tr>
+<th>Ativo</th>
+<th>Tick size</th>
+<th style="text-align: right;">Valor do tick</th>
+<th style="text-align: right;">Lote min</th>
+<th style="text-align: right;">Stop level</th>
+<th>VWAP/Sessão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EURUSD</strong></td>
+<td>0.00001</td>
+<td style="text-align: right;">~0.10 €/tick por 0.01 lote</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">5–15 ticks</td>
+<td>24h FX (sem “gaps” reais)</td>
+</tr>
+<tr>
+<td><strong>XAUUSD</strong></td>
+<td>0.01 $</td>
+<td style="text-align: right;">1$ = 100$ por 1.00 lote</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">5–50 ticks</td>
+<td>Pausas noturnas; VWAP diário importante</td>
+</tr>
+<tr>
+<td><strong>GER40 CFD</strong></td>
+<td>1.0 pt</td>
+<td style="text-align: right;">1 € por contrato (CFD comum)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1–5 pts</td>
+<td>Cash vs Futures (RTH)</td>
+</tr>
+<tr>
+<td><strong>US500 CFD</strong></td>
+<td>0.5–1.0 pt</td>
+<td style="text-align: right;">1 $/pt por contrato (varia)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1–5 pts</td>
+<td>Cash vs Globex</td>
+</tr>
+<tr>
+<td><strong>WTI CFD</strong></td>
+<td>0.01 $</td>
+<td style="text-align: right;">varia (ex.: 10 $ por 0.1$ em lote 1)</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">5–20 ticks</td>
+<td>EIA 15:30; pausas</td>
+</tr>
+<tr>
+<td><strong>BTCUSD CFD</strong></td>
+<td>1–5 $</td>
+<td style="text-align: right;">1 $ por contrato (ex.)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5–50 $</td>
+<td>Funding; <em>venues</em> diversas</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Estes números são <strong>exemplos</strong>. Copia a tabela e preenche com os dados do <strong>teu</strong> broker/conta.</p>
+</blockquote>
+<h3>5.2 Horas usuais (Lisboa) a vigiar</h3>
+<ul>
+<li><strong>GER40 cash</strong>: 08:00–16:30 • <strong>US cash</strong>: 14:30–21:00 • <strong>EIA</strong> (WTI): <strong>15:30 Quarta</strong> • <strong>Rollover FX/CFD</strong>: ~22:00–23:00.</li>
+</ul>
+<hr />
+<h2>6) “Quando dá asneira?” (casos comuns + como resolver)</h2>
+<ul>
+<li><strong>VWAP diferente do teu colega</strong> → time/session <strong>não coincide</strong> (server time vs local). <strong>Ajusta a sessão</strong>.  </li>
+<li><strong>Stops “tocados” no teu broker mas não no gráfico de referência</strong> → <strong>spread base mais largo</strong> / feed diferente / <strong>stop distance</strong>. <strong>Verifica bid/ask</strong> e <strong>consolida</strong> benchmarks (usa futuro cash).  </li>
+<li><strong>Backtest ganha; live perde</strong> → histórico/execução <strong>incongruentes</strong> (dados de ticks vs M1 sintético; slippage ignorado). <strong>Refaz backtest</strong> com dados reais e custos.  </li>
+<li><strong>Rejeição de ordens</strong> → <strong>stop level</strong>/lote mínimo/margem ou <strong>FIFO</strong>. <strong>Revê especificações</strong> e adapta o plano.  </li>
+<li><strong>Slippage extremo em notícias</strong> → latência alta/LP drenada. <strong>Evita clicar em 1.ºs segundos</strong>; usa <em>retest</em>; baixa tamanho.</li>
+</ul>
+<hr />
+<h2>7) Multi‑broker &amp; prop firms (o que ter em atenção)</h2>
+<ul>
+<li><strong>Regras</strong>: <strong>DD diário/overall</strong>, <strong>notícias bloqueadas</strong>, <strong>máx. lotes</strong>, <strong>tempo mínimo</strong> antes de fechar.  </li>
+<li><strong>Execução</strong>: alguns <strong>espelham CFD</strong> num <strong>book</strong> interno (B‑/A‑book híbrido). <strong>Resultado</strong>: slippage pode surpreender.  </li>
+<li><strong>Sync</strong>: usa <strong>um broker de referência</strong> para o <strong>mapa</strong> (níveis, VWAP, Profile) e <strong>outro para execução</strong>, <strong>desde que entendas o basis</strong>.  </li>
+<li><strong>Arbitragem</strong>: diferenças temporárias existem, mas <strong>riscos operacionais</strong> (latência, bloqueios, regras) &gt; ganho esperado para retalho.</li>
+</ul>
+<hr />
+<h2>8) Boas práticas (para nunca mais pensar nisto)</h2>
+<ul>
+<li><strong>Fichas de símbolo</strong> (uma página por ativo) com: horários, sessão para VWAP/Profile, <em>tick value</em>, custos, swap, rollovers.  </li>
+<li><strong>NTP sync</strong> no PC/VPS; <em>ping</em> monitorizado.  </li>
+<li><strong>Templates</strong> por sessão: <strong>Londres</strong>, <strong>Overlap</strong>, <strong>US late</strong> (cores/OR/VWAP).  </li>
+<li><strong>Regista tudo</strong>: fill time, preço, bid/ask, spread, slippage, servidor.  </li>
+<li><strong>Sem fé cega</strong>: mede <strong>slippage médio</strong> e incorpora no <strong>RRR real</strong>; ajusta <em>size</em> quando spreads dilatam.</li>
+</ul>
+<hr />
+<h3>Conclusão</h3>
+<p>“Broker Sync” é <strong>infraestrutura do teu edge</strong>. Sem isto, analisas um mercado e <strong>executas noutro</strong>. Alinha <strong>relógios, sessões, símbolos e execução</strong>, valida <strong>VWAP/Profile</strong> e mede <strong>slippage/custos</strong>. Só assim o que planeias no gráfico é <strong>o que acontece na conta</strong>.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('**Broker Sync** — Porquê, Onde e Quando Importa (PT‑PT)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

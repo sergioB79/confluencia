@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 Estratégias que Funcionam no Forex — Regras Claras, Risco Real e Execução Sem Fluff — Confluência</title>
+  <meta name="description" content="**Lide.** Este capítulo destila um playbook operativo em 12 estratégias testadas, com regras simples para entrar, sair e gerir risco. Nada de promessas fáceis:...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="12 Estratégias que Funcionam no Forex — Regras Claras, Risco Real e Execução Sem Fluff">
+  <meta property="og:description" content="**Lide.** Este capítulo destila um playbook operativo em 12 estratégias testadas, com regras simples para entrar, sair e gerir risco. Nada de promessas fáceis:...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/12-estrategias-forex.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="12 Estratégias que Funcionam no Forex — Regras Claras, Risco Real e Execução Sem Fluff">
+  <meta name="twitter:description" content="**Lide.** Este capítulo destila um playbook operativo em 12 estratégias testadas, com regras simples para entrar, sair e gerir risco. Nada de promessas fáceis:...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/12-estrategias-forex.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>12 Estratégias que Funcionam no Forex — Regras Claras, Risco Real e Execução Sem Fluff</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">12 Estratégias que Funcionam no Forex — Regras Claras, Risco Real e Execução Sem Fluff</h1>
+    <p class="article-excerpt-lead">**Lide.** Este capítulo destila um playbook operativo em 12 estratégias testadas, com regras simples para entrar, sair e gerir risco. Nada de promessas fáceis:...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">8 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="12 Estratégias que Funcionam no Forex — Regras Claras, Risco Real e Execução Sem Fluff">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>12 Estratégias que Funcionam no Forex — Regras Claras, Risco Real e Execução Sem Fluff</h1>
+<p><strong>Lide.</strong> Este capítulo destila um playbook operativo em 12 estratégias testadas, com regras simples para entrar, sair e gerir risco. Nada de promessas fáceis: explicamos quando <em>não</em> usar cada ideia, como filtrar ruído (VWAP, volume, ADX) e como encaixar tudo num plano diário H1→M15→M5. Premissa-chave: <strong>RRR ≥ 1:2,5</strong>, sizing por <strong>ATR</strong> e disciplina de paragem — porque o que o mercado dá num dia, tira no seguinte.</p>
+<hr />
+<h2>Mitos vs. Realidade</h2>
+<table>
+<thead>
+<tr>
+<th>Mito</th>
+<th>Porque soa certo</th>
+<th>O que mostram os dados/regras do playbook</th>
+<th>Consequência prática</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Qualquer cruzamento de média serve.”</td>
+<td>É simples e visual.</td>
+<td>Cruzamentos 50/200 funcionam melhor em <em>swings</em> de H4/D1; em lateralizações há <strong>whipsaw</strong> → filtra com <strong>ADX&gt;20</strong>.</td>
+<td>Não operes cruzamentos sem filtro de regime; acelera para 20/50 só em intraday.</td>
+</tr>
+<tr>
+<td>“Entrar no rompimento é sempre melhor.”</td>
+<td>Medo de “perder o comboio”.</td>
+<td><strong>Rompimento + <em>retest</em></strong> reduz <em>fakeouts</em>; requer <strong>aceitação com volume</strong> e validação pelo <strong>VWAP/Profile</strong>.</td>
+<td>Espera pelo reteste; SL para além do nível recuperado + buffer ATR.</td>
+</tr>
+<tr>
+<td>“ORB? Basta a primeira vela.”</td>
+<td>Pressa da abertura.</td>
+<td><strong>Primeiros 30’</strong> para classificar o dia; exige <strong>volume acima da média</strong> e entrada no <strong>reteste</strong>.</td>
+<td>Evita os primeiros segundos; SL volta para dentro da OR se o volume subir.</td>
+</tr>
+<tr>
+<td>“Divergência RSI apanha todos os topos/fundos.”</td>
+<td>Bonito em retrospetiva.</td>
+<td>Só com <strong>filtro de tendência H1</strong> (EMA20/50); caso contrário, vais contra <em>trend days</em>.</td>
+<td>Diverge <strong>a favor</strong> do contexto; TP por etapas (1:1 e resistência seguinte).</td>
+</tr>
+<tr>
+<td>“Ichimoku é confuso demais.”</td>
+<td>Muitos componentes.</td>
+<td>Sinais limpos: <strong>preço acima da Kumo + TK cross + Chikou livre</strong>; entrada em <strong>Kijun pullback</strong>.</td>
+<td>Usa-o como checklist de tendência e timing M15.</td>
+</tr>
+<tr>
+<td>“Expansões saem do nada.”</td>
+<td>Sensação de surpresa.</td>
+<td><strong>Squeeze das Bollinger (20/2)</strong> precede expansão; entra no <strong><em>break + volume</em></strong>.</td>
+<td>Procura compressão + gatilho; SL na SMA20/ATR×1.5.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Como ler e usar este playbook (sem “over-fitting”)</h2>
+<ul>
+<li>
+<p><strong>Âncora H1 → Estrutura M15 → Gatilho M5</strong>; apenas M1 para precisão.</p>
+</li>
+<li>
+<p><strong>Confirmação</strong>: cruza <strong>regime (Risk-On/Off)</strong> com <strong>VWAP/Profile</strong> e <strong>volume</strong>.</p>
+</li>
+<li>
+<p><strong>Sizing por ATR</strong>; reduz tamanho em macro (CPI/NFP/FOMC/EIA).</p>
+</li>
+<li>
+<p><strong>Exits</strong>: escala nas <strong>Value Area edges/POC</strong> e níveis H1/H4; mantém um <strong>runner</strong> em <em>trend days</em>.</p>
+</li>
+<li>
+<p><strong>Disciplina</strong>: <strong>2 perdas seguidas na mesma ideia/dia → parar</strong>.</p>
+</li>
+</ul>
+<p><strong>Mapa rápido de ativos e timeframes</strong></p>
+<table>
+<thead>
+<tr>
+<th>Estratégia</th>
+<th>FX Majors</th>
+<th>XAU</th>
+<th>Índices (GER40/US/NAS)</th>
+<th>Crypto</th>
+<th>WTI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Golden/Death Cross</td>
+<td>H4/D1 swing</td>
+<td>D1</td>
+<td>D1</td>
+<td>D1/W1</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>EMA 9/21 Pullback</td>
+<td>M5–M15</td>
+<td>M5–M15</td>
+<td>M5–M15</td>
+<td>M15</td>
+<td>M5–M15</td>
+</tr>
+<tr>
+<td>ORB 30’</td>
+<td>London/NY</td>
+<td>NY data</td>
+<td>Open hour</td>
+<td>n/a</td>
+<td>US open</td>
+</tr>
+<tr>
+<td>Break + Retest</td>
+<td>All TFs</td>
+<td>All TFs</td>
+<td>All TFs</td>
+<td>H1/M15</td>
+<td>H1/M15</td>
+</tr>
+<tr>
+<td>BB Squeeze</td>
+<td>M15/H1</td>
+<td>M15/H1</td>
+<td>M15/H1</td>
+<td>H1</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>Keltner Trend</td>
+<td>M15/H1</td>
+<td>M15/H1</td>
+<td>M15/H1</td>
+<td>H1</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>RSI Div + Trend</td>
+<td>M15</td>
+<td>M15</td>
+<td>M15</td>
+<td>M30/H1</td>
+<td>M15</td>
+</tr>
+<tr>
+<td>MACD ZL Cont.</td>
+<td>H1</td>
+<td>H1</td>
+<td>H1</td>
+<td>H4</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>Ichimoku Kumo</td>
+<td>H1/H4</td>
+<td>H4</td>
+<td>H1/H4</td>
+<td>H4</td>
+<td>H4</td>
+</tr>
+<tr>
+<td>Donchian Turtle</td>
+<td>H4/D1</td>
+<td>D1</td>
+<td>D1</td>
+<td>D1</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>Turtle Soup</td>
+<td>H1</td>
+<td>H1</td>
+<td>H1</td>
+<td>H1</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>FVG + VWAP</td>
+<td>M15/M5</td>
+<td>M15/M5</td>
+<td>M15/M5</td>
+<td>M15</td>
+<td>M15</td>
+</tr>
+</tbody>
+</table>
+<p><em>Sparkline de foco (10 dias, exemplo didático)</em>: EURUSD ▂▄▆▅▇▆▅▃▂ | XAUUSD ▁▁▃▄▆▇▇▆▅ (apenas ilustrativo; não é histórico real).</p>
+<hr />
+<h2>As 12 estratégias explicadas (o essencial que importa)</h2>
+<blockquote>
+<p>Cada bloco resume: <strong>Ideia → Onde brilha → TF → Regras → Saídas → Risco → Armadilhas → Variantes</strong>.</p>
+</blockquote>
+<h3>1) Golden/Death Cross (SMA 50/200)</h3>
+<p>Ideia: mudança de regime de longo prazo. Melhor em <strong>índices e majors</strong> (H4/D1); sinal em D1 com execução H4/H1. <strong>Filtro ADX&gt;20</strong> para evitar <em>chop</em>. <strong>Entrada</strong> no primeiro <em>pullback</em> à SMA50/H4 após o cruzamento. <strong>Saída</strong> na cruz inversa ou quebra de estrutura D1; <em>trailing</em> sob SMA50. <strong>Risco</strong>: SL no último <em>swing</em>/ATR×2. <strong>Variante</strong>: 20/50 para rotação mais rápida intraday.</p>
+<h3>2) EMA 9/21 Pullback (<em>Impulse Rider</em>)</h3>
+<p>Ideia: cavalgar tendências intradiárias usando <strong>EMA9/21</strong> como suporte/resistência dinâmicos. <strong>H1</strong> como âncora, <strong>M15</strong> estrutura, <strong>M5</strong> gatilho. <strong>Entrar</strong> no <em>pullback</em> à EMA9/21 com <strong>vela de continuação</strong> ou <strong>micro-FVG</strong>; <strong>SL</strong> atrás da EMA21/ATR×1,5–2; <strong>parciais</strong> em níveis H1 e <em>trailing</em> pela EMA21 M15. Evita nadar contra mudanças de regime; verifica <strong>VIX/DXY/notícias</strong>.</p>
+<h3>3) Opening Range Breakout (ORB 30’)</h3>
+<p>Ideia: usar os <strong>primeiros 30 minutos</strong> para tipificar o dia; <strong>entrar no reteste</strong> com <strong>volume acima da média</strong> e confluência com <strong>VWAP</strong>. <strong>Melhor</strong>: GER40 (08:00), índices EUA (14:30), FX na abertura de Londres. <strong>SL</strong>: volta para dentro da OR com aumento de volume. <strong>Evitar</strong>: <em>fakeouts</em> de baixo volume; não operar nos primeiros segundos. Variante: <strong>OR 15’</strong> em mercados mais rápidos.</p>
+<h3>4) Breakout + Retest (S/R Flip)</h3>
+<p>Ideia: <strong>suporte vira resistência</strong> (e vice-versa). <strong>Passos</strong>: marca nível H1 → espera <strong><em>close through</em> com volume</strong> → entra no <strong><em>retest</em> com rejeição (pavio + continuação)</strong>. <strong>Saída</strong>: próximo nível H1/H4. <strong>Risco</strong>: SL para além do nível recuperado + buffer ATR. <strong>Armadilha</strong>: rompimento sem aceitação (volume fraco) — confirma com <strong>VWAP/Profile</strong>.</p>
+<h3>5) Bollinger Squeeze → Expansão</h3>
+<p>Ideia: <strong>compressão (BB 20/2)</strong> precede <strong>expansão</strong>; entrar no <strong><em>break + volume</em></strong> e <strong>segurar enquanto o preço “cavalga” a banda</strong>. <strong>Saída</strong>: <em>inside close</em> ou estol de momentum em nível H1. <strong>Risco</strong>: SL na SMA20/ATR×1,5. <strong>Armadilha</strong>: volatilidade de <em>news</em> — espera <strong>1–3 velas</strong> depois do release.</p>
+<h3>6) Keltner Channel Trend Ride</h3>
+<p>Ideia: <strong>EMA20 + envelope ATR (Keltner)</strong> — dias de tendência viajam fora da banda. <strong>Entrada</strong>: <em>close</em> <strong>fora</strong> da banda após consolidação → compra primeiro <em>pullback</em> à banda; curto simétrico. <strong>Saída</strong>: <em>trailing</em> pela banda oposta ou <strong>Supertrend (ATR10, 2,8–3,2)</strong>. <strong>Risco</strong>: SL atrás da banda/ATR×2. <strong>Filtro</strong>: <strong>ADX&gt;20</strong> ou viés da OR para evitar <em>mean reversion</em>.</p>
+<h3>7) RSI Divergence + Filtro de Tendência</h3>
+<p>Ideia: só <strong>contracorrente com contexto</strong>. <strong>Setup long</strong>: tendência de alta no H1 + <strong>divergência RSI(10–14)</strong> em suporte M15/M5 → entra na <strong>reconquista</strong>; <strong>TP</strong> em EMA/VWAP/POC (parcial 1:1, total na resistência seguinte). <strong>Risco</strong>: SL sob o <em>low</em> da divergência + buffer. <strong>Armadilha</strong>: <em>trend days</em> — confirma <strong>ADX e inclinação do VWAP</strong>.</p>
+<h3>8) MACD Zero-Line Continuation</h3>
+<p>Ideia: usar a <strong>passagem do histograma pela linha zero</strong> como filtro de continuação. <strong>Sinal</strong> H1; <strong>entrar no primeiro pullback</strong> com preço acima de EMA20/50. <strong>Saída</strong>: perda de momentum/ cruzo oposto; <strong>parciais</strong> em níveis H1. <strong>Risco</strong>: SL no <em>swing</em> do <em>pullback</em> ou <strong>ATR×2</strong>. <strong>Arm.</strong>: entradas tardias — sê disciplinado: <strong>primeiro</strong> <em>pullback</em> pós-cruzamento.</p>
+<h3>9) Ichimoku Kumo Break + TK Cross</h3>
+<p>Checklist objetivo: <strong>preço acima da Kumo + TK cross bullish + Chikou livre</strong> → entrada no <strong>pullback à Kijun/Tenkan</strong>. <strong>Saída</strong>: volta à Kumo ou perda da Kijun. <strong>Risco</strong>: SL abaixo da Kijun/ATR×2. <strong>Evitar</strong>: Kumo lateral/estreita.</p>
+<h3>10) Donchian “Turtle” Breakout (20/55)</h3>
+<p>Ideia: rompimentos de <strong>canal Donchian</strong> com <strong>pyramiding prudente</strong>. <strong>Entrada</strong>: <em>breakout</em> de <strong>20 dias</strong> (swing) ou <strong>55 dias</strong> (posição); <strong>reentrada</strong> no <em>pullback</em> que não faça novo <em>break</em> oposto. <strong>Saída</strong>: quebra oposta de <strong>10/20 dias</strong>. <strong>Risco</strong>: unidade de volatilidade via ATR. <strong>Filtro</strong>: evita regimes <em>mean-reverting</em> (usa ADX/Profile).</p>
+<h3>11) Turtle Soup (fade ao falso rompimento)</h3>
+<p>Ideia (Linda Raschke): <strong>vender o falso breakout</strong> de <strong>máximas/mínimas de 20 barras</strong>. <strong>Gatilho</strong>: preço <strong>fura</strong> e <strong>fecha de volta</strong> em 1–3 velas → tomas o lado oposto na vela seguinte; <strong>SL</strong> curto por baixo/alto da <em>sweep</em>. <strong>Saída</strong>: meio da faixa ou POC oposto. <strong>Armadilha</strong>: <strong>trend days reais</strong> — requer <strong>baixa aceitação para lá da quebra</strong>.</p>
+<h3>12) FVG Retest + VWAP (SMC-lite)</h3>
+<p>Ideia: <strong>Fair Value Gaps</strong> como ímanes de preço; entrar no <strong>primeiro reteste</strong> alinhado com viés de sessão (inclinação do <strong>VWAP</strong>) e regime Risk-On/Off. <strong>Saída</strong>: <strong><em>liquidity pool</em></strong> (tops/bottoms iguais) ou nível H1. <strong>Risco</strong>: SL para além da borda do FVG + buffer ATR. <strong>Armadilha</strong>: dias de reversão com <strong>flip do VWAP</strong> — espera <em>reclaim</em>.</p>
+<hr />
+<h2>Notas de Risco (leia duas vezes)</h2>
+<ul>
+<li>
+<p><strong>ATR não é colete à prova de bala</strong>: em <em>gaps</em> de dados, o SL escorrega; por isso o <strong>tamanho</strong> (e não só a distância) é o teu travão.</p>
+</li>
+<li>
+<p><strong>Sessões importam</strong>: ORB é sensível a <strong>GER40 08:00 / EUA 14:30 / Londres</strong>; fora disso, paciência.</p>
+</li>
+<li>
+<p><strong>Duas perdas seguidas?</strong> Fecha a plataforma e preserva capital (e cabeça).</p>
+</li>
+</ul>
+<p><em>Barras horizontais (exemplo didático)</em>:<br />
+Spread médio M15: EURUSD | ██████ 0.8 — XAUUSD | ███████████ 1.6 — NAS100 | ████████ 1.2 — [DADO EM FALTA NO ORIGINAL]</p>
+<hr />
+<h2>Dados Humanos (3 micro-histórias)</h2>
+<ul>
+<li>
+<p><strong>Marta, 34, enfermeira em turnos</strong> → <strong>Contexto</strong>: só pode operar 07:30–09:00. <strong>Decisão</strong>: escolhe <strong>ORB 30’</strong> no GER40; entra apenas no <strong>reteste + volume</strong>. <strong>Resultado</strong>: 3 semanas com 9 trades, 6 vencedores, 3 perdedores pequenos (parou após 2 perdas num dia). <strong>Aprendizagem</strong>: “o primeiro minuto não é para mim”. [DADO EM FALTA NO ORIGINAL]</p>
+</li>
+<li>
+<p><strong>Tiago, 41, desenvolvedor</strong> → <strong>Contexto</strong>: prefere <em>swings</em>. <strong>Decisão</strong>: <strong>Golden Cross 50/200</strong> em D1 com execução H4; mantêm <em>runner</em> em dias de tendência. <strong>Resultado</strong>: 1 trade longo, 2 <em>breakeven</em>, 1 perda; RRR médio 1:2,7. <strong>Aprendizagem</strong>: filtro <strong>ADX&gt;20</strong> evitou dois <em>chops</em>. [DADO EM FALTA NO ORIGINAL]</p>
+</li>
+<li>
+<p><strong>Soraia, 29, analista</strong> → <strong>Contexto</strong>: fascínio por reversões. <strong>Decisão</strong>: <strong>RSI Divergence</strong> <em>apenas</em> com tendência H1 definida. <strong>Resultado</strong>: reduziu <em>stops</em> violados; mais TPs por etapas (1:1 e resistência). <strong>Aprendizagem</strong>: divergência <strong>sem</strong> contexto = faca a cair. [DADO EM FALTA NO ORIGINAL]</p>
+</li>
+</ul>
+<hr />
+<h2>Como aplicar amanhã (checklist operativo)</h2>
+<ol>
+<li>
+<p><strong>Escolhe 1–2 estratégias</strong> do mapa rápido para o teu ativo/SES.</p>
+</li>
+<li>
+<p><strong>Define viés H1</strong> (Risk-On/Off, VWAP/Profile, ADX).</p>
+</li>
+<li>
+<p><strong>Marca níveis H1/H4</strong> (VA edges/POC) e planeia saídas parciais.</p>
+</li>
+<li>
+<p><strong>Sizing por ATR</strong>; ajusta para <em>news</em> (CPI/NFP/FOMC/EIA).</p>
+</li>
+<li>
+<p><strong>Executa em M15/M5</strong> com gatilho claro (retest, pullback, break+vol).</p>
+</li>
+<li>
+<p><strong>Gestão</strong>: <em>trailing</em> por EMA21/Keltner/SMA50 conforme a estratégia.</p>
+</li>
+<li>
+<p><strong>Regra de ouro</strong>: 2 perdas na mesma ideia → <strong>encerra o dia</strong>.</p>
+</li>
+<li>
+<p><strong>Jornal</strong>: regista <strong>setup, sessão, ATR, RRR, resultado</strong>; revê mensalmente.</p>
+</li>
+</ol>
+<hr />
+<h2>Glossário Essencial</h2>
+<ul>
+<li>
+<p><strong>RRR (Risk-Reward Ratio)</strong>: relação risco/retorno da posição; premissa ≥ <strong>1:2,5</strong> neste playbook.</p>
+</li>
+<li>
+<p><strong>ATR (Average True Range)</strong>: métrica de volatilidade usada para SL e sizing.</p>
+</li>
+<li>
+<p><strong>VWAP</strong>: preço médio ponderado pelo volume; âncora intradiária para confluência/viés.</p>
+</li>
+<li>
+<p><strong>Profile / POC / VA</strong>: análise de perfil de mercado; POC = ponto de controlo; VA = área de valor (edges).</p>
+</li>
+<li>
+<p><strong>ADX</strong>: indicador de força de tendência; <strong>&gt;20</strong> filtra regime.</p>
+</li>
+<li>
+<p><strong>FVG (Fair Value Gap)</strong>: lacuna/imbalância usada como íman de preço.</p>
+</li>
+<li>
+<p><strong>Kumo/Tenkan/Kijun/Chikou (Ichimoku)</strong>: componentes do sistema para tendência/tempo.</p>
+</li>
+<li>
+<p><strong>Donchian 20/55</strong>: canais de máximas/mínimas de 20/55 períodos para rompimento.</p>
+</li>
+<li>
+<p><strong>ORB (Opening Range Breakout)</strong>: caixa dos <strong>30’</strong> iniciais; rompe-retesta com volume.</p>
+</li>
+</ul>
+<hr />
+<h2>Fontes e hipóteses do original</h2>
+<ul>
+<li>
+<p><em>Playbook operativo</em> com <strong>12 estratégias</strong> e normas de risco/execução.</p>
+</li>
+<li>
+<p><strong>Timezone</strong>: <strong>Europa/Lisboa</strong>. <strong>Assunções padrão</strong>: <strong>RRR ≥ 1:2,5</strong>; <strong>sizing por ATR</strong>.</p>
+</li>
+<li>
+<p><strong>Cheat-sheet de ativos/TFs</strong> incluído.</p>
+</li>
+</ul>
+<hr />
+<h2>Disclaimers de risco</h2>
+<p>Este capítulo é material <strong>educacional</strong>. Não é recomendação individual de investimento. O desempenho passado não garante resultados futuros. Faz <strong>backtest</strong> nos pares/sessões que operas e ajusta o risco à tua realidade financeira e psicológica.</p>
+<hr />
+<h2>Inconsistências a validar</h2>
+<ul>
+<li>
+<p><strong>Duplicação de seções</strong> nos itens 10–12 em versões alternativas do documento (não altera as regras, mas convém consolidar num único bloco final).</p>
+</li>
+<li>
+<p><strong>Dados de spreads/estatísticas de acerto</strong>: <strong>[DADO EM FALTA NO ORIGINAL]</strong> — se existirem, integrar mini-gráficos comparativos na versão final.</p>
+</li>
+</ul>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('12 Estratégias que Funcionam no Forex — Regras Claras, Risco Real e Execução Sem Fluff')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Normas ISO do Trading — Confluência</title>
+  <meta name="description" content="Documento de Referência Técnica · Uso Pessoal / Poisson Multi-Engine Normas & Protocolos *Reais, Estendidas e Propostas* Compilação de normas internacionais...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Normas ISO do Trading">
+  <meta property="og:description" content="Documento de Referência Técnica · Uso Pessoal / Poisson Multi-Engine Normas & Protocolos *Reais, Estendidas e Propostas* Compilação de normas internacionais...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/normas-iso-trading.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Normas ISO do Trading">
+  <meta name="twitter:description" content="Documento de Referência Técnica · Uso Pessoal / Poisson Multi-Engine Normas & Protocolos *Reais, Estendidas e Propostas* Compilação de normas internacionais...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/normas-iso-trading.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Normas ISO do Trading</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Normas ISO do Trading</h1>
+    <p class="article-excerpt-lead">Documento de Referência Técnica · Uso Pessoal / Poisson Multi-Engine Normas & Protocolos *Reais, Estendidas e Propostas* Compilação de normas internacionais...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">15 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Normas ISO do Trading">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <p>Documento de Referência Técnica · Uso Pessoal / Poisson Multi-Engine</p>
+<p>Normas &amp; Protocolos</p>
+<h1>Normas ISO do Trading</h1>
+<p><em>Reais, Estendidas e Propostas</em></p>
+<p>Compilação de normas internacionais existentes que estruturam os mercados financeiros,<br />
+complementada por extensões e normas propostas para o que a ISO ainda não regulou — mas devia.</p>
+<p>Versão 1.0 · 2026</p>
+<p>Camadas Real · Estendida · Proposta</p>
+<p>Âmbito Trader · Sistema · Conduta</p>
+<p>Estatuto Documento Vivo</p>
+<p>Legenda — ● Norma Real ◆ Extensão Editorial ■ Proposta / Inexistente</p>
+<p>Índice</p>
+<ul>
+<li>1. Identificação e Classificação de InstrumentosISO 4217 · 6166 · 10962</li>
+<li>2. Protocolo e Comunicação de OrdensFIX · ISO 20022</li>
+<li>3. Gestão de Risco — Normas ReaisBasel III · MiFID II</li>
+<li>4. Conduta do Trader — Normas PropostasTRD-001 a TRD-006</li>
+<li>5. Certificação de Sistema de TradingSYS-001 a SYS-005</li>
+<li>6. Registo e DocumentaçãoREC-001 a REC-004</li>
+</ul>
+<p>Todas Normas Reais Extensões Propostas Expandir Todas Colapsar Todas</p>
+<p>01</p>
+<p>Identificação e Classificação de Instrumentos</p>
+<p>Normas que definem como moedas, títulos e instrumentos financeiros são identificados universalmente.</p>
+<p>ISO 4217</p>
+<p>Códigos de Moedas — Currency Codes</p>
+<p>Real</p>
+<p>+</p>
+<p>Define os códigos alfabéticos e numéricos de três letras para todas as moedas do mundo. É o padrão que torna possível que EUR/USD signifique a mesma coisa em Tóquio, Londres ou São Paulo. Sem o ISO 4217, o mercado cambial seria uma babel de abreviações locais.</p>
+<p>Publicado por</p>
+<p>ISO / SIX Interbank Clearing</p>
+<p>Exemplos</p>
+<p>EUR (978), USD (840), JPY (392), GBP (826), CHF (756)</p>
+<p>Moedas sem código</p>
+<p>XAU (Ouro), XAG (Prata), XPT (Platina) — tecnicamente "metais", não moedas</p>
+<p>Relevância operacional</p>
+<p>Base de toda a nomenclatura de pares em brokers, APIs e sistemas de reporting</p>
+<p>ISO 6166</p>
+<p>ISIN — International Securities Identification Number</p>
+<p>Real</p>
+<p>+</p>
+<p>Código de 12 caracteres que identifica univocamente qualquer título financeiro — ação, obrigação, derivado — a nível global. Composto por código de país (ISO 3166), código nacional e dígito de verificação. Menos visível no forex de retalho, crítico em derivados e ETFs.</p>
+<p>Estrutura</p>
+<p>CC + NNNNNNNNNNN + D (país + código + verificação)</p>
+<p>Exemplo</p>
+<p>US0378331005 = Apple Inc.</p>
+<p>Uso em trading</p>
+<p>ETFs, futuros, CFDs sobre títulos específicos</p>
+<p>ISO 10962</p>
+<p>CFI — Classification of Financial Instruments</p>
+<p>Real</p>
+<p>+</p>
+<p>Código de seis letras que classifica qualquer instrumento financeiro por categoria, grupo e atributos específicos. Permite distinguir automaticamente entre um futuro de moeda, uma opção sobre índice e um ETF de obrigações — sem ambiguidade de linguagem.</p>
+<p>Estrutura</p>
+<p>Categoria + Grupo + Atributo 1-4</p>
+<p>Exemplo</p>
+<p>FFCPSX = Futuro sobre divisa, física, put, americano, standard</p>
+<p>Categorias principais</p>
+<p>E (equities), D (debt), R (rights), O (options), F (futures), S (swaps)</p>
+<p>ISO 4217-X</p>
+<p>Extensão: Classificação de Pares por Regime de Volatilidade</p>
+<p>Extensão</p>
+<p>+</p>
+<p>O ISO 4217 identifica moedas mas não classifica pares por comportamento. Um trader que abre EUR/USD e GBP/JPY no mesmo dia está a operar instrumentos com perfis de volatilidade, liquidez e sensibilidade macro radicalmente diferentes — sem qualquer classificação normativa que o indique.</p>
+<p>Proposta de extensão</p>
+<p>Sufixo de regime: /M (major, alta liquidez), /C (cross, liquidez média), /V (volátil, spread elevado)</p>
+<p>Exemplo</p>
+<p>EUR/USD-M · GBP/JPY-V · EUR/TRY-X (exótico, risco assimétrico)</p>
+<p>Utilidade</p>
+<p>Dimensionamento automático de risco por classe de par</p>
+<p>A ISO classifica moedas com rigor de engenharia. Mas não diz nada sobre o facto de o GBP/JPY se mover 200 pips num comunicado do BOJ enquanto o EUR/USD dorme. Essa omissão tem custo real.</p>
+<p>§</p>
+<p>02</p>
+<p>Protocolo e Comunicação de Ordens</p>
+<p>Normas que regulam como as ordens são formatadas, transmitidas e confirmadas entre sistemas.</p>
+<p>FIX 5.0</p>
+<p>Financial Information eXchange Protocol</p>
+<p>Real</p>
+<p>+</p>
+<p>O protocolo de comunicação dominante nos mercados financeiros electrónicos desde 1992. Define o formato de mensagens para ordens, confirmações, execuções e relatórios. É a língua franca entre brokers, ECNs e sistemas de trading — invisível para o trader de retalho, omnipresente nos bastidores.</p>
+<p>Mensagens chave</p>
+<p>NewOrderSingle (D), ExecutionReport (8), OrderCancelRequest (F)</p>
+<p>Adoção</p>
+<p>+90% do volume institucional global</p>
+<p>Relevância para retalho</p>
+<p>Base dos webhooks e APIs de brokers modernos</p>
+<p>Limitação</p>
+<p>Não é ISO — é um padrão privado da indústria</p>
+<p>ISO 20022</p>
+<p>Universal Financial Industry Message Scheme</p>
+<p>Real</p>
+<p>+</p>
+<p>O sucessor lento e inevitável do FIX para pagamentos e mensagens financeiras. Baseado em XML/JSON, estruturado em semântica rica, desenhado para substituir os formatos legados do SWIFT. A migração está em curso a nível global — e vai redefinir como o dinheiro e as ordens se movem entre sistemas.</p>
+<p>Adoção global</p>
+<p>SWIFT obrigatório a partir de Nov 2025 para mensagens cross-border</p>
+<p>Domínios</p>
+<p>Pagamentos, securities, forex, derivados, reporting</p>
+<p>Impacto para trader</p>
+<p>Indireto — afeta liquidações, relatórios e integração bancária</p>
+<p>FIX-RT</p>
+<p>Extensão: Protocolo de Alerta e Sinal em Tempo Real</p>
+<p>Extensão</p>
+<p>+</p>
+<p>O FIX e o ISO 20022 regulam mensagens institucionais. Nenhum define um formato padronizado para alertas de trading de retalho — os webhooks que ligam TradingView ao MetaTrader, os sinais que passam por Telegram, os JSON que disparam ordens automáticas. Cada implementação é proprietária. Cada falha de parsing custa dinheiro.</p>
+<p>Proposta mínima</p>
+<p>JSON schema: { pair, direction, entry, sl, tp, risk_pct, source, timestamp }</p>
+<p>Validação obrigatória</p>
+<p>SL deve existir. Risk_pct &lt; threshold configurável. Timestamp &lt; 5s de lag.</p>
+<p>Fallback</p>
+<p>Sinal rejeitado automaticamente se campos obrigatórios ausentes</p>
+<p>Existe norma para como um banco comunica com outro banco. Não existe norma para como um alerta do TradingView dispara uma ordem no MT5. O segundo move dinheiro real todos os dias.</p>
+<p>§</p>
+<p>03</p>
+<p>Gestão de Risco — Quadro Regulatório Real</p>
+<p>Acordos e diretivas internacionais que impõem limites e requisitos de risco ao setor financeiro.</p>
+<p>Basel III</p>
+<p>Acordo de Capital e Liquidez — Basileia III</p>
+<p>Real</p>
+<p>+</p>
+<p>Quadro regulatório do Comité de Basileia que impõe requisitos mínimos de capital, rácio de alavancagem e liquidez a bancos. Nasceu da crise de 2008 e define quanto capital um banco deve manter por unidade de risco assumido. Invisível para o trader de retalho — mas é a razão pela qual a alavancagem disponível em brokers regulados é limitada.</p>
+<p>Capital mínimo Tier 1</p>
+<p>6% dos ativos ponderados pelo risco</p>
+<p>Leverage ratio</p>
+<p>Mínimo 3% — limita alavancagem máxima a ~33x</p>
+<p>Impacto no retalho</p>
+<p>Define os limites de alavancagem que brokers podem oferecer</p>
+<p>MiFID II</p>
+<p>Markets in Financial Instruments Directive II</p>
+<p>Real</p>
+<p>+</p>
+<p>Diretiva europeia que regula mercados de instrumentos financeiros. Para traders de retalho, o seu efeito mais visível é a limitação de alavancagem (30:1 para majors, 20:1 para crosses, 10:1 para commodities, 2:1 para criptos), a proteção de saldo negativo e os requisitos de transparência de custo.</p>
+<p>Alavancagem máxima — Majors</p>
+<p>30:1 (ex. EUR/USD, GBP/USD)</p>
+<p>Alavancagem máxima — Crosses</p>
+<p>20:1 (ex. GBP/JPY, EUR/CHF)</p>
+<p>Proteção saldo negativo</p>
+<p>Obrigatória para clientes de retalho na UE</p>
+<p>Best execution</p>
+<p>Brokers obrigados a demonstrar execução no melhor preço disponível</p>
+<p>EMIR</p>
+<p>European Market Infrastructure Regulation</p>
+<p>Real</p>
+<p>+</p>
+<p>Regulação europeia focada em derivados OTC — incluindo contratos de forex não entregáveis. Impõe obrigações de reporte, compensação central e mitigação de risco. Afeta principalmente instituições e fundos, mas define o quadro legal em que os CFDs de forex existem.</p>
+<p>Âmbito</p>
+<p>Derivados OTC — swaps, forwards, CFDs de grande escala</p>
+<p>Reporte</p>
+<p>Obrigatório a trade repositories (ex. DTCC, Regis-TR)</p>
+<p>Impacto retalho</p>
+<p>Define estrutura legal dos CFDs que o trader usa diariamente</p>
+<p>§</p>
+<p>04</p>
+<p>Conduta do Trader — Normas Propostas</p>
+<p>Normas que não existem mas deviam. A ISO regula instrumentos, protocolos e capital. Não regula o trader.</p>
+<p>TRD-001</p>
+<p>Limite Máximo de Risco por Operação</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Nenhuma operação deve expor mais do que 1% do capital disponível. O cálculo deve ser feito antes da execução, com base no stop loss definido — não estimado. Qualquer sistema ou trader certificado por esta norma deve demonstrar que o dimensionamento é aplicado de forma consistente e não selectiva.</p>
+<p>Parâmetro</p>
+<p>Risco/trade ≤ 1.0% do capital líquido disponível</p>
+<p>Método de verificação</p>
+<p>Log de cada operação com stop e lote registados antes da execução</p>
+<p>Excepção permitida</p>
+<p>Nenhuma. "Estava confiante" não é excepção válida.</p>
+<p>A ISO regula o quanto um banco pode perder. Não regula o quanto um trader individual pode arriscar por trade. É uma lacuna que custa contas todos os dias.</p>
+<p>TRD-002</p>
+<p>Limite de Drawdown Diário — Circuit Breaker Pessoal</p>
+<p>Proposta</p>
+<p>+</p>
+<p>A sessão termina quando o drawdown diário atinge 3% do capital. Não existe override emocional, não existe "última tentativa de recuperação". O circuit breaker é automático, imposto pelo sistema, não pelo trader. O estado emocional após uma perda significativa é incompatível com decisão de qualidade.</p>
+<p>Threshold</p>
+<p>3% de drawdown líquido diário</p>
+<p>Acção automática</p>
+<p>Fecho de posições abertas + bloqueio de novas entradas</p>
+<p>Reset</p>
+<p>Início da sessão seguinte — nunca dentro da mesma sessão</p>
+<p>Os mercados têm circuit breakers que param o trading quando os índices caem 7%. Os traders individuais não têm nenhum. A assimetria é reveladora.</p>
+<p>TRD-003</p>
+<p>Proibição de Entrada sem Stop Loss Definido</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Nenhuma operação deve ser aberta sem stop loss colocado simultaneamente. O stop não pode ser "mental" — deve existir como ordem real no sistema. A entrada e o stop são um acto único, não dois actos separados. Um trade sem stop não é um trade gerido — é uma aposta com capital ilimitado em risco.</p>
+<p>Requisito</p>
+<p>Stop colocado no sistema antes ou simultaneamente à entrada</p>
+<p>Stop mental</p>
+<p>Não válido. Não auditável. Não conta.</p>
+<p>Verificação</p>
+<p>Log de execução mostra timestamp do stop ≤ timestamp da entrada</p>
+<p>É possível certificar um condutor sem cinto de segurança? No trading, operar sem stop é equivalente — e não existe norma que o proíba.</p>
+<p>TRD-004</p>
+<p>Período de Cooling-Off após Perda Consecutiva</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Após três perdas consecutivas na mesma sessão, é obrigatório um período de pausa mínimo de 30 minutos antes de qualquer nova entrada. O período serve para interromper o ciclo de revenge trading e forçar reavaliação do contexto. Não é punição — é protocolo de saúde operacional.</p>
+<p>Trigger</p>
+<p>3 trades perdedores consecutivos na mesma sessão</p>
+<p>Duração</p>
+<p>30 minutos mínimos sem nova entrada</p>
+<p>Uso do período</p>
+<p>Revisão do plano, não monitorização do ecrã</p>
+<p>A aviação tem rest requirements para pilotos. O trading não tem nenhum equivalente — apesar de ambos movimentarem sistemas onde o erro humano tem consequências imediatas e financeiras.</p>
+<p>TRD-005</p>
+<p>Declaração de Bias Diário Antes da Sessão</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Antes de iniciar qualquer operação, o trader deve registar formalmente o seu bias diário: direcção esperada por par, contexto macro relevante, eventos de calendário com impacto e nível de confiança. O registo é feito antes de ver o preço em tempo real — para prevenir que o preço corrente contamine o julgamento de contexto.</p>
+<p>Formato mínimo</p>
+<p>Par · Bias (Bull/Bear/Neutro) · Razão · Confiança (1-5) · Evento de risco</p>
+<p>Momento</p>
+<p>Antes de abrir plataforma de execução</p>
+<p>Utilidade posterior</p>
+<p>Auditoria de consistência entre análise e execução efectiva</p>
+<p>Um cirurgião tem uma checklist antes de operar. Um trader pode abrir uma posição de €50.000 sem escrever uma linha. A assimetria de protocolo é difícil de defender.</p>
+<p>TRD-006</p>
+<p>Proibição de Movimentação de Stop contra a Posição</p>
+<p>Proposta</p>
+<p>+</p>
+<p>O stop loss de uma posição nunca pode ser movido para aumentar o risco assumido. Pode ser movido a favor da posição (trailing) ou mantido. A movimentação de stop em direcção à perda é a transformação de uma perda controlada numa perda potencialmente ilimitada — e é o padrão mais destrutivo no comportamento de traders em drawdown.</p>
+<p>Permitido</p>
+<p>Mover stop em direcção ao lucro (trailing)</p>
+<p>Proibido</p>
+<p>Mover stop para além do nível original em direcção à perda</p>
+<p>Excepção</p>
+<p>Nenhuma reconhecida. "O mercado vai reverter" não é fundamento válido.</p>
+<p>Mover o stop é tecnicamente possível em qualquer plataforma. Isso não significa que deva ser. Existem coisas que são legais e ruins — esta é uma delas.</p>
+<p>§</p>
+<p>05</p>
+<p>Certificação de Sistema de Trading</p>
+<p>Normas para validação, documentação e auditabilidade de sistemas e estratégias algorítmicas.</p>
+<p>SYS-001</p>
+<p>Amostra Mínima para Declaração de Edge</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Nenhum sistema pode ser declarado com edge positivo com menos de 200 trades em dados out-of-sample. Resultados sobre dados in-sample, independentemente do profit factor ou win rate, não constituem prova de edge — constituem prova de ajuste. A indústria de sinais vende sistemas com 20 trades de histórico. Isso não é estatística — é marketing.</p>
+<p>Mínimo absoluto</p>
+<p>200 trades out-of-sample para declaração provisória de edge</p>
+<p>Mínimo para certificação</p>
+<p>500 trades out-of-sample + walk-forward analysis</p>
+<p>Dados in-sample</p>
+<p>Válidos apenas para desenvolvimento — nunca para declaração pública</p>
+<p>Um medicamento precisa de ensaios clínicos com milhares de pacientes antes de ser aprovado. Um sistema de trading pode ser vendido com uma semana de resultados. A FDA do trading ainda não foi inventada.</p>
+<p>SYS-002</p>
+<p>Documentação Obrigatória de Hipótese de Edge</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Todo o sistema de trading deve ter documentada, antes do backtesting, a hipótese que justifica o seu edge — por que razão o mercado pagará consistentemente por aquela ineficiência, em que condições, e quando essa condição deixa de existir. Um sistema sem hipótese é curve-fitting com nome.</p>
+<p>Componentes obrigatórios</p>
+<p>Ineficiência explorada · Condições de aplicabilidade · Condições de invalidação</p>
+<p>Formato</p>
+<p>Texto livre, mínimo 200 palavras, escrito antes do primeiro backtest</p>
+<p>Auditoria</p>
+<p>Data de escrita verificável — não pode ser reescrita após resultados conhecidos</p>
+<p>Qualquer investigador científico tem de registar a hipótese antes do experimento. No trading, a maioria dos "sistemas" nasce do backtest — e a hipótese é inventada depois para justificá-lo.</p>
+<p>SYS-003</p>
+<p>Métricas Mínimas de Performance Auditável</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Todo o relatório de performance de sistema deve incluir, no mínimo, as métricas abaixo. A ausência de qualquer uma delas é sinal de que o apresentador escolheu esconder algo. O profit factor sozinho não é suficiente. O win rate sozinho não é suficiente. A narrativa sem número não é suficiente.</p>
+<p>Obrigatório</p>
+<p>Profit Factor · Expectancy · Max Drawdown · Sharpe Ratio · Nº de trades</p>
+<p>Recomendado</p>
+<p>Sortino · Calmar · Recovery Factor · Win Rate por condição de mercado</p>
+<p>Proibido declarar</p>
+<p>Win rate sem RRR médio. PF sem drawdown. Retorno sem período de referência.</p>
+<p>SYS-004</p>
+<p>Condições de Desactivação de Sistema</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Todo o sistema deve ter definidas, antes de entrar em produção, as condições sob as quais é desactivado. Um sistema sem critérios de desactivação é um sistema que opera indefinidamente mesmo quando a sua hipótese de edge já não é válida — o que é equivalente a um motor sem termóstato.</p>
+<p>Trigger por drawdown</p>
+<p>Drawdown de conta &gt; X% → desactivação imediata para revisão</p>
+<p>Trigger por regime</p>
+<p>Condições de mercado fora do âmbito definido na hipótese</p>
+<p>Trigger por tempo</p>
+<p>N meses sem trades válidos → revisão obrigatória da hipótese</p>
+<p>Sabe-se quando ligar um sistema. Raramente se sabe quando desligá-lo. A segunda decisão é mais importante do que a primeira.</p>
+<p>SYS-005</p>
+<p>Separação entre Ambiente de Teste e Ambiente de Produção</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Nenhuma alteração de parâmetros de sistema é permitida em ambiente de produção sem ciclo de teste em paper trading ou conta demo com dados recentes. A tentação de "ajustar" parâmetros com o sistema a operar em conta real é curve-fitting em tempo real — com dinheiro real como laboratório.</p>
+<p>Ambientes obrigatórios</p>
+<p>Dev → Staging (demo/paper) → Produção</p>
+<p>Período mínimo de staging</p>
+<p>20 trades em condições de mercado representativas</p>
+<p>Log de alterações</p>
+<p>Toda a mudança de parâmetro registada com data, versão e razão</p>
+<p>Qualquer sistema de software tem ambientes separados — dev, staging, produção. O trading algorítmico frequentemente não tem. O resultado são optimizações feitas com dinheiro real como cobaia.</p>
+<p>§</p>
+<p>06</p>
+<p>Registo e Documentação</p>
+<p>Normas para journaling, auditoria e preservação de historial de trading.</p>
+<p>REC-001</p>
+<p>Campos Mínimos do Journal de Trading</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Todo o registo de trade deve incluir os campos mínimos abaixo. Um journal sem campos estruturados é um diário — tem valor terapêutico mas não tem valor analítico. A diferença entre um trader que melhora e um que repete os mesmos erros é frequentemente a qualidade do seu sistema de registo.</p>
+<p>Identificação</p>
+<p>Par · Data/hora · Sessão · Timeframe de entrada</p>
+<p>Execução</p>
+<p>Entrada · Stop · Target · Lote · Risco em % · RRR planeado</p>
+<p>Resultado</p>
+<p>Saída · P&L; em R · Resultado em % · RRR realizado</p>
+<p>Qualitativo</p>
+<p>Razão de entrada · Setup · Qualidade de execução (1-5) · Nota pós-trade</p>
+<p>REC-002</p>
+<p>Revisão Semanal Obrigatória</p>
+<p>Proposta</p>
+<p>+</p>
+<p>No final de cada semana de trading, o trader deve completar uma revisão estruturada que responde a três perguntas: o que correu bem e porquê, o que correu mal e porquê, e o que muda na semana seguinte. A revisão não é opcional quando há perdas — é especialmente obrigatória quando há lucro, para distinguir edge de sorte.</p>
+<p>Estrutura mínima</p>
+<p>Métricas semanais · Padrões de erro · Padrões de acerto · 1 ajuste para a semana seguinte</p>
+<p>Frequência</p>
+<p>Toda a semana com pelo menos 1 trade</p>
+<p>Duração mínima</p>
+<p>15 minutos de análise focada — não scroll de gráficos</p>
+<p>Um atleta profissional revê a sua performance após cada treino e cada jogo. Um trader pode operar anos sem uma única revisão estruturada. E depois pergunta-se porque não melhora.</p>
+<p>REC-003</p>
+<p>Classificação de Trades por Tipo de Erro</p>
+<p>Proposta</p>
+<p>+</p>
+<p>Nem todas as perdas são iguais. Um trade perdedor que seguiu o plano é fundamentalmente diferente de um trade perdedor que violou as regras. A norma propõe a classificação de todos os trades negativos em quatro categorias, para identificar onde o problema reside — no sistema ou no trader.</p>
+<p>Tipo A — Perda válida</p>
+<p>Seguiu o plano. Setup correcto. Mercado não cooperou. Aceitável.</p>
+<p>Tipo B — Erro de execução</p>
+<p>Setup correcto, execução errada (lote, timing, stop). Treino.</p>
+<p>Tipo C — Erro de processo</p>
+<p>Trade fora do plano. Setup inválido. Impulsivo. Disciplina.</p>
+<p>Tipo D — Erro de sistema</p>
+<p>Setup válido segundo as regras, mas as regras estão erradas. Revisão.</p>
+<p>REC-004</p>
+<p>Retenção Mínima de Historial</p>
+<p>Proposta</p>
+<p>Todo o historial de trading deve ser preservado por um mínimo de 3 anos em formato auditável. A memória selectiva é o inimigo da melhoria — o trader que só recorda os vencedores não tem informação suficiente para perceber o seu próprio padrão. O historial completo é a única prova honesta de performance.</p>
+<p>Período mínimo</p>
+<p>36 meses de historial completo em formato exportável</p>
+<p>Formato</p>
+<p>CSV ou JSON com todos os campos do REC-001</p>
+<p>Backup</p>
+<p>Cópia off-platform — não depender exclusivamente do broker</p>
+<p>Os bancos são obrigados a guardar registos de transações por 5 a 10 anos. Um trader pode apagar o seu historial com um clique. E frequentemente fá-lo — quando o historial é doloroso de ver.</p>
+<p>+</p>
+<p>Normas reais: ISO 4217, ISO 6166, ISO 10962, FIX Protocol, ISO 20022, Basel III, MiFID II, EMIR<br />
+Normas propostas (TRD, SYS, REC): construção editorial — não têm estatuto oficial </p>
+<p>Poisson Multi-Engine · Documento Vivo<br />
+v1.0 · 2026</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Normas ISO do Trading')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

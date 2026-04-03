@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia — Timeframes vs. Ativos & Playbooks Multi‑TF — Confluência</title>
+  <meta name="description" content="> **Objetivo**: ajudar-te a escolher *que timeframes usar em cada ativo* e *que combinações multi‑TF* fazem mais sentido **quando** (sessão/condição de...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Guia — Timeframes vs. Ativos & Playbooks Multi‑TF">
+  <meta property="og:description" content="> **Objetivo**: ajudar-te a escolher *que timeframes usar em cada ativo* e *que combinações multi‑TF* fazem mais sentido **quando** (sessão/condição de...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/guia-timeframes-ativos.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guia — Timeframes vs. Ativos & Playbooks Multi‑TF">
+  <meta name="twitter:description" content="> **Objetivo**: ajudar-te a escolher *que timeframes usar em cada ativo* e *que combinações multi‑TF* fazem mais sentido **quando** (sessão/condição de...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/guia-timeframes-ativos.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Guia — Timeframes vs. Ativos & Playbooks Multi‑TF</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Guia — Timeframes vs. Ativos & Playbooks Multi‑TF</h1>
+    <p class="article-excerpt-lead">> **Objetivo**: ajudar-te a escolher *que timeframes usar em cada ativo* e *que combinações multi‑TF* fazem mais sentido **quando** (sessão/condição de...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">5 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Guia — Timeframes vs. Ativos & Playbooks Multi‑TF">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Guia — Timeframes vs. Ativos &amp; Playbooks Multi‑TF</h1>
+<blockquote>
+<p><strong>Objetivo</strong>: ajudar-te a escolher <em>que timeframes usar em cada ativo</em> e <em>que combinações multi‑TF</em> fazem mais sentido <strong>quando</strong> (sessão/condição de mercado).<br />
+Português (PT‑PT). Horas em <strong>Europa/Lisboa</strong>.</p>
+</blockquote>
+<hr />
+<h2>1) Tabela Rápida — Onde cada TF brilha</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">TF</th>
+<th style="text-align: left;">Forex Majors (EURUSD, GBPUSD, USDJPY)</th>
+<th style="text-align: left;">Ouro (XAUUSD)</th>
+<th style="text-align: left;">Índices (GER40, US500, NAS100)</th>
+<th style="text-align: left;">Cripto (BTC, ETH, alts)</th>
+<th style="text-align: left;">Petróleo (WTI/Brent)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>M1</strong></td>
+<td style="text-align: left;">Só <em>tape reading</em>/scalp em notícias; spread impacta</td>
+<td style="text-align: left;">Muito ruído; apenas micro‑scalp</td>
+<td style="text-align: left;">Útil nos 15–30 min após a abertura 🇪🇺 8:00 / 🇺🇸 14:30</td>
+<td style="text-align: left;">Pouco útil; slippage</td>
+<td style="text-align: left;">Notícias/EIA; micro‑scalp</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>M5</strong></td>
+<td style="text-align: left;"><strong>Intraday ativo</strong> (Londres/NY); micro‑estruturas claras</td>
+<td style="text-align: left;"><strong>Excelente para impulsos NY</strong> (13:30–16:00)</td>
+<td style="text-align: left;"><strong>Excelente na 1.ª hora de sessão</strong></td>
+<td style="text-align: left;">Bom para alts voláteis; cuidado fds</td>
+<td style="text-align: left;">Bom em inventários/aberturas</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>M15</strong></td>
+<td style="text-align: left;"><strong>TF de decisão intraday</strong>; equilíbrio ruído/sinal</td>
+<td style="text-align: left;"><strong>Ótimo para retestes</strong> a zonas H1/H4</td>
+<td style="text-align: left;"><strong>Ótimo para breakouts controlados</strong></td>
+<td style="text-align: left;">Bom em BTC/ETH; menos ruído</td>
+<td style="text-align: left;">Bom para swings curtos</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>M30</strong></td>
+<td style="text-align: left;">Gestão de posição; confirmações mais limpas</td>
+<td style="text-align: left;">Confirma <em>momentum</em> pós‑notícia</td>
+<td style="text-align: left;">Boa leitura de <em>range → trend</em></td>
+<td style="text-align: left;">Útil para setups mais calmos</td>
+<td style="text-align: left;">Gestão de risco/posições</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>H1</strong></td>
+<td style="text-align: left;"><strong>Âncora intraday</strong>; zonas respeitadas</td>
+<td style="text-align: left;"><strong>Âncora para XAU</strong>; reduz falsos</td>
+<td style="text-align: left;"><strong>Âncora intraday</strong>; evita whipsaws</td>
+<td style="text-align: left;"><strong>Âncora cripto intraday</strong></td>
+<td style="text-align: left;"><strong>Âncora intraday</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>H4</strong></td>
+<td style="text-align: left;"><strong>Swing tático</strong>; ver ciclos de 2–5 dias</td>
+<td style="text-align: left;"><strong>Swing principal</strong> em ouro</td>
+<td style="text-align: left;"><strong>Swing principal</strong> em índices</td>
+<td style="text-align: left;"><strong>Swing core</strong> (especialmente BTC)</td>
+<td style="text-align: left;"><strong>Swing core</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>D1</strong></td>
+<td style="text-align: left;"><strong>Macro swing/posicional</strong></td>
+<td style="text-align: left;"><strong>Macro níveis de ouro</strong></td>
+<td style="text-align: left;"><strong>Macro bull/bear</strong></td>
+<td style="text-align: left;"><strong>Macro trend</strong> (ciclos)</td>
+<td style="text-align: left;"><strong>Macro trend</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>W1</strong></td>
+<td style="text-align: left;">Contexto macro</td>
+<td style="text-align: left;">Contexto macro</td>
+<td style="text-align: left;">Contexto macro</td>
+<td style="text-align: left;">Contexto macro</td>
+<td style="text-align: left;">Contexto macro</td>
+</tr>
+</tbody>
+</table>
+<p><em>Regra de ouro</em>: quanto mais volátil/impulsivo o ativo (ex.: XAU, NAS100, cripto), mais <strong>útil</strong> ter âncora <strong>H1/H4</strong> e executar em <strong>M5–M15</strong>. Em ativos mais “limpos” (EURUSD, US500), M15/H1 funciona muito bem.</p>
+<hr />
+<h2>2) Quando usar — Janelas de sessão (Lisboa)</h2>
+<ul>
+<li><strong>Sessão Ásia</strong> (~23:00–07:00): menor volatilidade; bom para <strong>ranges</strong> (EURJPY/JPY‑pairs).  </li>
+<li><strong>Sessão Londres</strong> (<strong>08:00–11:00</strong>): <em>sweet spot</em> de <strong>Forex/GER40</strong> — usa <strong>M5/M15</strong> com âncora <strong>H1</strong>.  </li>
+<li><strong>Overlap Londres–NY</strong> (<strong>13:30–16:00</strong>): pico de movimento; <strong>XAUUSD</strong>, <strong>NAS100/US500</strong> e <strong>EURUSD</strong> — M5/M15 com âncora H1/H4.  </li>
+<li><strong>Fim de sessão NY</strong> (<strong>20:00–21:30</strong>): <em>fade moves</em> e <em>mean reversion</em> (M15/M30).  </li>
+<li><strong>Cripto</strong>: 24/7; picos <strong>Dom 23:00–02:00</strong> (reabertura liquidez) e <strong>2.ª/6.ª 12:00–18:00</strong>.</li>
+</ul>
+<hr />
+<h2>3) Playbooks Multi‑TF por Ativo</h2>
+<h3>A) Forex Majors (EURUSD, GBPUSD, USDJPY)</h3>
+<p><strong>Intraday trend-following (Londres/NY)</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong> (tendência com EMA 20/50).<br />
+- <strong>Estrutura</strong>: <strong>M15</strong> (range/HH‑HL/LL‑LH).<br />
+- <strong>Trigger</strong>: <strong>M5</strong> (quebra + pullback).<br />
+- <strong>Indicadores</strong>: EMA 20/50, ADX 14 (&gt;20), ATR 14 (stops).<br />
+- <strong>Gestão</strong>: SL = 1.5–2.0×ATR(M5), TP = 2.5–3.0×ATR; RRR ≥ 1:2.5.</p>
+<p><strong>Swing 2–5 dias</strong><br />
+- <strong>Âncora</strong>: <strong>H4</strong>; <strong>Estrutura</strong>: <strong>H1</strong>; <strong>Trigger</strong>: <strong>M15</strong>.<br />
+- Confirmar com MACD 12/26/9 e RSI 14 (50 como linha de água).</p>
+<h3>B) Ouro (XAUUSD)</h3>
+<p><strong>Impulso NY + Reteste</strong><br />
+- <strong>Âncora</strong>: <strong>H4</strong> (zonas chave) + <strong>H1</strong> (dia).<br />
+- <strong>Estrutura</strong>: <strong>M15</strong> (FTD/ranges).<br />
+- <strong>Trigger</strong>: <strong>M5</strong> (break + FVG retest).<br />
+- <strong>Indicadores</strong>: BB 20/2.4 (squeeze), RSI 9–14 (75/25), Supertrend ATR10 Mult 3.2–3.5.<br />
+- <strong>Gestão</strong>: SL 2.0–2.5×ATR(M5); <strong>parciais</strong> em 1.5×ATR; <em>runner</em> até H1‑EMA20.</p>
+<p><strong>Reversões em excesso (mean reversion)</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong>; <strong>Estrutura</strong>: <strong>M15</strong>; <strong>Trigger</strong>: <strong>M5/M1</strong> com BB <em>outside → inside</em> e RSI &lt;20/&gt;80.</p>
+<h3>C) Índices (GER40, US500, NAS100)</h3>
+<p><strong>Abertura de sessão (primeira hora)</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong>.<br />
+- <strong>Estrutura</strong>: <strong>M5</strong> (OR — Opening Range 30m).<br />
+- <strong>Trigger</strong>: <strong>M1/M5</strong> (break OR + pullback).<br />
+- <strong>Indicadores</strong>: EMA 9/21, ADX 14, VWAP diário.<br />
+- <strong>Gestão</strong>: SL fora do OR; TP 1:2–1:3; encurtar após 11:00/16:00.</p>
+<p><strong>Trend day / swing</strong><br />
+- <strong>Âncora</strong>: <strong>H4</strong>; <strong>Estrutura</strong>: <strong>H1</strong>; <strong>Trigger</strong>: <strong>M15</strong>.<br />
+- Supertrend (ATR10, 2.8–3.2) para trailing.</p>
+<h3>D) Cripto (BTC/ETH, altcoins)</h3>
+<p><strong>Intraday disciplinado</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong>.<br />
+- <strong>Estrutura</strong>: <strong>M15/M30</strong> (zonas).<br />
+- <strong>Trigger</strong>: <strong>M5</strong>.<br />
+- <strong>Indicadores</strong>: EMA 21/50/200, MACD 24/52/9, RSI 9–14 (80/20).<br />
+- <strong>Gestão</strong>: SL 2.0–2.5×ATR(M5); atenção a fds (liquidez baixa).</p>
+<p><strong>Swing posicional</strong><br />
+- <strong>Âncora</strong>: <strong>D1</strong>; <strong>Estrutura</strong>: <strong>H4</strong>; <strong>Trigger</strong>: <strong>H1</strong>.<br />
+- Confirmar com ADX &gt;25 e BB squeeze D1.</p>
+<h3>E) Petróleo (WTI/Brent)</h3>
+<p><strong>Notícias/EIA (quartas 15:30)</strong><br />
+- <strong>Âncora</strong>: <strong>H1</strong>; <strong>Estrutura</strong>: <strong>M15</strong>; <strong>Trigger</strong>: <strong>M5</strong>.<br />
+- <strong>Indicadores</strong>: BB 20/2.1–2.3, RSI 10–14, ATR 14.<br />
+- <strong>Gestão</strong>: reduzir tamanho antes de notícia; procurar <em>expansion → retest</em>.</p>
+<hr />
+<h2>4) Combos Multi‑TF “de bolso” (copy‑paste mental)</h2>
+<p>1) <strong>Trend intraday (universal)</strong>: <strong>H1 âncora</strong> → <strong>M15 estrutura</strong> → <strong>M5 trigger</strong>.<br />
+2) <strong>Abertura de índice</strong>: <strong>H1</strong> → <strong>M5 (OR 30m)</strong> → <strong>M1/M5 trigger</strong>.<br />
+3) <strong>Swing clássico</strong>: <strong>H4 âncora</strong> → <strong>H1 estrutura</strong> → <strong>M15 trigger</strong>.<br />
+4) <strong>Cripto posicional</strong>: <strong>D1 âncora</strong> → <strong>H4 estrutura</strong> → <strong>H1 trigger</strong>.<br />
+5) <strong>Ouro impulso NY</strong>: <strong>H4/H1 âncora</strong> → <strong>M15 estrutura</strong> → <strong>M5 (FVG retest)</strong>.</p>
+<hr />
+<h2>5) Como escolher rápido (árvore de decisão)</h2>
+<ul>
+<li><strong>Quero intraday:</strong> usa <strong>H1</strong> como mapa; decide em <strong>M15</strong>; entra em <strong>M5</strong>.  </li>
+<li><strong>Quero swing:</strong> <strong>H4/D1</strong> como mapa; <strong>H1</strong> decide; <strong>M15</strong> entra.  </li>
+<li><strong>Ativo muito volátil (XAU/NAS/crypto):</strong> evita <strong>M1</strong> (salvo abertura/notícia); favorece <strong>M5/M15</strong>.  </li>
+<li><strong>Mercado parado (ADX &lt; 20):</strong> privilegia <em>range strategies</em> (BB, Stoch) em <strong>M15–M30</strong>.</li>
+</ul>
+<hr />
+<h2>6) Presets de Indicadores por Combo (ligação ao teu guia anterior)</h2>
+<ul>
+<li><strong>Trend intraday:</strong> EMA 20/50 (tendência), ADX 14 (&gt;20), RSI 10–14 (75/25), ATR 14 p/ <em>stops</em>.  </li>
+<li><strong>Abertura índice:</strong> EMA 9/21, VWAP diário, BB 20/2.0, ATR 14; OR 30m no gráfico.  </li>
+<li><strong>Swing clássico:</strong> SMA 50/200 + EMA 20/50, MACD 12/26/9, RSI 14 (50 = bias), ATR 14.  </li>
+<li><strong>Cripto posicional:</strong> EMA 21/50/200, MACD 24/52/9, BB 20/2.5, ATR 14.  </li>
+<li><strong>Ouro impulso NY:</strong> BB 20/2.4, Supertrend (ATR10,3.2–3.5), RSI 9–14 (75/25), ATR 14.</li>
+</ul>
+<hr />
+<h3>Notas finais</h3>
+<ul>
+<li><strong>RRR mínimo 1:2.5</strong>; evita sobre‑otimizar parâmetros ao regime passado.  </li>
+<li>Mantém <strong>consistência de horários</strong> (Londres/NY) e <strong>tamanho de posição</strong> guiado pelo <strong>ATR</strong>.  </li>
+<li>Documenta resultados por combo (journal) e itera mensalmente.</li>
+</ul>
+<p>Boa negociação!</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Guia — Timeframes vs. Ativos & Playbooks Multi‑TF')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

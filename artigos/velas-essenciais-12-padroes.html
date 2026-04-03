@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velas Japonesas — Leitura Essencial & 12 Padrões-Chave (PT‑PT) — Confluência</title>
+  <meta name="description" content="> **Objetivo**: entender **o que são** as velas, **como se lêem**, e dominar **12 padrões prioritários** — o que significam, **quando importam** e **quando são...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Velas Japonesas — Leitura Essencial & 12 Padrões-Chave (PT‑PT)">
+  <meta property="og:description" content="> **Objetivo**: entender **o que são** as velas, **como se lêem**, e dominar **12 padrões prioritários** — o que significam, **quando importam** e **quando são...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/velas-essenciais-12-padroes.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Velas Japonesas — Leitura Essencial & 12 Padrões-Chave (PT‑PT)">
+  <meta name="twitter:description" content="> **Objetivo**: entender **o que são** as velas, **como se lêem**, e dominar **12 padrões prioritários** — o que significam, **quando importam** e **quando são...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/velas-essenciais-12-padroes.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Velas Japonesas — Leitura Essencial & 12 Padrões-Chave (PT‑PT)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Velas Japonesas — Leitura Essencial & 12 Padrões-Chave (PT‑PT)</h1>
+    <p class="article-excerpt-lead">> **Objetivo**: entender **o que são** as velas, **como se lêem**, e dominar **12 padrões prioritários** — o que significam, **quando importam** e **quando são...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">7 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Velas Japonesas — Leitura Essencial & 12 Padrões-Chave (PT‑PT)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Velas Japonesas — Leitura Essencial &amp; 12 Padrões-Chave (PT‑PT)</h1>
+<blockquote>
+<p><strong>Objetivo</strong>: entender <strong>o que são</strong> as velas, <strong>como se lêem</strong>, e dominar <strong>12 padrões prioritários</strong> — o que significam, <strong>quando importam</strong> e <strong>quando são ruído</strong>. Inclui <em>checklists</em> de confirmação (tendência/nível/volume/VWAP) e notas por <strong>TF/sessão/ativo</strong>.</p>
+</blockquote>
+<hr />
+<h2>1) O que é uma vela e como se lê</h2>
+<p>Cada vela representa um <strong>período</strong> (ex.: 5 minutos, 1 hora, 1 dia). Mostra:<br />
+- <strong>Abertura (open)</strong>, <strong>Fecho (close)</strong>, <strong>Máximo (high)</strong>, <strong>Mínimo (low)</strong>.<br />
+- <strong>Cor</strong>: verde/alta se close &gt; open; vermelha/baixa se close &lt; open.<br />
+- <strong>Pavio/Sombra</strong>: a distância entre corpo e extremos; revela <strong>rejeição</strong> e <strong>liquidez</strong>.<br />
+- <strong>Corpo</strong>: zona de consenso do período; corpos grandes ⇒ <strong>impulso</strong>, pequenos ⇒ <strong>indecisão</strong>.</p>
+<p><strong>Leitura de base</strong><br />
+- Procura <strong>contexto</strong>: tendência (H1/H4/D1), <strong>nível</strong> (suporte/resistência, VWAP/POC, máximos/mínimos do dia), <strong>volume</strong> (acima/abaixo da média), <strong>regime</strong> (Risk‑On/Off).<br />
+- <strong>Uma vela isolada raramente basta</strong>. Ideal: <strong>padrão + nível + trigger</strong>.</p>
+<hr />
+<h2>2) 12 padrões que valem o teu tempo</h2>
+<p><em>(Escolhidos por utilidade prática; há centenas de variações.)</em></p>
+<blockquote>
+<p><strong>Legenda rápida</strong>: <strong>Tipo</strong> (Reversão/Continuação/Indecisão) • <strong>Fiabilidade</strong> (Alta/Media/Baixa) • <strong>Onde brilha</strong> • <strong>Onde é ruído</strong> • <strong>Regras de confirmação</strong>.</p>
+</blockquote>
+<h3>1) <strong>Hammer</strong> (Martelo) — Reversão Bullish</h3>
+<ul>
+<li><strong>Sinal</strong>: Longo pavio inferior, corpo pequeno no topo, após <strong>queda</strong>.  </li>
+<li><strong>Brilha</strong>: Em <strong>suporte H1/H4/D1</strong>, após forte venda; ouro/índices/FX.  </li>
+<li><strong>Ruído</strong>: M1/M5 muito voláteis (XAU/NAS) sem nível.  </li>
+<li><strong>Confirma</strong>: Fecho seguinte <strong>acima</strong> do corpo + <strong>volume</strong>; <strong>reclaim</strong> de VWAP/nível.</li>
+</ul>
+<h3>2) <strong>Inverted Hammer</strong> — Reversão Bullish</h3>
+<ul>
+<li><strong>Sinal</strong>: Pavio <strong>superior</strong> longo, corpo pequeno na base, após queda.  </li>
+<li><strong>Brilha</strong>: Em suporte <strong>com absorção</strong> (volume alto + falta de follow‑through vendedor).  </li>
+<li><strong>Ruído</strong>: Em <em>ranges</em> sem contexto.  </li>
+<li><strong>Confirma</strong>: Próxima vela fecha <strong>acima do topo</strong> do martelo invertido.</li>
+</ul>
+<h3>3) <strong>Shooting Star</strong> — Reversão Bearish</h3>
+<ul>
+<li><strong>Sinal</strong>: O inverso do hammer, mas no topo de <strong>subida</strong>.  </li>
+<li><strong>Brilha</strong>: Em <strong>resistência</strong> H1/H4/D1; em OR de índices.  </li>
+<li><strong>Ruído</strong>: Notícias/sessões com <em>momentum</em> forte contra o padrão.  </li>
+<li><strong>Confirma</strong>: Fecho seguinte <strong>abaixo</strong> do corpo; aumento de volume vendedor.</li>
+</ul>
+<h3>4) <strong>Bullish Engulfing</strong> (Engolfo de Alta) — Reversão Bullish</h3>
+<ul>
+<li><strong>Sinal</strong>: Corpo verde que <strong>engole</strong> por completo o corpo vermelho anterior.  </li>
+<li><strong>Brilha</strong>: Em <strong>suporte</strong> ou <strong>VWAP reclaim</strong>; melhor com volume.  </li>
+<li><strong>Ruído</strong>: Intraday sem nível ou durante <em>trend day</em> bearish.  </li>
+<li><strong>Confirma</strong>: Máxima do engolfo é mantida; ideal romper micro‑estrutura (M5).</li>
+</ul>
+<h3>5) <strong>Bearish Engulfing</strong> — Reversão Bearish</h3>
+<ul>
+<li><strong>Sinal</strong>: Corpo vermelho engole corpo verde anterior.  </li>
+<li><strong>Brilha</strong>: Em <strong>resistência</strong>, <strong>debaixo de VWAP</strong>, após <em>overextension</em>.  </li>
+<li><strong>Ruído</strong>: Dias “risk‑on” com breadth amplo.  </li>
+<li><strong>Confirma</strong>: Perda do mínimo do engolfo com volume.</li>
+</ul>
+<h3>6) <strong>Morning Star</strong> — Reversão Bullish (padrão de 3 velas)</h3>
+<ul>
+<li><strong>Sinal</strong>: Queda → pequena vela (indecisão/“estrela”) → vela verde forte.  </li>
+<li><strong>Brilha</strong>: Em <strong>suporte diário</strong>; após capitulação.  </li>
+<li><strong>Ruído</strong>: Intraday de baixa liquidez.  </li>
+<li><strong>Confirma</strong>: Vela 3 fecha <strong>dentro/para lá</strong> da metade do corpo da vela 1.</li>
+</ul>
+<h3>7) <strong>Evening Star</strong> — Reversão Bearish (3 velas)</h3>
+<ul>
+<li><strong>Sinal</strong>: Subida → estrela → vela vermelha forte.  </li>
+<li><strong>Brilha</strong>: Em <strong>resistência</strong> diária/semanal; após exaustão.  </li>
+<li><strong>Ruído</strong>: Pró‑tendência com dados macro <em>bullish</em>.  </li>
+<li><strong>Confirma</strong>: Vela 3 fecha <strong>abaixo</strong> da metade do corpo da vela 1.</li>
+</ul>
+<h3>8) <strong>Doji</strong> — Indecisão/Equilíbrio</h3>
+<ul>
+<li><strong>Sinal</strong>: Corpo muito pequeno; abert./fecho próximos.  </li>
+<li><strong>Brilha</strong>: Como <strong>sinal de pausa</strong> em níveis chave; pré‑movimento.  </li>
+<li><strong>Ruído</strong>: Spreads altos, <em>chop</em> intraday.  </li>
+<li><strong>Confirma</strong>: A <strong>vela seguinte</strong> define o lado; usa nível/VWAP.</li>
+</ul>
+<h3>9) <strong>Marubozu</strong> — Impulso Direcional</h3>
+<ul>
+<li><strong>Sinal</strong>: Corpo grande <strong>sem pavios</strong> (ou mínimos).  </li>
+<li><strong>Brilha</strong>: Em <strong>quebras reais</strong> (OR, máximos/mínimos, news) com volume.  </li>
+<li><strong>Ruído</strong>: False breaks com volume fraco.  </li>
+<li><strong>Confirma</strong>: <strong>Reteste</strong> ao corpo mantém direcionalidade.</li>
+</ul>
+<h3>10) <strong>Spinning Top</strong> — Indecisão com amplitude</h3>
+<ul>
+<li><strong>Sinal</strong>: Corpo pequeno, pavios <strong>superior e inferior</strong> relativamente longos.  </li>
+<li><strong>Brilha</strong>: Em <strong>VA edges</strong> (Volume Profile), a indicar disputa.  </li>
+<li><strong>Ruído</strong>: <em>Scalps</em> fora de nível.  </li>
+<li><strong>Confirma</strong>: Rompimento subsequente do range da vela.</li>
+</ul>
+<h3>11) <strong>Piercing Line</strong> — Reversão Bullish (2 velas)</h3>
+<ul>
+<li><strong>Sinal</strong>: Vela 1 vermelha forte; Vela 2 verde abre em <strong>gap down</strong> e fecha <strong>acima de 50%</strong> do corpo da vela 1.  </li>
+<li><strong>Brilha</strong>: Em <strong>suporte</strong> diário; ações/índices.  </li>
+<li><strong>Ruído</strong>: FX intraday (gaps não funcionam igual).  </li>
+<li><strong>Confirma</strong>: Continuação acima da metade/fecho da vela 1.</li>
+</ul>
+<h3>12) <strong>Dark Cloud Cover</strong> — Reversão Bearish (2 velas)</h3>
+<ul>
+<li><strong>Sinal</strong>: Vela 1 verde forte; Vela 2 vermelha abre em <strong>gap up</strong> e fecha <strong>abaixo de 50%</strong> do corpo da vela 1.  </li>
+<li><strong>Brilha</strong>: Em <strong>resistência</strong> diária; ações/índices.  </li>
+<li><strong>Ruído</strong>: FX (sem gaps reais); usar lógica relativa.  </li>
+<li><strong>Confirma</strong>: Continuação abaixo da metade/fecho da vela 1.</li>
+</ul>
+<blockquote>
+<p><strong>Nota</strong>: Padrões baseados em <strong>gap</strong> precisam de adaptação em <strong>Forex</strong> (sem <em>true gaps</em>). Usa “<strong>open fora do range anterior</strong>” como aproximação ou valida em <strong>índices/ações</strong>.</p>
+</blockquote>
+<hr />
+<h2>3) Onde importam mais (TF/Sessão/Ativo) vs Onde são ruído</h2>
+<table>
+<thead>
+<tr>
+<th>Contexto</th>
+<th>Importa</th>
+<th>É ruído quando…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TF alto (H4/D1/W1)</strong></td>
+<td><strong>Muito</strong>: padrões em níveis macro dominam</td>
+<td>Confirmas em H1/M15 e executas em M15/M5</td>
+</tr>
+<tr>
+<td><strong>Intraday H1/M15</strong></td>
+<td><strong>Bom</strong> se alinhado a VWAP/POC e sessão (Londres/NY)</td>
+<td><strong>M1</strong>/M5 em XAU/NAS sem nível = ruído</td>
+</tr>
+<tr>
+<td><strong>Aberturas (OR 30')</strong></td>
+<td><strong>Marubozu/Engolfo</strong> com volume são ouro</td>
+<td>1.ºs segundos (slippage)</td>
+</tr>
+<tr>
+<td><strong>Notícias (CPI/NFP/EIA)</strong></td>
+<td>Vela 1 <strong>não</strong> é para entrar; espera reteste</td>
+<td>Padrões contra o <strong>impulso + volume</strong></td>
+</tr>
+<tr>
+<td><strong>Forex</strong></td>
+<td>Engolfos/hammer/SS em <strong>H1/H4</strong> nos <strong>majors</strong></td>
+<td>Padrões de gap (Piercing/Dark Cloud)</td>
+</tr>
+<tr>
+<td><strong>Índices/Ações</strong></td>
+<td>Todos os 12 são válidos, especialmente <strong>gap plays</strong></td>
+<td>Dias de <em>chop</em> de baixo volume</td>
+</tr>
+<tr>
+<td><strong>Cripto</strong></td>
+<td>Engolfos/Marubozu/Doji em D1/H4</td>
+<td>Fins‑de‑semana de liquidez fina</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4) Confirmação inteligente (checklist)</h2>
+<ul>
+<li><strong>Nível</strong>: S/R em H1/H4/D1, <strong>VWAP/POC</strong>, máximos/mínimos do dia.  </li>
+<li><strong>Tendência</strong>: EMA 20/50 ou SMA 50/200 alinhadas com o <em>setup</em>.  </li>
+<li><strong>Volume</strong>: acima da média na <strong>vela de disparo</strong>; normalização no <strong>reteste</strong>.  </li>
+<li><strong>Regime</strong>: Risk‑On/Off coerente com o sentido.  </li>
+<li><strong>Gestão</strong>: SL técnico (atrás de pavio/nível) + <strong>ATR</strong>; <strong>RRR ≥ 1:2.5</strong>; parciais em VA edges/H1.</li>
+</ul>
+<hr />
+<h2>5) Mini‑tabela dos 12 (resumo rápido)</h2>
+<table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Tipo</th>
+<th>Fiabilidade</th>
+<th>Melhor contexto</th>
+<th>Evitar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hammer</td>
+<td>Reversão</td>
+<td>Alta (em suporte)</td>
+<td>Suporte H1+/D1 + volume</td>
+<td>M1 chop</td>
+</tr>
+<tr>
+<td>Inverted Hammer</td>
+<td>Reversão</td>
+<td>Média</td>
+<td>Suporte com absorção</td>
+<td>Sem confirmação</td>
+</tr>
+<tr>
+<td>Shooting Star</td>
+<td>Reversão</td>
+<td>Alta (em resistência)</td>
+<td>Resistência + volume</td>
+<td>Trend day bull</td>
+</tr>
+<tr>
+<td>Bullish Engulfing</td>
+<td>Reversão</td>
+<td>Alta</td>
+<td>Suporte/VWAP reclaim</td>
+<td>Sem nível</td>
+</tr>
+<tr>
+<td>Bearish Engulfing</td>
+<td>Reversão</td>
+<td>Alta</td>
+<td>Resistência/sub VWAP</td>
+<td>Risk‑on/breadth forte</td>
+</tr>
+<tr>
+<td>Morning Star</td>
+<td>Reversão</td>
+<td>Alta</td>
+<td>Suporte D1/W1</td>
+<td>Intraday fraco</td>
+</tr>
+<tr>
+<td>Evening Star</td>
+<td>Reversão</td>
+<td>Alta</td>
+<td>Resistência D1/W1</td>
+<td>Pró‑tendência forte</td>
+</tr>
+<tr>
+<td>Doji</td>
+<td>Indecisão</td>
+<td>Baixa sozinho</td>
+<td>Pré‑break em nível</td>
+<td>Sem follow‑through</td>
+</tr>
+<tr>
+<td>Marubozu</td>
+<td>Continuação</td>
+<td>Média‑Alta</td>
+<td>OR/news com volume</td>
+<td>Fakeouts low‑vol</td>
+</tr>
+<tr>
+<td>Spinning Top</td>
+<td>Indecisão</td>
+<td>Média</td>
+<td>VA edges</td>
+<td>Fora de nível</td>
+</tr>
+<tr>
+<td>Piercing Line</td>
+<td>Reversão</td>
+<td>Média</td>
+<td>Ações/Índices com gaps</td>
+<td>FX puro</td>
+</tr>
+<tr>
+<td>Dark Cloud Cover</td>
+<td>Reversão</td>
+<td>Média</td>
+<td>Ações/Índices com gaps</td>
+<td>FX puro</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6) Tips &amp; Tricks</h2>
+<ul>
+<li><strong>Uma vela não é um sistema</strong>: junta <strong>nível + fluxo + trigger</strong>.  </li>
+<li><strong>Pavio ≠ sempre reversão</strong>: pavio grande pode ser <strong>continuação</strong> se houver <strong>aceitação</strong> acima/abaixo.  </li>
+<li><strong>Doji útil</strong>: só em <strong>níveis-chave</strong>; a próxima vela é quem decide.  </li>
+<li><strong>Marubozu</strong>: procura <strong>reteste</strong> ao corpo; evita perseguir.  </li>
+<li><strong>Engolfos</strong>: os melhores <strong>rompem micro‑estrutura</strong> (M5) e <strong>mantêm</strong> máximas/mínimas.  </li>
+<li><strong>Adapta por ativo</strong>: padrões de <strong>gap</strong> para índices/ações; em FX, foca <strong>engolfos/hammer/SS</strong>.  </li>
+<li><strong>Sessões</strong>: Londres 08:00–11:00 e Overlap 13:30–16:00 dão sinais <strong>mais limpos</strong>.  </li>
+<li><strong>Jornal</strong>: guarda <em>screenshots</em> do padrão + contexto; mede WR/RRR por padrão e sessão.</li>
+</ul>
+<hr />
+<h3>Conclusão</h3>
+<p>Ler velas é <strong>ler contexto</strong>. Usa estes 12 padrões como uma <strong>linguagem</strong> — confirma com <strong>nível, volume, VWAP e tendência</strong> — e executa com <strong>regra de risco</strong>. É assim que velas deixam de ser “desenhos” e passam a ser <strong>decisões</strong>.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Velas Japonesas — Leitura Essencial & 12 Padrões-Chave (PT‑PT)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

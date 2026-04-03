@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fases do Mercado — **Acumulação, Absorção, Impulso, Distribuição** (PT-PT) — Confluência</title>
+  <meta name="description" content="> Objetivo: reconhecer cada fase rapidamente e **explorar o melhor de cada uma** com entradas, saídas, TFs, sessões e ferramentas (VWAP, Volume Profile,...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Fases do Mercado — **Acumulação, Absorção, Impulso, Distribuição** (PT-PT)">
+  <meta property="og:description" content="> Objetivo: reconhecer cada fase rapidamente e **explorar o melhor de cada uma** com entradas, saídas, TFs, sessões e ferramentas (VWAP, Volume Profile,...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/fases-mercado.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fases do Mercado — **Acumulação, Absorção, Impulso, Distribuição** (PT-PT)">
+  <meta name="twitter:description" content="> Objetivo: reconhecer cada fase rapidamente e **explorar o melhor de cada uma** com entradas, saídas, TFs, sessões e ferramentas (VWAP, Volume Profile,...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/fases-mercado.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Fases do Mercado — **Acumulação, Absorção, Impulso, Distribuição** (PT-PT)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Fases do Mercado — **Acumulação, Absorção, Impulso, Distribuição** (PT-PT)</h1>
+    <p class="article-excerpt-lead">> Objetivo: reconhecer cada fase rapidamente e **explorar o melhor de cada uma** com entradas, saídas, TFs, sessões e ferramentas (VWAP, Volume Profile,...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">6 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Fases do Mercado — **Acumulação, Absorção, Impulso, Distribuição** (PT-PT)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Fases do Mercado — <strong>Acumulação, Absorção, Impulso, Distribuição</strong> (PT-PT)</h1>
+<blockquote>
+<p>Objetivo: reconhecer cada fase rapidamente e <strong>explorar o melhor de cada uma</strong> com entradas, saídas, TFs, sessões e ferramentas (VWAP, Volume Profile, Delta/CVD), mantendo <strong>RRR ≥ 1:2.5</strong> e gestão por <strong>ATR</strong>.</p>
+</blockquote>
+<hr />
+<h2>1) Mapa rápido das fases</h2>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>O que é</th>
+<th>Como reconhecer (sinais práticos)</th>
+<th>Onde/Quando funciona melhor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Acumulação</strong></td>
+<td>Construção de posição por players grandes numa base</td>
+<td>Faixa lateral “apertada”; <strong>POC</strong> estável; <strong>VAH/VAL</strong> bem definidos; <strong>BB squeeze</strong>; pavios inferiores &gt; superiores; <strong>CVD</strong> plano/positivo</td>
+<td>Antes de sessões fortes (Londres), em <strong>H1/H4</strong>; em suportes D1</td>
+</tr>
+<tr>
+<td><strong>Absorção</strong></td>
+<td>Contra-ordens “seguram” o preço enquanto o fluxo agressivo bate</td>
+<td><strong>Volume alto sem progresso</strong>; footprint mostra <strong>absorção</strong>; falhas de rompimento em nível</td>
+<td>Em <strong>VA edges</strong> (VAH/VAL), no <strong>VWAP</strong>, em máximos/mínimos do dia</td>
+</tr>
+<tr>
+<td><strong>Impulso</strong></td>
+<td>Deslocamento direcional com aceitação fora da faixa</td>
+<td><strong>Marubozu/engolfo</strong> + <strong>volume acima da média</strong>; <strong>VWAP</strong> inclina; <strong>ADX↑</strong>; <strong>FVGs</strong> aparecem</td>
+<td>Aberturas (08:00 GER40, 14:30 EUA), pós-dados (13:30/15:00/15:30)</td>
+</tr>
+<tr>
+<td><strong>Distribuição</strong></td>
+<td>Descarregar posição em alta; topo arredondado / range amplo</td>
+<td><strong>Faixa</strong> com topos múltiplos; <strong>POC</strong> sobe e depois estabiliza; divergências (RSI/CVD); <strong>clímax de volume</strong> nos picos</td>
+<td>Em resistências H1/D1; finais de sessão; pós-rali prolongado</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2) Playbooks por fase (entradas, gestão, invalidação)</h2>
+<h3>A) <strong>Acumulação</strong> → preparar a saída do range</h3>
+<ul>
+<li><strong>Plano</strong>: Comprar <strong>perto do VAL</strong> (ou vender no caso inverso perto do VAH) com alvo no <strong>POC/VAH</strong>.  </li>
+<li><strong>Confirmações</strong>: BB 20/2 <strong>squeeze</strong>; <strong>CVD</strong> a melhorar; <strong>falsos breaks</strong> que voltam para dentro.  </li>
+<li><strong>Entrada (long)</strong>: rejeição clara do <strong>VAL</strong> + candle de continuação; ou <strong>reclaim</strong> do <strong>VWAP</strong> vindo de baixo.  </li>
+<li><strong>SL</strong>: abaixo do <strong>VAL</strong>/mínimo da base (ATR×1.5).  </li>
+<li><strong>TP</strong>: <strong>POC</strong> (parcial) e <strong>VAH</strong> (final); deixa <em>runner</em> se romper VAH com volume.  </li>
+<li><strong>Falhas comuns</strong>: forçar trade no meio da Value Area; ignorar calendário (CPI/NFP/EIA).  </li>
+</ul>
+<p><strong>Quando usar</strong>: antes de Londres (FX/GER40), manhã europeia para Ouro; H1/H4 melhor que M5.</p>
+<hr />
+<h3>B) <strong>Absorção</strong> → fade tático ou “espera pelo flip”</h3>
+<ul>
+<li><strong>Plano</strong>: Operar o <strong>reclaim</strong> depois de uma <strong>sweep</strong> (varrimento) que falha; ou <strong>aguardar</strong> virar iniciativa.  </li>
+<li><strong>Sinais</strong>: volume <strong>alto sem avanço</strong>; pavios repetidos; footprint com <strong>icebergs</strong>; <strong>delta divergente</strong>.  </li>
+<li><strong>Entrada (fade)</strong>: após sweep do <strong>VA edge/YH/YL</strong> e <strong>fecho de volta</strong> ao range; confirma com queda do volume no contra-movimento.  </li>
+<li><strong>SL</strong>: além do nível varrido + buffer.  </li>
+<li><strong>TP</strong>: <strong>POC</strong> (parcial) e lado oposto da VA.  </li>
+<li><strong>Alternativa (pro-tendência)</strong>: se a absorção <strong>cede</strong> e há <strong>aceitação</strong> fora, troca o <em>bias</em> e entra no <strong>reteste</strong> do nível.  </li>
+</ul>
+<p><strong>Quando usar</strong>: VAH/VAL, <strong>VWAP</strong>, máximos/mínimos do dia; muito forte no overlap 13:30–16:00.</p>
+<hr />
+<h3>C) <strong>Impulso</strong> → expansion → retest</h3>
+<ul>
+<li><strong>Plano</strong>: Não perseguir a primeira vela. Esperar <strong>1–3 velas</strong> e <strong>entrar no reteste</strong> (OR edge, VWAP, FVG).  </li>
+<li><strong>Sinais</strong>: <strong>break convincente</strong> com volume; <strong>VWAP slope</strong> a favor; <strong>FVG</strong> no M5/M15.  </li>
+<li><strong>Entrada</strong>: reteste a <strong>VWAP/OR/edge do range</strong> ou <strong>FVG</strong> que <strong>segura</strong>; candle de continuação.  </li>
+<li><strong>SL</strong>: para lá do reteste (ATR×2).  </li>
+<li><strong>TP</strong>: H1/H4 <strong>níveis</strong> ou <strong>VA edges</strong>; <em>trail</em> por <strong>Supertrend (ATR10, 2.8–3.2)</strong>.  </li>
+<li><strong>Evitar</strong>: clicar nos primeiros segundos de notícia/abertura (slippage/spread).</li>
+</ul>
+<p><strong>Quando usar</strong>: Aberturas (08:00/14:30), dados (13:30/15:00/15:30), regimes <strong>Risk-On/Off</strong> claros.</p>
+<hr />
+<h3>D) <strong>Distribuição</strong> → vender força / gerir saídas</h3>
+<ul>
+<li><strong>Plano</strong>: Vender <strong>rejeições</strong> no <strong>VAH/resistência</strong> com divergência; ou <strong>descarregar longs</strong> em clímax.  </li>
+<li><strong>Sinais</strong>: topos múltiplos; <strong>CVD</strong> falha em fazer novos máximos; <strong>RSI</strong> diverge; <strong>POC</strong> estabiliza no topo.  </li>
+<li><strong>Entrada (short)</strong>: falha de rompimento do topo + fecho <strong>abaixo</strong> do nível; de preferência <strong>abaixo do VWAP</strong>.  </li>
+<li><strong>SL</strong>: acima do topo varrido.  </li>
+<li><strong>TP</strong>: <strong>POC</strong> e <strong>VAL</strong>; considerar <em>runner</em> se romper VAL com aceitação.  </li>
+<li><strong>Gestão de longs</strong>: realizar <strong>parciais</strong> no clímax (pavio + volume) e <em>trail</em> mais apertado.</li>
+</ul>
+<p><strong>Quando usar</strong>: finais de sessão (US 20:00–21:30), após ralis extensos, em resistências D1.</p>
+<hr />
+<h2>3) Multi-TF e Sessões (como encaixar)</h2>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Âncora (bias)</th>
+<th>Estrutura</th>
+<th>Trigger</th>
+<th>Sessão “A+”</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acumulação</td>
+<td><strong>H1/H4</strong></td>
+<td><strong>M15</strong> (base/VA)</td>
+<td><strong>M5</strong> (reclaim/edge)</td>
+<td><strong>Pré-Londres</strong> 07:30–08:00; manhã EU</td>
+</tr>
+<tr>
+<td>Absorção</td>
+<td><strong>H1</strong></td>
+<td><strong>M15</strong> (VA edge/YH/YL)</td>
+<td><strong>M5</strong> (fecho de volta)</td>
+<td><strong>08:00–11:00</strong> e <strong>13:30–16:00</strong></td>
+</tr>
+<tr>
+<td>Impulso</td>
+<td><strong>H1</strong> (ADX/VWAP)</td>
+<td><strong>M15</strong> (OR/FVG)</td>
+<td><strong>M5</strong> (retest)</td>
+<td><strong>Aberturas</strong> + <strong>pós-dados</strong></td>
+</tr>
+<tr>
+<td>Distribuição</td>
+<td><strong>H1/H4</strong></td>
+<td><strong>M15</strong> (topo/POC)</td>
+<td><strong>M5</strong> (rejeição)</td>
+<td><strong>Fim NY</strong> 20:00–21:30</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4) Por ativo (onde cada fase brilha)</h2>
+<ul>
+<li><strong>FX majors (EURUSD/GBPUSD/USDJPY)</strong>  </li>
+<li><strong>Acumulação</strong>: ranges H1 antes de Londres.  </li>
+<li><strong>Absorção</strong>: VA edges e <strong>YH/YL</strong> com tick volume relativo.  </li>
+<li><strong>Impulso</strong>: 08:00 break e 13:30 dados EUA.  </li>
+<li>
+<p><strong>Distribuição</strong>: fim de dia, especialmente sexta.</p>
+</li>
+<li>
+<p><strong>XAUUSD (Ouro)</strong>  </p>
+</li>
+<li><strong>Acumulação</strong>: bases H1 com BB squeeze.  </li>
+<li><strong>Absorção</strong>: pavios longos no VWAP/POC.  </li>
+<li><strong>Impulso</strong>: CPI/NFP/ISM; procura <strong>FVG</strong> M5.  </li>
+<li>
+<p><strong>Distribuição</strong>: após spikes de notícia; clímax + retração VWAP.</p>
+</li>
+<li>
+<p><strong>Índices (GER40/US500/NAS100)</strong>  </p>
+</li>
+<li><strong>Acumulação</strong>: pré-abertura (OR estreito).  </li>
+<li><strong>Absorção</strong>: <strong>OR edges</strong> e <strong>VA edges</strong>.  </li>
+<li><strong>Impulso</strong>: 08:00 GER40; 14:30 EUA (trend day).  </li>
+<li>
+<p><strong>Distribuição</strong>: 20:00–21:30 (fade para VWAP/VA).</p>
+</li>
+<li>
+<p><strong>WTI/Brent</strong>  </p>
+</li>
+<li><strong>Acumulação</strong>: antes de <strong>EIA 15:30</strong> (quartas).  </li>
+<li><strong>Absorção</strong>: edges do profile na primeira hora US.  </li>
+<li><strong>Impulso</strong>: após EIA ou OPEP+.  </li>
+<li>
+<p><strong>Distribuição</strong>: fim de sessão US.</p>
+</li>
+<li>
+<p><strong>Cripto (BTC/ETH)</strong>  </p>
+</li>
+<li><strong>Acumulação</strong>: D1/H4 bases; fins de semana.  </li>
+<li><strong>Absorção</strong>: edges de ranges com delta divergente.  </li>
+<li><strong>Impulso</strong>: notícias/ETFs; sessões US/Europa.  </li>
+<li><strong>Distribuição</strong>: spikes em liquidez fina; atenção a <em>wicks</em>.</li>
+</ul>
+<hr />
+<h2>5) Ferramentas certas por fase</h2>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Ferramentas “core”</th>
+<th>O que procurar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acumulação</td>
+<td><strong>Volume Profile (POC/VAH/VAL)</strong>, <strong>BB squeeze</strong>, <strong>VWAP plano</strong></td>
+<td>Base “apertada”, aceitação dentro da VA</td>
+</tr>
+<tr>
+<td>Absorção</td>
+<td><strong>Footprint/CVD</strong>, <strong>Delta divergente</strong>, <strong>Orderflow</strong></td>
+<td>Volume alto sem progresso, <strong>icebergs</strong></td>
+</tr>
+<tr>
+<td>Impulso</td>
+<td><strong>VWAP slope</strong>, <strong>FVG</strong> (M5/M15), <strong>ADX↑</strong>, <strong>OR 30’</strong></td>
+<td>Break com volume, <strong>retest</strong> que segura</td>
+</tr>
+<tr>
+<td>Distribuição</td>
+<td><strong>RSI/CVD divergências</strong>, <strong>POC alto</strong>, <strong>pavios superiores</strong></td>
+<td>Clímax de volume, falhas no topo</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6) Transições &amp; gestão</h2>
+<ul>
+<li><strong>Acumulação → Impulso</strong>: confirma <strong>fecho fora da VA</strong> + <strong>volume</strong> + <strong>VWAP a inclinar</strong>; entra no <strong>retest</strong>.  </li>
+<li><strong>Impulso → Distribuição</strong>: procura <strong>clímax</strong> (pavio + volume) + <strong>divergência</strong>; reduz posição, ativa <em>trailing</em>.  </li>
+<li><strong>Distribuição → Nova acumulação</strong>: marca o novo <strong>POC</strong> e deixa o preço revelar a nova VA; evita overtrading.  </li>
+<li><strong>Absorção</strong> é <strong>ponte</strong>: decide se há <strong>reclaim</strong> (fade) ou <strong>aceitação</strong> (continuação).</li>
+</ul>
+<hr />
+<h2>7) Regras de ouro (checklist)</h2>
+<ul>
+<li>[ ] Identifiquei a <strong>fase</strong> (pelo menos 2 sinais objetivos)?  </li>
+<li>[ ] <strong>Nível</strong> H1/H4 (S/R, VA edge, YH/YL, VWAP) alinhado com a fase?  </li>
+<li>[ ] <strong>Volume</strong> confirma (acima/abaixo da média conforme a fase)?  </li>
+<li>[ ] Entrada por <strong>retest</strong>, não por FOMO? <strong>SL técnico</strong> + <strong>ATR</strong>?  </li>
+<li>[ ] <strong>RRR ≥ 1:2.5</strong> e plano de <strong>parciais</strong> (POC/VA/H1)?  </li>
+<li>[ ] Calendário: há dados nos próximos <strong>30–60 min</strong>?  </li>
+<li>[ ] 2 perdas seguidas? <strong>Parar</strong> por hoje.</li>
+</ul>
+<hr />
+<h3>Dicas finais</h3>
+<ul>
+<li><strong>Acumulação/Distribuição</strong> dão <strong>os melhores RRR</strong>; <strong>Impulso</strong> dá <strong>probabilidade</strong>.  </li>
+<li><strong>Absorção</strong> separa “sweep” de “break”: aprende a gostar de <strong>esperar</strong>.  </li>
+<li>Usa <strong>H1 → M15 → M5</strong> (e M1 só para precisão).  </li>
+<li>O <strong>edge</strong> está em <strong>repetir o mesmo plano</strong> e <strong>medir</strong> por fase/sessão/ativo no teu diário.</li>
+</ul>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Fases do Mercado — **Acumulação, Absorção, Impulso, Distribuição** (PT-PT)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

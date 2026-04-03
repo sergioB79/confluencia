@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Prático de Indicadores — Ajustes por Timeframe e Ativo — Confluência</title>
+  <meta name="description" content="> **Objetivo**: dar-te presets rápidos e explicados para 10 indicadores clássicos. Para cada um, tens uma **explicação breve**, os **parâmetros base**, e...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Guia Prático de Indicadores — Ajustes por Timeframe e Ativo">
+  <meta property="og:description" content="> **Objetivo**: dar-te presets rápidos e explicados para 10 indicadores clássicos. Para cada um, tens uma **explicação breve**, os **parâmetros base**, e...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/guia-indicadores.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guia Prático de Indicadores — Ajustes por Timeframe e Ativo">
+  <meta name="twitter:description" content="> **Objetivo**: dar-te presets rápidos e explicados para 10 indicadores clássicos. Para cada um, tens uma **explicação breve**, os **parâmetros base**, e...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/guia-indicadores.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Guia Prático de Indicadores — Ajustes por Timeframe e Ativo</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Guia Prático de Indicadores — Ajustes por Timeframe e Ativo</h1>
+    <p class="article-excerpt-lead">> **Objetivo**: dar-te presets rápidos e explicados para 10 indicadores clássicos. Para cada um, tens uma **explicação breve**, os **parâmetros base**, e...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">6 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Guia Prático de Indicadores — Ajustes por Timeframe e Ativo">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Guia Prático de Indicadores — Ajustes por Timeframe e Ativo</h1>
+<blockquote>
+<p><strong>Objetivo</strong>: dar-te presets rápidos e explicados para 10 indicadores clássicos. Para cada um, tens uma <strong>explicação breve</strong>, os <strong>parâmetros base</strong>, e <strong>como/porquê ajustar</strong> por timeframe (TF) e por classe de ativo (Forex, Ouro, Índices, Cripto).<br />
+<strong>Nota geral</strong>: estes valores são pontos de partida. Afina sempre ao teu mercado e regime de volatilidade atual.</p>
+</blockquote>
+<hr />
+<h2>1) RSI (Relative Strength Index)</h2>
+<p><strong>Para que serve</strong><br />
+Mede a velocidade/magnitude de variações de preço (momentum). Útil para identificar <em>overbought/oversold</em>, divergências e força do movimento.</p>
+<p><strong>Base</strong> (H1/D1): Período <strong>14</strong>; níveis <strong>70/30</strong>.</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5 (scalp)</strong>: período <strong>7–9</strong>; níveis <strong>80/20</strong> — respostas mais rápidas num ambiente ruidoso.<br />
+- <strong>M15–M30</strong>: período <strong>10–14</strong>; níveis <strong>75/25</strong> — equilibra velocidade e fiabilidade.<br />
+- <strong>H4–D1 (swing)</strong>: período <strong>14–21</strong>; níveis <strong>70/30</strong> — suaviza ruído e foca movimentos maiores.</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: manter <strong>70/30</strong>; usar com filtro de tendência (ex.: média móvel) para evitar contra-tendência.<br />
+- <strong>XAUUSD (Ouro)</strong>: níveis <strong>75/25</strong> — maior volatilidade exige margens mais largas.<br />
+- <strong>Índices (GER40/US500)</strong>: <strong>65/35</strong> em bull markets prolongados (tendência tende a “empurrar” o RSI).<br />
+- <strong>Cripto (BTC/ETH)</strong>: <strong>80/20</strong>; período <strong>9–14</strong> — ruído elevado.</p>
+<hr />
+<h2>2) MACD (12/26/9 padrão)</h2>
+<p><strong>Para que serve</strong><br />
+Combina tendências de curto e longo prazo (EMAs) e um sinal (9) para cruzes e força (histograma).</p>
+<p><strong>Base</strong> (H1/D1): <strong>12/26/9 (EMA)</strong>.</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5</strong>: <strong>6/13/5</strong> — acelera sinal para scalping.<br />
+- <strong>M15–M30</strong>: <strong>8/21/9</strong> — menos ruído, mantém reatividade.<br />
+- <strong>H4–D1</strong>: <strong>12/26/9</strong> ou <strong>19/39/9</strong> — mais lento, mas limpo para swing.</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: <strong>12/26/9</strong>; dar atenção a cruzes + histograma nas quebras.<br />
+- <strong>XAUUSD</strong>: <strong>8/21/9</strong> — responde melhor a impulsos rápidos.<br />
+- <strong>Índices</strong>: <strong>12/26/9</strong>; filtrar por direção macro.<br />
+- <strong>Cripto</strong>: <strong>24/52/9</strong> — suaviza ruído extremo.</p>
+<hr />
+<h2>3) Médias Móveis (EMA/SMA)</h2>
+<p><strong>Para que servem</strong><br />
+Identificar direção/estrutura de tendência, pullbacks e dinâmicas de suporte/resistência dinâmicos.</p>
+<p><strong>Base</strong> (H1/D1): <strong>EMA 20/50</strong>; <strong>SMA 50/200</strong> (tendência de longo prazo).</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5</strong>: <strong>EMA 9/21</strong> — guia de impulso para entradas rápidas.<br />
+- <strong>M15–M30</strong>: <strong>EMA 10/30</strong> ou <strong>20/50</strong> — equilíbrio entre velocidade e fiabilidade.<br />
+- <strong>H4–D1</strong>: <strong>SMA 50/200</strong> + <strong>EMA 20/50</strong> — estrutura + reação.</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: <strong>EMA 20/50</strong> para pullbacks “limpos”.<br />
+- <strong>XAUUSD</strong>: <strong>EMA 21/55</strong> — suaviza volatilidade.<br />
+- <strong>Índices</strong>: <strong>EMA 20</strong> como “linha de vida” da tendência.<br />
+- <strong>Cripto</strong>: <strong>EMA 21/50/200</strong> para reduzir <em>whipsaws</em>.</p>
+<hr />
+<h2>4) Bollinger Bands (BB)</h2>
+<p><strong>Para que servem</strong><br />
+Mede desvio do preço à média (Bandas), útil para <em>squeeze</em>, expansões e reversões à média.</p>
+<p><strong>Base</strong> (H1/D1): <strong>Período 20; Desvio 2.0</strong>.</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5</strong>: <strong>20; 2.2</strong> — dá mais margem ao ruído.<br />
+- <strong>M15–M30</strong>: <strong>20; 2.1</strong> — intermédio.<br />
+- <strong>H4–D1</strong>: <strong>20; 2.0</strong> — padrão consolidado.</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: <strong>20; 2.0</strong>; procurar <em>squeeze</em> + break.<br />
+- <strong>XAUUSD</strong>: <strong>20; 2.4</strong> — maior vol.<br />
+- <strong>Índices</strong>: <strong>20; 2.0</strong>; observar <em>walk the band</em> em tendências fortes.<br />
+- <strong>Cripto</strong>: <strong>20; 2.5</strong> — absorve spikes.</p>
+<hr />
+<h2>5) Stochastic Oscillator</h2>
+<p><strong>Para que serve</strong><br />
+Compara o fecho com o intervalo de preços num período; bom para identificar <em>overbought/oversold</em> em <em>ranges</em> e divergências.</p>
+<p><strong>Base</strong> (H1/D1): <strong>%K 14, %D 3, suav. 3; níveis 80/20</strong>.</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5</strong>: <strong>%K 9, %D 3; 85/15</strong> — mais sensível para <em>scalp</em>.<br />
+- <strong>M15–M30</strong>: <strong>%K 14, %D 3; 80/20</strong> — mais estável.<br />
+- <strong>H4–D1</strong>: <strong>%K 21, %D 3; 80/20</strong> — reduz falsos sinais.</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: procurar divergências alinhadas com a tendência.<br />
+- <strong>XAUUSD</strong>: <strong>%K 9–12</strong> — responde melhor a impulsos.<br />
+- <strong>Índices</strong>: manter <strong>80/20</strong>; evitar contra-tendência agressiva.<br />
+- <strong>Cripto</strong>: <strong>85/15</strong>; combinar com MAs.</p>
+<hr />
+<h2>6) ATR (Average True Range)</h2>
+<p><strong>Para que serve</strong><br />
+Mede volatilidade. Usado para <em>position sizing</em>, <em>stops</em> e <em>take profits</em> por multiplicadores.</p>
+<p><strong>Base</strong> (H1/D1): <strong>Período 14</strong>.</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5</strong>: <strong>14</strong>; Stop ≈ <strong>1.5×ATR</strong> (scalps curtos).<br />
+- <strong>M15–M30</strong>: <strong>14</strong>; Stop ≈ <strong>2.0×ATR</strong>.<br />
+- <strong>H4–D1</strong>: <strong>14</strong>; Stop ≈ <strong>2.5–3.0×ATR</strong> (respira swings).</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: TP por múltiplos de ATR (ex.: 1:2 a 1:3).<br />
+- <strong>XAUUSD</strong>: adicionar <strong>+0.5×</strong> ao multiplicador (mais vol.).<br />
+- <strong>Índices</strong>: manter; rever consoante regime.<br />
+- <strong>Cripto</strong>: <strong>+0.5–1.0×</strong> multiplicador.</p>
+<hr />
+<h2>7) ADX (+DI / −DI)</h2>
+<p><strong>Para que serve</strong><br />
+Quantifica força de tendência (sem direção). Ajuda a filtrar setups quando há “chop”.</p>
+<p><strong>Base</strong> (H1/D1): <strong>Período 14</strong>; tendência útil quando <strong>ADX &gt; 20–25</strong>.</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5</strong>: <strong>7–10</strong>; evitar operar com <strong>ADX &lt; 20</strong>.<br />
+- <strong>M15–M30</strong>: <strong>14</strong>; filtra entradas fracas.<br />
+- <strong>H4–D1</strong>: <strong>14–20</strong>; fortes tendências <strong>&gt; 25–30</strong>.</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: confirmar <em>breakouts</em> com <strong>&gt;25</strong>.<br />
+- <strong>XAUUSD</strong>: <strong>10–14</strong> — picos frequentes; atenção a falsos arranques.<br />
+- <strong>Índices</strong>: cuidado com <em>overfilter</em> em bull markets (tendência “sempre ligada”).<br />
+- <strong>Cripto</strong>: <strong>10–14</strong>; sinais voláteis — usar com outro filtro.</p>
+<hr />
+<h2>8) Ichimoku (9/26/52 padrão)</h2>
+<p><strong>Para que serve</strong><br />
+Sistema completo de tendência, suporte/resistência dinâmicos e <em>timing</em>. Observa Tenkan/Kijun, Kumo e Chikou.</p>
+<p><strong>Base</strong> (H1/D1): <strong>9/26/52</strong>; sinal forte quando o fecho está <strong>acima/abaixo</strong> da Kumo e a <strong>Chikou</strong> confirma.</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5</strong>: <strong>5/13/26</strong> — torna o sistema mais rápido.<br />
+- <strong>M15–M30</strong>: <strong>9/26/52</strong> — equilíbrio clássico.<br />
+- <strong>H4–D1</strong>: <strong>9/26/52</strong>; <strong>Chikou</strong> atrasada 26.</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: usar <em>TK cross</em> + Kumo como filtro.<br />
+- <strong>XAUUSD</strong>: <strong>7/22/44</strong> — ligeiro ajuste para volatilidade.<br />
+- <strong>Índices</strong>: <strong>9/26/52</strong>; ótimo em <em>trend following</em>.<br />
+- <strong>Cripto</strong>: <strong>10/30/60</strong> — suaviza ruído.</p>
+<hr />
+<h2>9) Supertrend</h2>
+<p><strong>Para que serve</strong><br />
+Indicador de tendência baseado em ATR; alterna cor/lado conforme direção. Óptimo para <em>trail stops</em> e manter posições em tendência.</p>
+<p><strong>Base</strong> (H1/D1): <strong>ATR 10; Multiplicador 3.0</strong>.</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5</strong>: <strong>ATR 10; Mult 2.5</strong> — mais rápido para <em>scalp</em>.<br />
+- <strong>M15–M30</strong>: <strong>ATR 10–12; Mult 2.8–3.0</strong> — equilíbrio.<br />
+- <strong>H4–D1</strong>: <strong>ATR 10–14; Mult 3.0–3.5</strong> — menos <em>whipsaws</em>.</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: <strong>ATR 10; Mult 3.0</strong> — padrão sólido.<br />
+- <strong>XAUUSD</strong>: <strong>ATR 10; Mult 3.2–3.5</strong> — tolera spikes.<br />
+- <strong>Índices</strong>: <strong>ATR 10; Mult 2.8–3.2</strong> — mantém-te na tendência.<br />
+- <strong>Cripto</strong>: <strong>ATR 10; Mult 3.5–4.0</strong> — reduz ruído extremo.</p>
+<hr />
+<h2>10) Parabolic SAR</h2>
+<p><strong>Para que serve</strong><br />
+Trailing stop/indicador de inversão tendencial. Bom para saídas e <em>trail</em>, menos fiável em <em>ranges</em>.</p>
+<p><strong>Base</strong> (H1/D1): <strong>Step 0.02</strong>; <strong>Máx 0.2</strong>.</p>
+<p><strong>Ajustes por TF</strong><br />
+- <strong>M5</strong>: <strong>Step 0.03; Máx 0.2</strong> — acelera resposta.<br />
+- <strong>M15–M30</strong>: <strong>Step 0.02–0.03</strong> — intermédio.<br />
+- <strong>H4–D1</strong>: <strong>Step 0.01–0.02; Máx 0.2</strong> — maior estabilidade.</p>
+<p><strong>Ajustes por Ativo</strong><br />
+- <strong>Forex</strong>: <strong>Step 0.02</strong>; útil como trailing.<br />
+- <strong>XAUUSD</strong>: <strong>Step 0.02</strong>; atenção ao ruído em <em>chop</em>.<br />
+- <strong>Índices</strong>: <strong>Step 0.02; Máx 0.2</strong> — bom seguidor de tendência.<br />
+- <strong>Cripto</strong>: <strong>Step 0.01–0.02; Máx 0.2</strong> — não exagerar a sensibilidade.</p>
+<hr />
+<h2>Como aplicar (Checklist rápido)</h2>
+<ol>
+<li><strong>Define o regime</strong>: tendência, range, volatilidade (usa ATR/ADX).  </li>
+<li><strong>Escolhe o TF de decisão</strong> (ex.: H1) e um TF de execução (ex.: M5–M15).  </li>
+<li><strong>Seleciona 1–2 indicadores de tendência</strong> (MAs/Ichimoku/Supertrend) + <strong>1 de momentum</strong> (RSI/MACD/Stoch) + <strong>1 de risco</strong> (ATR).  </li>
+<li><strong>Afina parâmetros</strong> conforme TF e ativo (tabela acima).  </li>
+<li><strong>Valida com dados recentes</strong> (paper trading/backtest simples).  </li>
+<li><strong>Regista métricas</strong> (RRR, %win, drawdown) e itera.</li>
+</ol>
+<blockquote>
+<p><strong>Dica</strong>: sempre que ampliares o desvio/níveis (BB/RSI/Stoch) é para <em>absorver ruído</em>; sempre que reduzes, é para <em>ganhar reatividade</em> — o custo é mais falsos sinais.</p>
+</blockquote>
+<hr />
+<h3>Licença e uso</h3>
+<p>Este guia é prático e opinativo; podes adaptar e reutilizar livremente (sem garantias). Faz a tua validação e gestão de risco.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Guia Prático de Indicadores — Ajustes por Timeframe e Ativo')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

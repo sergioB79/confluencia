@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padrões de Várias Velas — Guia Essencial (PT‑PT) — Confluência</title>
+  <meta name="description" content="> **Objetivo**: dominar os **padrões multi‑vela** que realmente contam. O que são, como ler, **quando importam** (contexto, TF, sessões) e **quando são...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Padrões de Várias Velas — Guia Essencial (PT‑PT)">
+  <meta property="og:description" content="> **Objetivo**: dominar os **padrões multi‑vela** que realmente contam. O que são, como ler, **quando importam** (contexto, TF, sessões) e **quando são...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/padroes-multivela-essenciais.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Padrões de Várias Velas — Guia Essencial (PT‑PT)">
+  <meta name="twitter:description" content="> **Objetivo**: dominar os **padrões multi‑vela** que realmente contam. O que são, como ler, **quando importam** (contexto, TF, sessões) e **quando são...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/padroes-multivela-essenciais.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Padrões de Várias Velas — Guia Essencial (PT‑PT)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Padrões de Várias Velas — Guia Essencial (PT‑PT)</h1>
+    <p class="article-excerpt-lead">> **Objetivo**: dominar os **padrões multi‑vela** que realmente contam. O que são, como ler, **quando importam** (contexto, TF, sessões) e **quando são...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">7 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Padrões de Várias Velas — Guia Essencial (PT‑PT)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Padrões de Várias Velas — Guia Essencial (PT‑PT)</h1>
+<blockquote>
+<p><strong>Objetivo</strong>: dominar os <strong>padrões multi‑vela</strong> que realmente contam. O que são, como ler, <strong>quando importam</strong> (contexto, TF, sessões) e <strong>quando são ruído</strong>. Inclui uma <strong>tabela‑resumo</strong>, <em>checklist</em> de confirmação e notas por ativos (FX, Ouro, Índices, Cripto, WTI).<br />
+<em>Regra base</em>: confirmar com <strong>nível</strong> (H1/H4/D1), <strong>VWAP/POC</strong>, <strong>volume</strong> e <strong>regime</strong> (Risk‑On/Off). <strong>RRR ≥ 1:2.5</strong>.</p>
+</blockquote>
+<hr />
+<h2>1) Como pensar sobre padrões multi‑vela</h2>
+<ul>
+<li><strong>Estrutura</strong> &gt; forma: um padrão é um <strong>capítulo</strong> da história (acumulação, absorção, impulso, distribuição).  </li>
+<li><strong>Timeframe importa</strong>: quanto <strong>mais alto</strong> (H4/D1), mais fiável. Em intraday, valida em <strong>H1/M15</strong> e executa em <strong>M5</strong>.  </li>
+<li><strong>Sessões mandam</strong>: <strong>Londres (08:00–11:00)</strong> e <strong>Overlap (13:30–16:00)</strong> produzem os sinais mais limpos para FX/Ouro/Índices.  </li>
+<li><strong>Gaps</strong>: padrões com <strong>gap</strong> são nativos de <strong>ações/índices</strong>. Em <strong>Forex</strong>, usa equivalentes relativos (“abertura fora do range”).</li>
+</ul>
+<hr />
+<h2>2) Os 12 padrões multi‑vela que valem o teu tempo</h2>
+<blockquote>
+<p><strong>Legenda</strong>: <strong>Tipo</strong> (Reversão/Continuação/Indecisão) • <strong>Fiabilidade</strong> (Alta/Média/Baixa) • <strong>Brilha</strong> (onde) • <strong>Ruído</strong> (onde não usar) • <strong>Confirmação</strong> (o que valida).</p>
+</blockquote>
+<h3>1) <strong>Tweezer Tops / Bottoms</strong> (Pinças)</h3>
+<ul>
+<li><strong>Tipo</strong>: Reversão • <strong>Fiabilidade</strong>: Média‑Alta  </li>
+<li><strong>Sinal</strong>: Dois topos/fundos com <strong>mesmo nível</strong> (máximos/mínimos iguais) e rejeição.  </li>
+<li><strong>Brilha</strong>: Em <strong>resistência/suporte H1+</strong>, junto a <strong>VAH/VAL</strong> (Profile).  </li>
+<li><strong>Ruído</strong>: M1/M5 com <em>spread</em> alto (XAU/NAS).  </li>
+<li><strong>Confirmação</strong>: <strong>Quebra</strong> do range das pinças + <strong>volume</strong>; <strong>reclaim</strong> de VWAP.</li>
+</ul>
+<h3>2) <strong>Inside Bar (IB) / Mother Bar (MB)</strong></h3>
+<ul>
+<li><strong>Tipo</strong>: Continuação / Pausa • <strong>Fiabilidade</strong>: Média  </li>
+<li><strong>Sinal</strong>: Vela interna <strong>completamente contida</strong> na anterior (MB).  </li>
+<li><strong>Brilha</strong>: Após impulso claro; <strong>OR 30’</strong> consolidado.  </li>
+<li><strong>Ruído</strong>: Mercado sem direção/sem volume.  </li>
+<li><strong>Confirmação</strong>: <strong>Break</strong> da MB <strong>com aceitação</strong> (fecho fora + volume).</li>
+</ul>
+<h3>3) <strong>Outside Bar / Outside Day</strong> (OCB/OD)</h3>
+<ul>
+<li><strong>Tipo</strong>: Reversão/Continuação (depende do fecho) • <strong>Fiabilidade</strong>: Média  </li>
+<li><strong>Sinal</strong>: Vela com <strong>máximo e mínimo</strong> fora da anterior.  </li>
+<li><strong>Brilha</strong>: Em <strong>notícias/OR</strong>, mudando a posse.  </li>
+<li><strong>Ruído</strong>: Sem nível; <em>whipsaw</em> em chop.  </li>
+<li><strong>Confirmação</strong>: <strong>Fecho</strong> a favor do lado vencedor + reteste que segura.</li>
+</ul>
+<h3>4) <strong>Harami Bull/Bear</strong> (Grávida)</h3>
+<ul>
+<li><strong>Tipo</strong>: Reversão suave/pausa • <strong>Fiabilidade</strong>: Média  </li>
+<li><strong>Sinal</strong>: Vela pequena <strong>dentro</strong> do corpo da anterior (oposto do engolfo).  </li>
+<li><strong>Brilha</strong>: Em <strong>níveis</strong>, a sinalizar <strong>perda de momentum</strong>.  </li>
+<li><strong>Ruído</strong>: Sozinho, em TF baixo.  </li>
+<li><strong>Confirmação</strong>: <strong>Quebra</strong> do harami a favor da reversão + volume.</li>
+</ul>
+<h3>5) <strong>Harami Cross</strong> (com Doji)</h3>
+<ul>
+<li><strong>Tipo</strong>: Reversão/Indecisão forte • <strong>Fiabilidade</strong>: Média‑Alta  </li>
+<li><strong>Sinal</strong>: <strong>Doji</strong> dentro do corpo da vela anterior.  </li>
+<li><strong>Brilha</strong>: Em D1/H4 nos <strong>majors/índices</strong>.  </li>
+<li><strong>Ruído</strong>: Intraday sem nível.  </li>
+<li><strong>Confirmação</strong>: Candle seguinte fecha <strong>para fora</strong> do range do harami.</li>
+</ul>
+<h3>6) <strong>Three White Soldiers / Three Black Crows</strong></h3>
+<ul>
+<li><strong>Tipo</strong>: Continuação/Reversão de força • <strong>Fiabilidade</strong>: Alta  </li>
+<li><strong>Sinal</strong>: <strong>3 velas</strong> consecutivas de corpo cheio na mesma direção.  </li>
+<li><strong>Brilha</strong>: Início de <strong>trend days</strong>; saídas de base em D1/H4.  </li>
+<li><strong>Ruído</strong>: Gravado contra zonas macro.  </li>
+<li><strong>Confirmação</strong>: Pullback ao 50% do bloco de 3 velas segura com volume.</li>
+</ul>
+<h3>7) <strong>Three Inside Up / Three Inside Down</strong></h3>
+<ul>
+<li><strong>Tipo</strong>: Reversão • <strong>Fiabilidade</strong>: Média  </li>
+<li><strong>Sinal</strong>: <strong>Harami</strong> + <strong>confirmação</strong> na 3.ª vela.  </li>
+<li><strong>Brilha</strong>: Em suporte/resistência claros.  </li>
+<li><strong>Ruído</strong>: Chop sem direção.  </li>
+<li><strong>Confirmação</strong>: Quebra da 2.ª vela a favor do padrão.</li>
+</ul>
+<h3>8) <strong>Rising / Falling Three Methods</strong></h3>
+<ul>
+<li><strong>Tipo</strong>: Continuação • <strong>Fiabilidade</strong>: Alta  </li>
+<li><strong>Sinal</strong>: Vela forte → <strong>3–5 velas pequenas</strong> em contra‑tendência → vela forte na direção inicial.  </li>
+<li><strong>Brilha</strong>: <strong>Trend days</strong>; após OR break sustentado.  </li>
+<li><strong>Ruído</strong>: Sem volume ou com inversão macro.  </li>
+<li><strong>Confirmação</strong>: Última vela <strong>rompe</strong> o topo/fundo da vela 1 com volume.</li>
+</ul>
+<h3>9) <strong>Mat Hold</strong> (variação avançada dos “Three Methods”)</h3>
+<ul>
+<li><strong>Tipo</strong>: Continuação • <strong>Fiabilidade</strong>: Alta (quando clássica)  </li>
+<li><strong>Sinal</strong>: Forte vela 1; pequena <strong>correção</strong> com gap/inside; retoma com vela forte.  </li>
+<li><strong>Brilha</strong>: Ações/índices em narrativa <em>bullish</em>.  </li>
+<li><strong>Ruído</strong>: FX puro (sem gaps); adapta como inside cluster.  </li>
+<li><strong>Confirmação</strong>: Fecho para além da vela 1 e aceitação.</li>
+</ul>
+<h3>10) <strong>Island Reversal</strong> (Reversão em Ilha)</h3>
+<ul>
+<li><strong>Tipo</strong>: Reversão • <strong>Fiabilidade</strong>: Alta em ações/índices  </li>
+<li><strong>Sinal</strong>: <strong>Gap up</strong> seguido de <strong>gap down</strong> (ou vice‑versa), isolando velas no topo/fundo.  </li>
+<li><strong>Brilha</strong>: D1 em ações/índices com <strong>gaps</strong>.  </li>
+<li><strong>Ruído</strong>: FX (sem gaps reais).  </li>
+<li><strong>Confirmação</strong>: Manter <strong>fora</strong> do gap de ilha após reteste.</li>
+</ul>
+<h3>11) <strong>Kicker</strong> (Mudança de mão)</h3>
+<ul>
+<li><strong>Tipo</strong>: Reversão brusca • <strong>Fiabilidade</strong>: Alta  </li>
+<li><strong>Sinal</strong>: Gap/abertura muito <strong>fora</strong> do corpo anterior + vela cheia contra a tendência.  </li>
+<li><strong>Brilha</strong>: News shocks, earnings, macro.  </li>
+<li><strong>Ruído</strong>: TF baixo sem evento.  </li>
+<li><strong>Confirmação</strong>: Sem <strong>preenchimento do gap</strong> na sessão; continuar a favor.</li>
+</ul>
+<h3>12) <strong>Abandoned Baby</strong> (Bebé Abandonado)</h3>
+<ul>
+<li><strong>Tipo</strong>: Reversão • <strong>Fiabilidade</strong>: Média‑Alta (em gaps reais)  </li>
+<li><strong>Sinal</strong>: Vela → <strong>Doji isolado</strong> por gaps → vela oposta forte.  </li>
+<li><strong>Brilha</strong>: Ações/índices D1.  </li>
+<li><strong>Ruído</strong>: FX; cripto intraday.  </li>
+<li><strong>Confirmação</strong>: <strong>Fecho</strong> para além do corpo da vela 1; gap mantém‑se.</li>
+</ul>
+<blockquote>
+<p><strong>Adaptação para Forex</strong>: onde o padrão requer <strong>gap</strong>, usa como <em>proxy</em> uma <strong>abertura fora do range</strong> anterior + <strong>retorno rápido</strong> (tipo “Turtle Soup” multi‑vela).</p>
+</blockquote>
+<hr />
+<h2>3) Onde funcionam melhor vs. onde falham</h2>
+<table>
+<thead>
+<tr>
+<th>Contexto</th>
+<th>Padrões fortes</th>
+<th>Tendem a falhar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>H4/D1</strong></td>
+<td>Soldiers/Crows, Rising/Falling Three, Island/Kicker (em ações/índices)</td>
+<td>Harami sem volume; inside chato</td>
+</tr>
+<tr>
+<td><strong>H1/M15</strong></td>
+<td>Inside→Break com OR/VWAP; Tweezer em VA edges</td>
+<td>Padrões de gap “forçados” em FX</td>
+</tr>
+<tr>
+<td><strong>Londres 08:00–11:00</strong></td>
+<td>IB→break, Tweezer em níveis, Three Methods</td>
+<td><em>Fakeouts</em> se volume não confirma</td>
+</tr>
+<tr>
+<td><strong>Overlap 13:30–16:00</strong></td>
+<td>Kicker/Outside em notícias; Rising Three</td>
+<td>Fades contra dados fortes</td>
+</tr>
+<tr>
+<td><strong>Ações/Índices</strong></td>
+<td>Island/Kicker/Mat Hold, Piercing/Evens (se já usas)</td>
+<td>Sem volume / sem gaps</td>
+</tr>
+<tr>
+<td><strong>FX Majors</strong></td>
+<td>Inside/Outside, Tweezer, Three Inside</td>
+<td>Island/Kicker (a não ser versões relativas)</td>
+</tr>
+<tr>
+<td><strong>Cripto</strong></td>
+<td>Soldiers/Crows em D1, Inside clusters</td>
+<td>Fins‑de‑semana (liquidez fina)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4) Checklist de confirmação (copiar/colar)</h2>
+<ul>
+<li><strong>Nível H1/H4/D1</strong> (S/R, VWAP semanal/mensal, POC/VA).  </li>
+<li><strong>Volume</strong>: barra de <strong>break/confirm</strong> acima da média da sessão.  </li>
+<li><strong>Regime</strong>: Risk‑On/Off coerente com o lado do padrão.  </li>
+<li><strong>Estrutura</strong>: micro‑estrutura (M5) <strong>rompida</strong> a favor (HH/HL ou LL/LH).  </li>
+<li><strong>Gestão</strong>: SL técnico atrás do <strong>setup</strong>; alvo lógico (VA/POC/H1/H4). <strong>RRR ≥ 1:2.5</strong>.</li>
+</ul>
+<hr />
+<h2>5) Tabela‑resumo dos 12 (para a parede)</h2>
+<table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Tipo</th>
+<th>Fiab.</th>
+<th>Melhor contexto</th>
+<th>Evitar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tweezer Tops/Bottoms</td>
+<td>Reversão</td>
+<td>M‑A</td>
+<td>VA edges, S/R H1+</td>
+<td>M1 chop</td>
+</tr>
+<tr>
+<td>Inside/Mother Bar</td>
+<td>Continuação/pausa</td>
+<td>M</td>
+<td>Após impulso, OR 30’</td>
+<td>Volume baixo</td>
+</tr>
+<tr>
+<td>Outside Bar/Day</td>
+<td>Shift/continuação</td>
+<td>M</td>
+<td>News/OR com nível</td>
+<td>Sem aceitação</td>
+</tr>
+<tr>
+<td>Harami Bull/Bear</td>
+<td>Reversão suave</td>
+<td>M</td>
+<td>Perda de momentum em nível</td>
+<td>Solo em TF baixo</td>
+</tr>
+<tr>
+<td>Harami Cross</td>
+<td>Reversão forte</td>
+<td>M‑A</td>
+<td>D1/H4 em majors/índices</td>
+<td>Intraday sem nível</td>
+</tr>
+<tr>
+<td>Three White Soldiers</td>
+<td>Continuação</td>
+<td>A</td>
+<td>Saída de base, trend day</td>
+<td>Contra macro</td>
+</tr>
+<tr>
+<td>Three Black Crows</td>
+<td>Continuação</td>
+<td>A</td>
+<td>Idem bearish</td>
+<td>Contra macro</td>
+</tr>
+<tr>
+<td>Three Inside Up/Down</td>
+<td>Reversão</td>
+<td>M</td>
+<td>S/R claros</td>
+<td>Chop</td>
+</tr>
+<tr>
+<td>Rising/Falling Three</td>
+<td>Continuação</td>
+<td>A</td>
+<td>Trend day com volume</td>
+<td>Volume seco</td>
+</tr>
+<tr>
+<td>Mat Hold</td>
+<td>Continuação</td>
+<td>A</td>
+<td>Ações/índices bullish</td>
+<td>FX puro</td>
+</tr>
+<tr>
+<td>Island Reversal</td>
+<td>Reversão</td>
+<td>A (com gap)</td>
+<td>Ações/índices D1</td>
+<td>FX/cripto</td>
+</tr>
+<tr>
+<td>Kicker</td>
+<td>Reversão</td>
+<td>A</td>
+<td>Shocks/earnings/macros</td>
+<td>TF baixo sem evento</td>
+</tr>
+<tr>
+<td>Abandoned Baby</td>
+<td>Reversão</td>
+<td>M‑A</td>
+<td>Ações/índices D1</td>
+<td>FX/cripto</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6) Dicas &amp; armadilhas</h2>
+<ul>
+<li><strong>Inside→Break</strong>: não entres no <strong>primeiro tique</strong>; espera <strong>fecho fora</strong> + <strong>reteste</strong> curto.  </li>
+<li><strong>Tweezer</strong>: os melhores têm <strong>absorção</strong> (volume, delta) no nível.  </li>
+<li><strong>Three Methods/Mat Hold</strong>: falham quando o <strong>volume não aumenta</strong> na vela de retoma.  </li>
+<li><strong>Outside/Kicker</strong>: precisam de <strong>aceitação</strong> (não “devolver” na vela seguinte).  </li>
+<li><strong>Gaps</strong>: abraça em <strong>ações/índices</strong>; <strong>adapta</strong> em Forex.  </li>
+<li><strong>Gestão</strong>: parciais no <strong>POC/VA edge</strong>; <em>trailing</em> por <strong>EMA21 M15</strong> ou <strong>Supertrend (ATR10, 2.8–3.2)</strong>.</li>
+</ul>
+<hr />
+<h3>Conclusão</h3>
+<p>Padrões multi‑vela <strong>ganham vida</strong> quando combinados com <strong>nível, volume e sessão certa</strong>. Usa a <em>checklist</em> sempre, respeita o <strong>RRR</strong>, e mede o teu <strong>WR por padrão e sessão</strong> — o teu <em>edge</em> está na estatística do teu próprio diário.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Padrões de Várias Velas — Guia Essencial (PT‑PT)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

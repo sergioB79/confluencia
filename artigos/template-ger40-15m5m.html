@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template 06 — GER40 | 15M + 5M | Execução — Confluência</title>
+  <meta name="description" content="**Objectivo:** Entrar, gerir e sair. O setup foi validado no T05 — aqui só se executa com precisão. --- | # | Indicador | Settings | Função | |---|---|---|---|...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Template 06 — GER40 | 15M + 5M | Execução">
+  <meta property="og:description" content="**Objectivo:** Entrar, gerir e sair. O setup foi validado no T05 — aqui só se executa com precisão. --- | # | Indicador | Settings | Função | |---|---|---|---|...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/template-ger40-15m5m.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Template 06 — GER40 | 15M + 5M | Execução">
+  <meta name="twitter:description" content="**Objectivo:** Entrar, gerir e sair. O setup foi validado no T05 — aqui só se executa com precisão. --- | # | Indicador | Settings | Função | |---|---|---|---|...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/template-ger40-15m5m.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Template 06 — GER40 | 15M + 5M | Execução</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Template 06 — GER40 | 15M + 5M | Execução</h1>
+    <p class="article-excerpt-lead">**Objectivo:** Entrar, gerir e sair. O setup foi validado no T05 — aqui só se executa com precisão. --- | # | Indicador | Settings | Função | |---|---|---|---|...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">4 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Template 06 — GER40 | 15M + 5M | Execução">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Template 06 — GER40 | 15M + 5M | Execução</h1>
+<p><strong>Objectivo:</strong> Entrar, gerir e sair. O setup foi validado no T05 — aqui só se executa com precisão.</p>
+<hr />
+<h2>Indicadores &amp; Configurações</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>LuxAlgo SMC</strong></td>
+<td>Ver config abaixo</td>
+<td>CHoCH gatilho, OBs recentes, FVGs, EQH/EQL</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>VWAP AA</strong></td>
+<td>Âncora: abertura da sessão corrente</td>
+<td>Valor justo da sessão — session VWAP</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>LuxAlgo Liquidity Levels</strong></td>
+<td>Length 10 / Levels 3 / Histogram OFF</td>
+<td>Pools de liquidez imediatos — sweeps</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Stochastic RSI</strong></td>
+<td>Stoch 14 / RSI 14 / K 3 / D 3</td>
+<td>Timing de entrada preciso</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>EMA 9 + EMA 21</strong></td>
+<td>"10 in 1 MAs" — sólidas</td>
+<td>Micro-pullback e stop reference dinâmico</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>ATR</strong></td>
+<td>Período 14</td>
+<td>Dimensionamento de stop e alvo</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>CVD</strong></td>
+<td>Anchor period: 1 hour</td>
+<td>Fluxo da hora corrente — confirmação de entrada</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>VPVR</strong></td>
+<td>Visible Range — sessão corrente</td>
+<td>POC intraday, alvos, zonas de atrito</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Configurações Detalhadas</h2>
+<h3>LuxAlgo SMC (T06 — mais apertado que T05)</h3>
+<ul>
+<li>Mode: <code>Historical</code></li>
+<li>Style: <code>Colored</code></li>
+<li>Color Candles: <code>OFF</code></li>
+<li>Show Internal Structure: <code>ON</code> — CHoCH no 5M é o gatilho</li>
+<li>Show Swing Structure: <code>OFF</code> — ruído no 5M</li>
+<li>Internal Order Blocks: <code>ON</code> — quantidade <code>2</code> (só os mais recentes)</li>
+<li>Swing Order Blocks: <code>OFF</code></li>
+<li>Fair Value Gaps: <code>ON</code> — alvos e zonas de entrada</li>
+<li>Equal High/Low: <code>ON</code> — liquidez imediata</li>
+<li>Highs &amp; Lows MTF: <code>OFF</code></li>
+<li>Premium/Discount Zones: <code>OFF</code></li>
+</ul>
+<h3>LuxAlgo Liquidity Levels</h3>
+<ul>
+<li>Length: <code>10</code></li>
+<li>Number of Levels: <code>3</code></li>
+<li>Levels Color Mode: <code>Fixed</code></li>
+<li>Show Histogram: <code>OFF</code></li>
+</ul>
+<h3>CVD</h3>
+<ul>
+<li>Anchor period: <code>1 hour</code> <em>(T05 usa 4H — aqui mais sensível)</em></li>
+</ul>
+<h3>Session VWAP (VWAP AA)</h3>
+<ul>
+<li>Âncora: London open <code>08h00 UTC</code> ou NY open <code>13h30 UTC</code> conforme sessão activa</li>
+</ul>
+<hr />
+<h2>Framework de Execução</h2>
+<pre><code>GATILHO       → SMC CHoCH no 5M + Liquidity sweep
+               &quot;O preço foi buscar liquidez e inverteu?&quot;
+
+LADO CERTO    → Session VWAP
+               &quot;Estou a entrar do lado certo da sessão?&quot;
+
+TIMING        → StochRSI cruzamento em extremo + EMA 9/21
+               &quot;É agora? O momentum confirma?&quot;
+
+DIMENSÃO      → ATR
+               &quot;Onde é o stop? Qual é o alvo mínimo?&quot;
+
+FLUXO         → CVD (1H anchor) + VPVR sessão
+               &quot;Há volume real? O POC intraday confirma o alvo?&quot;
+</code></pre>
+<hr />
+<h2>Checklist de Entrada</h2>
+<pre><code>□ Setup validado no T05 (mínimo 6/10)
+□ Liquidity sweep confirmado no 5M
+□ CHoCH interno no 5M na direcção do trade
+□ Preço em OB ou FVG do 5M/15M
+□ Session VWAP do lado correcto
+□ StochRSI em cruzamento em zona extrema (&lt;20 long / &gt;80 short)
+□ EMA 9 &gt; EMA 21 (long) ou EMA 9 &lt; EMA 21 (short)
+□ CVD a virar na direcção do trade
+□ ATR calculado — stop e alvo definidos antes de entrar
+□ RRR mínimo 2.5:1 confirmado
+</code></pre>
+<p><strong>Mínimo 8/10 para executar. Idealmente todos.</strong></p>
+<hr />
+<h2>Gestão do Trade</h2>
+<pre><code>STOP INICIAL:   0.5x ATR abaixo/acima do OB de entrada
+ALVO 1:         POC intraday (VPVR sessão) — fechar 50%
+ALVO 2:         FVG seguinte ou nível SMC do T05
+TRAIL:          Mover stop para breakeven após Alvo 1
+SAÍDA FORÇADA:  Fechar tudo se CHoCH contrário no 15M
+</code></pre>
+<hr />
+<h2>Sinais de leitura rápida</h2>
+<table>
+<thead>
+<tr>
+<th>Condição</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sweep de liquidez + CHoCH 5M</td>
+<td>Gatilho de entrada — verificar checklist</td>
+</tr>
+<tr>
+<td>StochRSI 100/100</td>
+<td>Overbought extremo — não perseguir long</td>
+</tr>
+<tr>
+<td>StochRSI 0/0</td>
+<td>Oversold extremo — não perseguir short</td>
+</tr>
+<tr>
+<td>CVD a virar contra o preço</td>
+<td>Fluxo não confirma — não entrar</td>
+</tr>
+<tr>
+<td>Preço &gt;200pts acima do AVWAP</td>
+<td>Sobreextendido — aguardar pullback</td>
+</tr>
+<tr>
+<td>ATR &gt;400pts (5M proporcional alto)</td>
+<td>Regime de pânico — alargar stops ou não entrar</td>
+</tr>
+<tr>
+<td>Setup fora de killzone</td>
+<td>Probabilidade reduzida — aguardar</td>
+</tr>
+<tr>
+<td>VPVR zona de baixo volume</td>
+<td>Movimento rápido esperado — alvo mais longe</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Killzones GER40</h2>
+<table>
+<thead>
+<tr>
+<th>Janela</th>
+<th>Horário UTC</th>
+<th>Probabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frankfurt / London open</td>
+<td>08h00 — 10h00</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>NY open</td>
+<td>13h30 — 15h00</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Pre-Frankfurt</td>
+<td>07h00 — 08h00</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>Cash close</td>
+<td>21h00 — 22h00</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>Fora destas janelas</td>
+<td>—</td>
+<td>Baixa — evitar</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Leitura de Execução (Placeholder para análise actual)</h2>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Estado</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMC</td>
+<td>[BOS direction / sweep nível]</td>
+<td>[Setup confirmado?]</td>
+</tr>
+<tr>
+<td>VPVR POC</td>
+<td>[~XX,XXX — preço diff]</td>
+<td>[Alvo potencial?]</td>
+</tr>
+<tr>
+<td>AVWAP sessão</td>
+<td>[~XX,XXX — preço diff]</td>
+<td>[Sobreextendido?]</td>
+</tr>
+<tr>
+<td>StochRSI</td>
+<td>[XX / XX]</td>
+<td>[Zona extrema / neutra?]</td>
+</tr>
+<tr>
+<td>ATR</td>
+<td>[XX pts]</td>
+<td>[Stop ~XX pts]</td>
+</tr>
+<tr>
+<td>CVD</td>
+<td>[Valor, cor]</td>
+<td>[Confirmação de entrada?]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Situação:</strong> [Impulso confirmado / Sobreextendido / Aguardando gatilho]</p>
+<pre><code>CENÁRIOS POSSÍVEIS:
+
+Opção A: [Condição pullback]
+         → [Confirmação]
+         → Long para [alvo]
+
+Opção B: [Condição rejeição]
+         → [Confirmação contra]
+         → Short para [alvo]
+
+PRÓXIMA JANELA CRÍTICA: [Hora UTC]
+</code></pre>
+<p><strong>Suporte:</strong> [nível / nível]<br />
+<strong>Resistência:</strong> [nível / nível]</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Template 06 — GER40 | 15M + 5M | Execução')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

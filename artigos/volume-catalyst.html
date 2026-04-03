@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volume — O Catalisador (Playbook + Tabelas) — Confluência</title>
+  <meta name="description" content="> Guia prático para **usar volume como catalisador** em ativos, timeframes e sessões — alinhado com tudo o que construímos (multi-TF, regimes, news). Inclui...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Volume — O Catalisador (Playbook + Tabelas)">
+  <meta property="og:description" content="> Guia prático para **usar volume como catalisador** em ativos, timeframes e sessões — alinhado com tudo o que construímos (multi-TF, regimes, news). Inclui...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/volume-catalyst.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Volume — O Catalisador (Playbook + Tabelas)">
+  <meta name="twitter:description" content="> Guia prático para **usar volume como catalisador** em ativos, timeframes e sessões — alinhado com tudo o que construímos (multi-TF, regimes, news). Inclui...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/volume-catalyst.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Volume — O Catalisador (Playbook + Tabelas)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Volume — O Catalisador (Playbook + Tabelas)</h1>
+    <p class="article-excerpt-lead">> Guia prático para **usar volume como catalisador** em ativos, timeframes e sessões — alinhado com tudo o que construímos (multi-TF, regimes, news). Inclui...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">7 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Volume — O Catalisador (Playbook + Tabelas)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Volume — O Catalisador (Playbook + Tabelas)</h1>
+<blockquote>
+<p>Guia prático para <strong>usar volume como catalisador</strong> em ativos, timeframes e sessões — alinhado com tudo o que construímos (multi-TF, regimes, news). Inclui <strong>níveis institucionais vs retail</strong>, <strong>comportamentos de sessão</strong>, <strong>VWAP/Volume Profile play</strong>, e uma introdução leve a <strong>SMC</strong> (orderflow tells para OB/liquidez/FVG).<br />
+Timezone: <strong>Europe/Lisbon</strong>. Risco default: <strong>RRR ≥ 1:2.5</strong>.</p>
+</blockquote>
+<hr />
+<h2>1) O que "volume" significa (por ativo)</h2>
+<table>
+<thead>
+<tr>
+<th>Ativo</th>
+<th>O que realmente vês</th>
+<th>Ressalvas</th>
+<th>Como ler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FX Spot (EURUSD…)</strong></td>
+<td><strong>Tick volume</strong> (proxies de broker/venue)</td>
+<td>Não centralizado; ainda assim <strong>altamente correlacionado</strong> com volume real</td>
+<td>Usa <strong>mudanças relativas</strong> e <strong>spikes de sessão/news</strong>; confirma com volatilidade (ATR)</td>
+</tr>
+<tr>
+<td><strong>Ouro (XAUUSD)</strong></td>
+<td>Influência de Futures+CFD; leitura relativa boa</td>
+<td>Volatilidade enviesada as barras</td>
+<td>Combina com <strong>VWAP</strong> e <strong>Volume Profile</strong></td>
+</tr>
+<tr>
+<td><strong>Índices (US500/NAS100/GER40)</strong></td>
+<td>Volume de futures (RTH/ETH) é meaningful</td>
+<td>Cuidado com <strong>mudanças de sessão</strong> (RTH vs globex)</td>
+<td>OR-volume, VWAP bands, <strong>POC/VAH/VAL</strong></td>
+</tr>
+<tr>
+<td><strong>Crypto (BTC/ETH)</strong></td>
+<td>Volume reportado por exchange</td>
+<td>Venues fragmentados; risco de wash-trading (menos agora para majors)</td>
+<td>Foca em <strong>venues dominantes</strong> + <strong>cumulative delta</strong></td>
+</tr>
+<tr>
+<td><strong>WTI/Brent</strong></td>
+<td>Volume de futures central</td>
+<td>News/EIA causam shifts de regime</td>
+<td><strong>Expansão → Retest</strong> com confirmação de volume</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regra</strong>: trata volume <strong>relativamente</strong> ao seu próprio contexto (sessão, ativo, regime).</p>
+<hr />
+<h2>2) Sessões &amp; Timeframes — como o volume respira</h2>
+<table>
+<thead>
+<tr>
+<th>Sessão (Lisbon)</th>
+<th>Janelas peak</th>
+<th>Ativos que "brilham"</th>
+<th>Assinatura de volume</th>
+<th>Plays práticos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ásia (23:00–07:00)</strong></td>
+<td>01:00–06:00</td>
+<td>Pares JPY, USDJPY; BTC em flows Asiáticos</td>
+<td>Vol baixa; <strong>mean reversion</strong></td>
+<td>Range plays no M15–M30; fade extremos com low volume acceptance</td>
+</tr>
+<tr>
+<td><strong>Londres (08:00–11:00)</strong></td>
+<td>08:00–10:00</td>
+<td><strong>EUR majors, GER40</strong></td>
+<td><strong>Rotação de abertura forte</strong>, vol rising</td>
+<td>M5/M15 <strong>OR break + pullback</strong> com volume acima da média</td>
+</tr>
+<tr>
+<td><strong>Londres→NY Overlap (13:30–16:00)</strong></td>
+<td>13:30 data; 15:00 ISM; 15:30 EIA</td>
+<td><strong>XAU, EURUSD, índices EUA, WTI</strong></td>
+<td><strong>Clímax de volume</strong> em torno de data; trend days</td>
+<td>M5 retest em <strong>VWAP/POC</strong>; ride com delta</td>
+</tr>
+<tr>
+<td><strong>US Late (20:00–21:30)</strong></td>
+<td>20:00–21:00</td>
+<td>Índices EUA, XAU mean-reversion</td>
+<td>Volume a desaparecer, volta à média</td>
+<td><strong>Fade excesso</strong> de volta ao VWAP/VA com stops tight</td>
+</tr>
+<tr>
+<td><strong>Crypto Weekends</strong></td>
+<td>Dom 23:00–02:00</td>
+<td>BTC/ETH</td>
+<td>Liquidez fina; spikes deceptivos</td>
+<td>Reduz tamanho; procura <strong>stop runs</strong> + absorption tells</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>TF pairing</strong>: Âncora <strong>H1/H4</strong>, estrutura <strong>M15</strong>, gatilho <strong>M5</strong>. Em openings/news, podes ir a <strong>M1</strong> apenas para precision, não para lógica.</p>
+</blockquote>
+<hr />
+<h2>3) Níveis Institucionais vs Retail (o que o volume revela)</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo de Nível</th>
+<th>Típico para</th>
+<th>Por que importa</th>
+<th>Assinatura de Volume</th>
+<th>Como tradear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Números Redondos/Quarter</strong> (…00, …50, …25, …75)</td>
+<td>Clustering retail</td>
+<td>Stops, take-profits stack</td>
+<td><strong>Stop run</strong> spikes depois quick rejection</td>
+<td>Entra <strong>pós-sweep</strong> de volta dentro com SL além do sweep</td>
+</tr>
+<tr>
+<td><strong>Yesterday High/Low (YH/YL)</strong></td>
+<td>Todos</td>
+<td>Pivô de viés de sessão</td>
+<td>Break <strong>deve</strong> trazer volume acceptance acima/abaixo</td>
+<td>Trade <strong>retest/acceptance</strong>; evita fakeouts low-volume</td>
+</tr>
+<tr>
+<td><strong>Opening Range (OR 30')</strong></td>
+<td>Índices/FX</td>
+<td>Referência institucional para day type</td>
+<td><strong>Balanced</strong>: vol builds inside; <strong>trend</strong>: vol builds outside</td>
+<td>OR <strong>break + pullback</strong> apenas com build-up volume</td>
+</tr>
+<tr>
+<td><strong>VWAP / VWAP bands</strong></td>
+<td>Índices/XAU/WTI</td>
+<td>Benchmark institucional</td>
+<td><strong>Reversion</strong> se preço longe em low vol; <strong>trend</strong> se vol builds away</td>
+<td>Trade <strong>para VWAP</strong> em desvios low-vol; <strong>com VWAP</strong> em trend days</td>
+</tr>
+<tr>
+<td><strong>POC / VAH/VAL</strong> (Volume Profile)</td>
+<td>Índices/XAU/crypto</td>
+<td>Fair price de sessão/composite</td>
+<td>Acceptance em <strong>POC</strong>; rejection em <strong>VAH/VAL</strong></td>
+<td>Reversão em VA edges; continuação em re-acceptance</td>
+</tr>
+<tr>
+<td><strong>Weekly/Monthly VWAP/POC</strong></td>
+<td>Swing/macro</td>
+<td>Referência de higher-time</td>
+<td>Alta confluência quando intraday aligns</td>
+<td>Combina com zonas H4/D1 para entradas swing</td>
+</tr>
+<tr>
+<td><strong>Liquidity Pools</strong> (equal highs/lows)</td>
+<td>SMC</td>
+<td>Onde stops descansam</td>
+<td><strong>Climax</strong> em sweep; <strong>absorption</strong> em hold</td>
+<td>Trade o <strong>reclaim</strong> com delta/footprint confirm</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4) Ferramentas que importam (e o que procurar)</h2>
+<ul>
+<li><strong>VWAP (sessão/semanal/mensal)</strong> — mean reversion vs trend filter; observa <strong>standard-deviation bands</strong>.</li>
+<li><strong>Volume Profile</strong> — <strong>POC, VAH, VAL</strong>; <strong>low-volume nodes (LVN)</strong> atuam como gaps → movimentos rápidos através.</li>
+<li><strong>Cumulative Delta (CVD)</strong> — tracks buying/selling agressivo do mercado. <strong>Divergências</strong> = absorption/exhaustão.</li>
+<li><strong>Footprint / Cluster charts</strong> — vê <strong>imbalance</strong>, <strong>icebergs</strong>, <strong>absorptions</strong> em preço.</li>
+<li><strong>Delta by time/price</strong> — spot <strong>initiative</strong> (agressivo) vs <strong>responsive</strong> (passivo) behavior.</li>
+<li><strong>Session Separators</strong> + <strong>OR boxes</strong> — contextualiza onde o dia "decidiu".</li>
+</ul>
+<blockquote>
+<p>Se não tens footprint, consegues ainda <strong>aproximar</strong>: usa <strong>volume spikes</strong>, <strong>range expansion</strong>, <strong>wick analysis</strong>, e <strong>CVD proxies</strong> da tua plataforma.</p>
+</blockquote>
+<hr />
+<h2>5) Volume Playbooks (prontos para usar)</h2>
+<h3>A) OR Break + VWAP Retest (Índices/FX/XAU)</h3>
+<ul>
+<li><strong>Condições</strong>: Abertura de Londres ou EUA; <strong>volume acima da média</strong> no OR break.</li>
+<li><strong>Entrada</strong>: Aguarda pullback para <strong>VWAP ou OR edge</strong>; entra com <strong>vela de continuação</strong>.</li>
+<li><strong>Invalidação</strong>: De volta para dentro do OR em volume rising.</li>
+<li><strong>Alvos</strong>: Próximo <strong>VA edge/POC</strong> ou RRR baseado em ATR 1:2.5+.</li>
+</ul>
+<h3>B) Sweep &amp; Reclaim em VA Edge (Profile play)</h3>
+<ul>
+<li><strong>Condições</strong>: Preço toca <strong>VAH/VAL</strong>, printa <strong>climax</strong> depois <strong>reclaims</strong> dentro de VA.</li>
+<li><strong>Entrada</strong>: Em vela de reclaim com <strong>volume falling em contra-movimento</strong>.</li>
+<li><strong>Invalidação</strong>: Perde a edge reclamada em volume rising.</li>
+<li><strong>Alvos</strong>: <strong>POC</strong> (primeiro), opposite <strong>VA edge</strong> (runner).</li>
+</ul>
+<h3>C) FVG Retest com Delta Confirmation (SMC bridge)</h3>
+<ul>
+<li><strong>Condições</strong>: Impulso cria <strong>FVG</strong>; <strong>CVD suporta direção</strong>.</li>
+<li><strong>Entrada</strong>: Primeiro <strong>retest limpo</strong> no FVG com <strong>delta positivo/negativo</strong> a favor.</li>
+<li><strong>Invalidação</strong>: Delta flips hard contra em retest; fecha abaixo/acima FVG.</li>
+<li><strong>Alvos</strong>: Pool de liquidez oposto ou nível H1.</li>
+</ul>
+<h3>D) Low-Volume Node (LVN) Pass-Through</h3>
+<ul>
+<li><strong>Condições</strong>: Profile Composite/Sessão mostra <strong>LVN</strong> entre dois HVNs.</li>
+<li><strong>Entrada</strong>: Em break no LVN com <strong>volume de initiative</strong>; hold enquanto <strong>sem acceptance</strong> forma dentro.</li>
+<li><strong>Invalidação</strong>: Stalling + building volume dentro do LVN.</li>
+<li><strong>Alvos</strong>: Opposite <strong>HVN/POC</strong>.</li>
+</ul>
+<h3>E) News Expansion → Retest (CPI/NFP/EIA/XAU/WTI/FX)</h3>
+<ul>
+<li><strong>Condições</strong>: Expansão em data <strong>com volume spike</strong>.</li>
+<li><strong>Entrada</strong>: <strong>Aguarda</strong> 1–3 barras; tira o <strong>primeiro retest</strong> ao VWAP/OR edge que <strong>holds</strong> em volume.</li>
+<li><strong>Invalidação</strong>: Round-trip completo em heavy counter volume.</li>
+<li><strong>Alvos</strong>: Zona prior H1/H4 ou VA edges.</li>
+</ul>
+<hr />
+<h2>6) Intro SMC (volume tells para OB/Liquidez/FVG)</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento SMC</th>
+<th>Volume/Orderflow tell</th>
+<th>O que sugere</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Order Block (OB)</strong></td>
+<td><strong>Absorption</strong> no block; delta positivo/negativo contra o movimento</td>
+<td>Smart money está a <strong>preencher</strong></td>
+<td>Entra no <strong>retest</strong> se delta stays aligned</td>
+</tr>
+<tr>
+<td><strong>Liquidity Sweep</strong></td>
+<td><strong>Climax</strong> em equal highs/lows depois <strong>reversão</strong> em lighter volume</td>
+<td><strong>Stop run</strong> completado</td>
+<td>Trade o <strong>reclaim</strong> de volta para dentro da estrutura</td>
+</tr>
+<tr>
+<td><strong>FVG</strong></td>
+<td>Initial <strong>initiative</strong> volume através do gap; low volume dentro do void</td>
+<td>Ineficiência provável de ser <strong>revisitada</strong></td>
+<td>Entra <strong>no</strong> FVG em retest com delta aligned</td>
+</tr>
+<tr>
+<td><strong>Breaker Block</strong></td>
+<td>Movimento forte <strong>através</strong> do prior OB em rising volume</td>
+<td>Prior OB invalidado</td>
+<td>Flip viés; usa novo block como <strong>invalidação</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Keep it simple first</em>: usa volume para <strong>confirmar direção</strong> e <strong>filter</strong> maus retests.</p>
+<hr />
+<h2>7) Tips &amp; Tricks (hard-earned)</h2>
+<ul>
+<li><strong>Relativo &gt; absoluto</strong>: julga barras vs sua <strong>session average</strong>.</li>
+<li><strong>Volume sem progresso</strong> = <strong>absorption</strong>; progresso sem volume = <strong>exhaustão</strong> coming.</li>
+<li><strong>Não persigues climaxes</strong>: entra no <strong>primeiro decent retest</strong> com volume normalization.</li>
+<li><strong>Align com VWAP/POC</strong>: mesmo para plays SMC, referências institucionais <strong>aumentam win-rate</strong>.</li>
+<li><strong>Tick volume em FX</strong>: tá bem — foca em <strong>relative spikes</strong> e <strong>session rhythm</strong>.</li>
+<li><strong>Evita "dead zones"</strong>: se volume seca e ADX &lt; 20, preferir <strong>range plays</strong> ou stand aside.</li>
+<li><strong>Journal o day-type</strong>: trend, double-distribution, balanced — o teu <strong>volume profile</strong> diz a história.</li>
+<li><strong>Size a ATR</strong>: volume spikes frequentemente vêm com volatilidade; mantém SL lógico (estrutura + ATR).</li>
+</ul>
+<hr />
+<h2>8) Quick reference — Qual ferramenta quando?</h2>
+<table>
+<thead>
+<tr>
+<th>Contexto</th>
+<th>Tooling</th>
+<th>Por que</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Opening hour (índices/FX)</strong></td>
+<td><strong>OR 30' + VWAP + Volume</strong></td>
+<td>Classifica o dia &amp; dá benchmark</td>
+</tr>
+<tr>
+<td><strong>Range day</strong></td>
+<td><strong>Volume Profile (VAH/VAL/POC)</strong></td>
+<td>Fade edges, target POC</td>
+</tr>
+<tr>
+<td><strong>Trend day</strong></td>
+<td><strong>VWAP bands + CVD</strong></td>
+<td>Ride initiative flow; avoid fading</td>
+</tr>
+<tr>
+<td><strong>News impulse</strong></td>
+<td><strong>Volume spike + retest para VWAP/OR</strong></td>
+<td>Mais seguro que perseguir a vela</td>
+</tr>
+<tr>
+<td><strong>Swing alignment</strong></td>
+<td><strong>Weekly/Monthly VWAP/POC</strong></td>
+<td>Alta confluência para targets maiores</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Nota final</h3>
+<p>Volume é <strong>contexto</strong>. Deixa <strong>sessão, VWAP, e Profile</strong> definir <em>onde</em> trades fazem sentido; deixa <strong>delta/retail-sweep tells</strong> timing do <em>quando</em>.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Volume — O Catalisador (Playbook + Tabelas)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

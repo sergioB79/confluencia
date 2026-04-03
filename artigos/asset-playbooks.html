@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playbooks Multi-Ativo — Scalp / Intraday / Swing — Confluência</title>
+  <meta name="description" content="> Playbooks prontos para usar, adaptados por **ativo e tipo de trade**. Horários em **Europe/Lisbon**. Usa o teu plano de risco; default **RRR ≥ 1:2.5**. --- -...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Playbooks Multi-Ativo — Scalp / Intraday / Swing">
+  <meta property="og:description" content="> Playbooks prontos para usar, adaptados por **ativo e tipo de trade**. Horários em **Europe/Lisbon**. Usa o teu plano de risco; default **RRR ≥ 1:2.5**. --- -...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/asset-playbooks.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Playbooks Multi-Ativo — Scalp / Intraday / Swing">
+  <meta name="twitter:description" content="> Playbooks prontos para usar, adaptados por **ativo e tipo de trade**. Horários em **Europe/Lisbon**. Usa o teu plano de risco; default **RRR ≥ 1:2.5**. --- -...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/asset-playbooks.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Playbooks Multi-Ativo — Scalp / Intraday / Swing</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Playbooks Multi-Ativo — Scalp / Intraday / Swing</h1>
+    <p class="article-excerpt-lead">> Playbooks prontos para usar, adaptados por **ativo e tipo de trade**. Horários em **Europe/Lisbon**. Usa o teu plano de risco; default **RRR ≥ 1:2.5**. --- -...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">5 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Playbooks Multi-Ativo — Scalp / Intraday / Swing">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Playbooks Multi-Ativo — Scalp / Intraday / Swing</h1>
+<blockquote>
+<p>Playbooks prontos para usar, adaptados por <strong>ativo e tipo de trade</strong>. Horários em <strong>Europe/Lisbon</strong>. Usa o teu plano de risco; default <strong>RRR ≥ 1:2.5</strong>.</p>
+</blockquote>
+<hr />
+<h2>EURUSD (Major de Forex)</h2>
+<h3>Scalp</h3>
+<ul>
+<li><strong>Viés / TF Âncora:</strong> H1 (slope EMA 20/50 + ADX14 &gt; 20).</li>
+<li><strong>TF Estrutura:</strong> M15 (identificar range / pullback à EMA20).</li>
+<li><strong>TF Gatilho:</strong> M1–M5 (break + retest, ou micro FVG).</li>
+<li><strong>Indicadores:</strong> EMA 20/50, RSI 10–14 (75/25), ATR 14.</li>
+<li><strong>Regras:</strong> Trade maioritariamente <strong>08:00–11:00</strong> e <strong>13:30–16:00</strong>. Entra no M5 retest após HH/HL no M15 (ou LL/LH).</li>
+<li><strong>Risco:</strong> SL ≈ 1.5×ATR(M5) além do range; TP 2.5–3×ATR; parcela em 1.5×.</li>
+</ul>
+<h3>Intraday</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Setup:</strong> Dia de tendência em Londres ou movimento movido por dados dos EUA; adiciona em pullbacks à EMA20 com RSI&gt;50 (long) / &lt;50 (short).</li>
+<li><strong>Risco:</strong> SL 2×ATR(M5); parciais em níveis H1; trail abaixo da EMA20 M15.</li>
+</ul>
+<h3>Swing</h3>
+<ul>
+<li><strong>Âncora:</strong> H4; <strong>Estrutura:</strong> H1; <strong>Gatilho:</strong> M15.</li>
+<li><strong>Confluência:</strong> Cruzamento MACD 12/26/9 + RSI 14 acima/abaixo de 50; agreement com nível D1.</li>
+<li><strong>Risco:</strong> SL abaixo/acima do swing H4; TP próximo nível H4/D1 (1:2.5–1:4).</li>
+</ul>
+<hr />
+<h2>GBPUSD (Beta mais elevado)</h2>
+<h3>Scalp</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M1–M5.</li>
+<li><strong>Nota:</strong> <strong>Spread/vol</strong> mais larga que EURUSD — preferir Londres 08:00–10:30.</li>
+<li><strong>Risco:</strong> Adicionar +0.5×ATR aos settings do EURUSD.</li>
+</ul>
+<h3>Intraday</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Setup:</strong> Break do range de Londres → continuação no overlap de NY.</li>
+<li><strong>Risco:</strong> SL 2–2.2×ATR(M5); TP 2.5–3×; evita trade logo antes de BoE/UK CPI.</li>
+</ul>
+<h3>Swing</h3>
+<ul>
+<li><strong>Âncora:</strong> H4/D1; <strong>Estrutura:</strong> H1; <strong>Gatilho:</strong> M15.</li>
+<li><strong>Confluência:</strong> Trendline/channel D1 + expansão do histograma MACD.</li>
+<li><strong>Risco:</strong> Posiciona SL além do último swing H4 + buffer; trail com Supertrend (ATR10, 3.0).</li>
+</ul>
+<hr />
+<h2>USDJPY (Sensível a taxas; amigo da Ásia)</h2>
+<h3>Scalp</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M1–M5.</li>
+<li><strong>Quando:</strong> Ásia <strong>01:00–06:00</strong> muitas vezes tradável; observa o Tokyo fix.</li>
+<li><strong>Nota:</strong> Respeita movimentos de yields; spikes súbitos possíveis em headlines do BoJ.</li>
+<li><strong>Risco:</strong> SL 1.5×ATR(M5); TP 2.5×; tamanho menor perto do BoJ.</li>
+</ul>
+<h3>Intraday</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Setup:</strong> Continuação de tendência com ADX14&gt;25; trade pullbacks à EMA20/50.</li>
+<li><strong>Risco:</strong> SL 2×ATR; manage em torno de yields dos EUA (10Y).</li>
+</ul>
+<h3>Swing</h3>
+<ul>
+<li><strong>Âncora:</strong> H4; <strong>Estrutura:</strong> H1; <strong>Gatilho:</strong> M15.</li>
+<li><strong>Confluência:</strong> Nível D1 + ADX rising; evita manter posição durante reuniões do BoJ.</li>
+<li><strong>Risco:</strong> SL amplo; parciais em pivôs D1 anteriores.</li>
+</ul>
+<hr />
+<h2>XAUUSD — Ouro (Impulsivo)</h2>
+<h3>Scalp</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Quando:</strong> <strong>13:30–16:00</strong> em dados dos EUA (CPI/NFP/ISM).</li>
+<li><strong>Ferramentas:</strong> BB 20/2.4 (squeeze), RSI 9–14 (75/25).</li>
+<li><strong>Setup:</strong> Confirmação do primeiro impulso → retest do FVG/EMA9 M5.</li>
+<li><strong>Risco:</strong> SL 2.0–2.5×ATR(M5); TP 2.5–3.5×; parcelas cedo.</li>
+</ul>
+<h3>Intraday</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Setup:</strong> Break da box H1 → flag M15 → gatilho M5.</li>
+<li><strong>Risco:</strong> SL 2×ATR; trail com Supertrend (ATR10, 3.2–3.5).</li>
+</ul>
+<h3>Swing</h3>
+<ul>
+<li><strong>Âncora:</strong> H4; <strong>Estrutura:</strong> H1; <strong>Gatilho:</strong> M15.</li>
+<li><strong>Confluência:</strong> Fraqueza do DXY + yields a cair; MACD turn no H4.</li>
+<li><strong>Risco:</strong> SL abaixo da última base H4; TP supply/demand D1; deixa runner.</li>
+</ul>
+<hr />
+<h2>GER40 — DAX (Cêntrico no opening range)</h2>
+<h3>Scalp</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M5 (Opening Range 30').</li>
+<li><strong>Gatilho:</strong> M1–M5 break &amp; retest do OR.</li>
+<li><strong>Quando:</strong> <strong>08:00–09:30</strong>. Evita perseguição do 1º minuto.</li>
+<li><strong>Risco:</strong> SL fora do OR; TP 1:2–1:3; fecha após 11:00 se sem follow-through.</li>
+</ul>
+<h3>Intraday</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M5–M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Setup:</strong> Dia de breakout do OR vs. dia de mean-reversion (usa threshold ADX 14 ~20).</li>
+<li><strong>Risco:</strong> Trail abaixo da EMA20 M15; respeita abertura dos EUA às <strong>14:30</strong>.</li>
+</ul>
+<h3>Swing</h3>
+<ul>
+<li><strong>Âncora:</strong> H4; <strong>Estrutura:</strong> H1; <strong>Gatilho:</strong> M15.</li>
+<li><strong>Confluência:</strong> Risk-on/off global, força/fraqueza do EUR.</li>
+<li><strong>Risco:</strong> SL além do swing H4; TP highs/lows D1 anteriores.</li>
+</ul>
+<hr />
+<h2>US500 / NAS100 (Índices dos EUA)</h2>
+<h3>Scalp</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M5 (OR 30').</li>
+<li><strong>Gatilho:</strong> M1–M5. <strong>Quando:</strong> <strong>14:30–15:30</strong> primeira hora.</li>
+<li><strong>Ferramentas:</strong> VWAP, EMA 9/21, BB 20/2.0.</li>
+<li><strong>Risco:</strong> SL fora do OR; TP 1:2–1:3; trim em 16:00–17:00 lull.</li>
+</ul>
+<h3>Intraday</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Setup:</strong> Dia de tendência (ADX superior, breadth forte) → compra pullbacks ao VWAP/EMA20.</li>
+<li><strong>Risco:</strong> Trail com Supertrend (ATR10, 2.8–3.2).</li>
+</ul>
+<h3>Swing</h3>
+<ul>
+<li><strong>Âncora:</strong> H4/D1; <strong>Estrutura:</strong> H1; <strong>Gatilho:</strong> M15.</li>
+<li><strong>Confluência:</strong> Dados macro/earnings; squeeze BB D1 → expansão.</li>
+<li><strong>Risco:</strong> SL além do swing D1; parcela em níveis semanal-chave.</li>
+</ul>
+<hr />
+<h2>BTCUSD (24/7; ruidoso)</h2>
+<h3>Scalp</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Quando:</strong> Dias da semana <strong>12:00–18:00</strong>; evita fim de semana fino a menos que volatilidade seja o edge.</li>
+<li><strong>Ferramentas:</strong> EMA 21/50/200, MACD 24/52/9, RSI 9–14 (80/20).</li>
+<li><strong>Risco:</strong> SL 2–2.5×ATR(M5); tamanho menor nos fins de semana.</li>
+</ul>
+<h3>Intraday</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M30/M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Setup:</strong> Break + retest do range H1; manage em torno de fluxos da sessão dos EUA.</li>
+<li><strong>Risco:</strong> Parcial em S/R local; trail abaixo da EMA50 M15.</li>
+</ul>
+<h3>Swing</h3>
+<ul>
+<li><strong>Âncora:</strong> D1; <strong>Estrutura:</strong> H4; <strong>Gatilho:</strong> H1.</li>
+<li><strong>Confluência:</strong> Squeeze BB D1 20/2.5, ADX rising; on-chain/ETFs como contexto.</li>
+<li><strong>Risco:</strong> SL além da estrutura H4; TP em zonas D1; espera gaps em news.</li>
+</ul>
+<hr />
+<h2>WTI Crude (Petróleo)</h2>
+<h3>Scalp</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Quando:</strong> <strong>EIA Quartas-feiras 15:30</strong>; também 14:30 abertura EUA.</li>
+<li><strong>Setup:</strong> Aguarda 1–3 barras pós-release; trade expansão → retest.</li>
+<li><strong>Risco:</strong> SL 2×ATR; TP 2.5–3×; reduz tamanho pré-release.</li>
+</ul>
+<h3>Intraday</h3>
+<ul>
+<li><strong>Âncora:</strong> H1; <strong>Estrutura:</strong> M15; <strong>Gatilho:</strong> M5.</li>
+<li><strong>Setup:</strong> Breakouts da box pré-EUA; confirma com BB 20/2.1–2.3.</li>
+<li><strong>Risco:</strong> Trail com Supertrend (ATR10, 3.0).</li>
+</ul>
+<h3>Swing</h3>
+<ul>
+<li><strong>Âncora:</strong> H4/D1; <strong>Estrutura:</strong> H1; <strong>Gatilho:</strong> M15.</li>
+<li><strong>Confluência:</strong> OPEC+/procura macro (PMIs), term structure.</li>
+<li><strong>Risco:</strong> SL além do swing H4; TP em supply/demand D1.</li>
+</ul>
+<hr />
+<h2>Notas Universais de Risco &amp; Execução</h2>
+<ul>
+<li><strong>Dimensionamento por ATR</strong>; corta risco após 2 perdas consecutivas.</li>
+<li><strong>Filtro de news:</strong> Evita novas entradas 5–10 min antes de <strong>CPI/NFP/FOMC/EIA</strong>.</li>
+<li><strong>Tipos de ordem:</strong> Market para confirmação de momentum; <strong>limit</strong> em retests.</li>
+<li><strong>Journal:</strong> regista sessão, setup, ATR, RRR, resultado; itera mensalmente.</li>
+</ul>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Playbooks Multi-Ativo — Scalp / Intraday / Swing')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

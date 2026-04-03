@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confluência — Trading com perspectiva</title>
+  <meta name="description" content="Análise técnica, psicologia de mercado e estratégia de trading. Sem fluff. Com opinião.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Confluência — Trading com perspectiva">
+  <meta property="og:description" content="Análise técnica, psicologia de mercado e estratégia de trading. Sem fluff. Com opinião.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://confluencia.trading">
+  <meta property="og:image" content="https://confluencia.trading/assets/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Artigos</a>
+        <a href="sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Confluência</div>
+    <h1>O mercado não recompensa<br>quem sabe mais.<br><em>Recompensa quem erra menos.</em></h1>
+    <p class="hero-sub">Análise técnica, estrutura de mercado e psicologia de trading — escrito com rigor e sem a condescendência habitual.</p>
+    <div class="hero-meta">
+      <span><span class="dot"></span><span id="articleCount">38</span> artigos</span>
+      <span>PT-PT</span>
+      <span>Sérgio L. Batalha</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Filters ─────────────────────────────────────────── -->
+<div class="filters-bar">
+  <div class="container">
+    <div class="filters-inner" id="filtersContainer">
+      <button class="filter-btn active" data-cat="todos">Todos</button>
+      <button class="filter-btn" data-cat="ensaios">
+        <span class="cat-dot" style="background:var(--cat-ensaios)"></span>Ensaios
+      </button>
+      <button class="filter-btn" data-cat="tecnica">
+        <span class="cat-dot" style="background:var(--cat-tecnica)"></span>Técnica
+      </button>
+      <button class="filter-btn" data-cat="mercado">
+        <span class="cat-dot" style="background:var(--cat-mercado)"></span>Mercado
+      </button>
+      <button class="filter-btn" data-cat="instrumentos">
+        <span class="cat-dot" style="background:var(--cat-instrumentos)"></span>Instrumentos
+      </button>
+      <button class="filter-btn" data-cat="templates">
+        <span class="cat-dot" style="background:var(--cat-templates)"></span>Templates
+      </button>
+      <button class="filter-btn" data-cat="execucao">
+        <span class="cat-dot" style="background:var(--cat-execucao)"></span>Execução
+      </button>
+      <button class="filter-btn" data-cat="gestao">
+        <span class="cat-dot" style="background:var(--cat-gestao)"></span>Gestão
+      </button>
+      <button class="filter-btn" data-cat="psicologia">
+        <span class="cat-dot" style="background:var(--cat-psicologia)"></span>Psicologia
+      </button>
+      <button class="filter-btn" data-cat="operacional">
+        <span class="cat-dot" style="background:var(--cat-operacional)"></span>Operacional
+      </button>
+      <button class="filter-btn" data-cat="ferramentas">
+        <span class="cat-dot" style="background:var(--cat-ferramentas)"></span>Ferramentas
+      </button>
+      <button class="filter-btn" data-cat="referencia">
+        <span class="cat-dot" style="background:var(--cat-referencia)"></span>Referência
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Featured ────────────────────────────────────────── -->
+<section class="featured-section" id="featuredSection">
+  <div class="container">
+    <div class="featured-label">Em destaque</div>
+    <div id="featuredCard"></div>
+  </div>
+</section>
+
+<!-- ── Articles grid ───────────────────────────────────── -->
+<section class="articles-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-title" id="gridLabel">Todos os artigos</span>
+    </div>
+    <div class="articles-grid" id="articlesGrid"></div>
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="sobre.html">Sobre</a>
+        <a href="index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="articles-data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

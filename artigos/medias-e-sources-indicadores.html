@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Médias Móveis & Tipos de Preço em Indicadores — O Que Usar, Onde, Como e Porquê (PT-PT) — Confluência</title>
+  <meta name="description" content="> **Objetivo**: guia prático para escolher **tipos de médias** e **fontes de preço** (fechos/aberturas/compostos) nos principais indicadores. Explica **quando...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Médias Móveis & Tipos de Preço em Indicadores — O Que Usar, Onde, Como e Porquê (PT-PT)">
+  <meta property="og:description" content="> **Objetivo**: guia prático para escolher **tipos de médias** e **fontes de preço** (fechos/aberturas/compostos) nos principais indicadores. Explica **quando...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/medias-e-sources-indicadores.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Médias Móveis & Tipos de Preço em Indicadores — O Que Usar, Onde, Como e Porquê (PT-PT)">
+  <meta name="twitter:description" content="> **Objetivo**: guia prático para escolher **tipos de médias** e **fontes de preço** (fechos/aberturas/compostos) nos principais indicadores. Explica **quando...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/medias-e-sources-indicadores.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Médias Móveis & Tipos de Preço em Indicadores — O Que Usar, Onde, Como e Porquê (PT-PT)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Médias Móveis & Tipos de Preço em Indicadores — O Que Usar, Onde, Como e Porquê (PT-PT)</h1>
+    <p class="article-excerpt-lead">> **Objetivo**: guia prático para escolher **tipos de médias** e **fontes de preço** (fechos/aberturas/compostos) nos principais indicadores. Explica **quando...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">8 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Médias Móveis & Tipos de Preço em Indicadores — O Que Usar, Onde, Como e Porquê (PT-PT)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Médias Móveis &amp; Tipos de Preço em Indicadores — O Que Usar, Onde, Como e Porquê (PT-PT)</h1>
+<blockquote>
+<p><strong>Objetivo</strong>: guia prático para escolher <strong>tipos de médias</strong> e <strong>fontes de preço</strong> (fechos/aberturas/compostos) nos principais indicadores. Explica <strong>quando usar</strong>, <strong>como são calculados</strong>, <strong>vantagens/limitações</strong> e <strong>presets recomendados</strong> por ativo/TF.</p>
+</blockquote>
+<hr />
+<h2>1) Tipos de Preço (Inputs para Indicadores)</h2>
+<blockquote>
+<p>A maioria dos indicadores aceita mudar a <em>source</em> (fonte de preço). Escolher bem reduz <strong>ruído</strong> e melhora a <strong>consistência</strong>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Nome (TradingView)</th>
+<th>Fórmula / Definição</th>
+<th>Quando usar</th>
+<th>Porquê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>close</strong> (fecho)</td>
+<td>Preço de fecho da vela</td>
+<td><strong>Padrão universal</strong></td>
+<td>Captura consenso da vela; usado por MACD, RSI, BB por defeito</td>
+</tr>
+<tr>
+<td><strong>open</strong> (abertura)</td>
+<td>Preço de abertura</td>
+<td>Estratégias de <strong>break de abertura</strong> (OR)</td>
+<td>Relaciona-se com fluxo inicial; útil para OR/Gap</td>
+</tr>
+<tr>
+<td><strong>high</strong> / <strong>low</strong></td>
+<td>Extremos da vela</td>
+<td>Indicadores de <strong>volatilidade</strong> (ATR, PSAR)</td>
+<td>Respeitam amplitude real do período</td>
+</tr>
+<tr>
+<td><strong>hl2</strong> (median)</td>
+<td>(high+low)/2</td>
+<td><strong>Suavizar ruído</strong> sem atrasar muito</td>
+<td>Menos sensível a <em>wicks</em> do fecho</td>
+</tr>
+<tr>
+<td><strong>hlc3</strong> (typical)</td>
+<td>(high+low+close)/3</td>
+<td><strong>Bandas/Canal</strong> e indicadores sensíveis a outliers</td>
+<td>Média robusta do período</td>
+</tr>
+<tr>
+<td><strong>ohlc4</strong></td>
+<td>(open+high+low+close)/4</td>
+<td><strong>Médias e envelopes</strong></td>
+<td>Dilui ruído intrabar; equilíbrio</td>
+</tr>
+<tr>
+<td><strong>Heikin-Ashi close/open</strong></td>
+<td>Fórmulas HA (médias ponderadas)</td>
+<td>Filtrar <strong>ruído</strong> em tendência</td>
+<td>Devolve velas mais “limpas” para seguidor de tendência (cuidado: não é preço real)</td>
+</tr>
+<tr>
+<td><strong>VWAP</strong> (sessão)</td>
+<td>Média ponderada por volume da sessão</td>
+<td>Índices/ação intraday</td>
+<td><em>Benchmark</em> institucional; suporte/resistência dinâmica</td>
+</tr>
+<tr>
+<td><strong>TWAP</strong></td>
+<td>Média ponderada pelo tempo</td>
+<td>Execução algorítmica</td>
+<td>Benchmark neutro no tempo</td>
+</tr>
+<tr>
+<td><strong>Log-price</strong></td>
+<td>Preço em escala log</td>
+<td>Análises de longo prazo</td>
+<td>Movimentos percentuais proporcionais</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regras rápidas</strong><br />
+- Se o ativo/TF tem <strong>muitos pavios</strong> (XAU, NAS em M1–M5), preferir <strong>hl2/hlc3/ohlc4</strong>.<br />
+- Em <strong>breakouts de abertura</strong>, usar <strong>open</strong>/<strong>VWAP</strong> como referência.<br />
+- Em swings/macro, <strong>close</strong> é suficiente e consistente.</p>
+<hr />
+<h2>2) Tipos de Médias Móveis (como são, onde brilham)</h2>
+<blockquote>
+<p>Todas servem para <strong>tendência</strong>, <strong>suporte dinâmico</strong> e <strong>suavização</strong>. O trade-off é <strong>atraso vs. ruído</strong>.</p>
+</blockquote>
+<h3>2.1 SMA — Simple Moving Average</h3>
+<ul>
+<li><strong>Cálculo</strong>: média aritmética simples.  </li>
+<li><strong>Onde</strong>: <strong>D1/H4</strong> (estrutura), <strong>SMA 50/200</strong> clássico.  </li>
+<li><strong>Porquê</strong>: referência universal; ótima para “golden/death cross”.  </li>
+<li><strong>Limitação</strong>: mais lenta a reagir; sofre em <em>chop</em> intraday.</li>
+</ul>
+<h3>2.2 EMA — Exponential Moving Average</h3>
+<ul>
+<li><strong>Cálculo</strong>: peso exponencial às velas recentes.  </li>
+<li><strong>Onde</strong>: <strong>M5–H1</strong> (impulso/pullbacks), <strong>EMA 9/21/20/50</strong>.  </li>
+<li><strong>Porquê</strong>: reage rápido mantendo alguma suavidade.  </li>
+<li><strong>Limitação</strong>: pode reagir a <strong>falsos</strong> impulsos.</li>
+</ul>
+<h3>2.3 RMA (Wilder) — Smoothed / Wilders</h3>
+<ul>
+<li><strong>Cálculo</strong>: suavização de Welles Wilder (ex.: RSI/ATR).  </li>
+<li><strong>Onde</strong>: <strong>Indicadores de volatilidade/momentum</strong> (ATR/RSI) e <strong>Supertrend</strong>.  </li>
+<li><strong>Porquê</strong>: reduz ruído mantendo sensibilidade funcional.  </li>
+<li><strong>Limitação</strong>: ainda mais lenta que EMA em <em>spikes</em>.</li>
+</ul>
+<h3>2.4 WMA — Weighted Moving Average</h3>
+<ul>
+<li><strong>Cálculo</strong>: pesos <strong>lineares</strong> (recente recebe mais).  </li>
+<li><strong>Onde</strong>: <strong>Scalp M1–M5</strong> quando se quer reatividade com menos overshoot que EMA.  </li>
+<li><strong>Porquê</strong>: compromisso entre EMA e SMA.  </li>
+<li><strong>Limitação</strong>: sensível a <em>outliers</em> recentes.</li>
+</ul>
+<h3>2.5 VWMA — Volume-Weighted MA</h3>
+<ul>
+<li><strong>Cálculo</strong>: ponderada por <strong>volume</strong>.  </li>
+<li><strong>Onde</strong>: <strong>Ações/índices intraday</strong>; <strong>cripto</strong> com bons dados de volume.  </li>
+<li><strong>Porquê</strong>: dá mais peso a barras com participação real.  </li>
+<li><strong>Limitação</strong>: em <strong>Forex spot</strong>, volume é <em>tick</em>, menos fiável.</li>
+</ul>
+<h3>2.6 HMA — Hull Moving Average</h3>
+<ul>
+<li><strong>Cálculo</strong>: combina WMAs para <strong>reduzir atraso</strong> (WMA rápida de WMA lenta).  </li>
+<li><strong>Onde</strong>: <strong>Intraday tendência</strong> (M5–M15) e <strong>pontos de viragem</strong>.  </li>
+<li><strong>Porquê</strong>: muito rápida e relativamente suave.  </li>
+<li><strong>Limitação</strong>: pode <strong>sobreajustar</strong> em <em>chop</em>.</li>
+</ul>
+<h3>2.7 KAMA — Kaufman Adaptive MA</h3>
+<ul>
+<li><strong>Cálculo</strong>: ajusta suavização com base na <strong>eficiência</strong> do movimento (direcionalidade).  </li>
+<li><strong>Onde</strong>: <strong>Mercados alternando trend/range</strong>.  </li>
+<li><strong>Porquê</strong>: desacelera em <em>range</em>; acelera em <em>trend</em>.  </li>
+<li><strong>Limitação</strong>: parâmetros sensíveis; pode ser “lenta” a mudar de modo.</li>
+</ul>
+<h3>2.8 DEMA / TEMA — Double/Triple EMA</h3>
+<ul>
+<li><strong>Cálculo</strong>: combinações de EMA para reduzir atraso (DEMA/TEMA).  </li>
+<li><strong>Onde</strong>: <strong>Sinais rápidos</strong> em tendência (M5–M15).  </li>
+<li><strong>Porquê</strong>: menos lag que EMA pura.  </li>
+<li><strong>Limitação</strong>: maior <strong>sobre-reação</strong> em falsos arranques.</li>
+</ul>
+<h3>2.9 ALMA — Arnaud Legoux MA</h3>
+<ul>
+<li><strong>Cálculo</strong>: janela com <strong>desvio gaussiano</strong> e parâmetro de deslocamento.  </li>
+<li><strong>Onde</strong>: <strong>Cripto e índices</strong> para suavização “limpa” dos pavios.  </li>
+<li><strong>Porquê</strong>: reduz <em>whipsaw</em> sem atrasar muito.  </li>
+<li><strong>Limitação</strong>: menos padrão, parâmetros variáveis.</li>
+</ul>
+<h3>2.10 T3 (Tillson)</h3>
+<ul>
+<li><strong>Cálculo</strong>: múltiplas EMA/RMA com <strong>coeficientes</strong> para suavização extra.  </li>
+<li><strong>Onde</strong>: <strong>Swing</strong> e <strong>tendências estáveis</strong>.  </li>
+<li><strong>Porquê</strong>: muito suave; bom <em>trailing</em>.  </li>
+<li><strong>Limitação</strong>: mais atraso; nem todas as plataformas nativas.</li>
+</ul>
+<blockquote>
+<p><strong>Nota</strong>: Médias proprietárias (ex.: <strong>JMA/Jurik</strong>) seguem lógica semelhante (suavização adaptativa), mas são <em>closed-source</em>.</p>
+</blockquote>
+<hr />
+<h2>3) Indicadores Populares — Qual média e fonte usar (prática)</h2>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Média usada (recomendação)</th>
+<th>Fonte de preço</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RSI</strong></td>
+<td><strong>RMA (Wilder)</strong></td>
+<td><strong>close</strong> (ou <strong>hlc3</strong> p/ ruído)</td>
+<td>RSI clássico usa Wilder; close padrão; hlc3 reduz <em>wicks</em></td>
+</tr>
+<tr>
+<td><strong>MACD</strong></td>
+<td><strong>EMA</strong> (12/26/9)</td>
+<td><strong>close</strong></td>
+<td>Definição canónica</td>
+</tr>
+<tr>
+<td><strong>Bollinger Bands</strong></td>
+<td><strong>SMA</strong> (20) + <strong>desvio</strong></td>
+<td><strong>close</strong> (ou <strong>hlc3</strong>)</td>
+<td>SMA é padrão; hlc3 suaviza spikes</td>
+</tr>
+<tr>
+<td><strong>ATR</strong></td>
+<td><strong>RMA</strong> (14)</td>
+<td><strong>high/low/close</strong> (TR)</td>
+<td>ATR mede <strong>true range</strong> (usa extremos)</td>
+</tr>
+<tr>
+<td><strong>Supertrend</strong></td>
+<td><strong>ATR (RMA)</strong></td>
+<td><strong>hl2</strong> / <strong>close</strong></td>
+<td>Ligeiro ganho com <strong>hl2</strong> em ativos com pavios</td>
+</tr>
+<tr>
+<td><strong>ADX (+DI/−DI)</strong></td>
+<td><strong>RMA</strong> (14)</td>
+<td><strong>high/low/close</strong></td>
+<td>Cálculo direcional requer extremos</td>
+</tr>
+<tr>
+<td><strong>Stochastic</strong></td>
+<td>Média <strong>SMA/EMA</strong> em %D</td>
+<td><strong>close, high, low</strong> (range)</td>
+<td>Oscilador de posição no range; média em %D suaviza</td>
+</tr>
+<tr>
+<td><strong>Ichimoku</strong></td>
+<td>Médias <strong>(high+low)/2</strong></td>
+<td><strong>midpoints</strong> (padrão)</td>
+<td>Sistema próprio (9/26/52 midpoints)</td>
+</tr>
+<tr>
+<td><strong>Keltner Channels</strong></td>
+<td><strong>EMA</strong> (20) + <strong>ATR (RMA)</strong></td>
+<td><strong>close</strong> (EMA)</td>
+<td>Canal de volatilidade robusto</td>
+</tr>
+<tr>
+<td><strong>Parabolic SAR</strong></td>
+<td>n/a (sistema próprio)</td>
+<td><strong>high/low</strong></td>
+<td>Usa extremos para trailing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Atalhos práticos</strong><br />
+- Se o indicador usa <strong>volatilidade</strong> → usa <strong>extremos</strong> (high/low) ou composições (<strong>hl2/hlc3</strong>).<br />
+- Se o indicador é <strong>momentum</strong> → <strong>close</strong> é padrão; troca para <strong>hlc3/ohlc4</strong> em ativos com <em>wicks</em>.<br />
+- Em <strong>seguidor de tendência intraday</strong> → <strong>EMAs</strong> (9/21/50); em <strong>macro</strong> → <strong>SMAs</strong> (50/200).</p>
+<hr />
+<h2>4) Presets recomendados (por ativo/TF)</h2>
+<blockquote>
+<p><em>Pontos de partida</em> para evitar sobre-otimização. Afina ao teu mercado e regime.</p>
+</blockquote>
+<h3>4.1 Forex Majors (EURUSD/GBPUSD/USDJPY)</h3>
+<ul>
+<li><strong>Intraday (M5–M15)</strong>: <strong>EMA 9/21/50</strong> em <strong>hlc3</strong>; <strong>RSI 10–14</strong> (close); <strong>ATR 14</strong> (RMA).  </li>
+<li><strong>Swing (H1–H4)</strong>: <strong>EMA 20/50</strong> (close) + <strong>SMA 200</strong> (close) como estrutura.  </li>
+<li><strong>Porquê</strong>: EMAs reagem a impulsos da sessão; SMA 200 dá <em>bias</em> estrutural.</li>
+</ul>
+<h3>4.2 Ouro (XAUUSD)</h3>
+<ul>
+<li><strong>Intraday</strong>: <strong>EMA 21/55</strong> em <strong>hl2</strong>; <strong>BB 20/2.4</strong> (hlc3).  </li>
+<li><strong>Swing</strong>: <strong>SMA 50/200</strong> (close) + <strong>Keltner (EMA20 + ATR)</strong>.  </li>
+<li><strong>Porquê</strong>: hl2/hlc3 reduzem <em>wicks</em>; bandas mais largas para vol.</li>
+</ul>
+<h3>4.3 Índices (GER40/US500/NAS100)</h3>
+<ul>
+<li><strong>Abertura</strong>: <strong>VWAP</strong> + <strong>EMA 9/21</strong> (close); <strong>OR 30’</strong>.  </li>
+<li><strong>Intraday</strong>: <strong>EMA 20/50</strong> (close) + <strong>Supertrend (ATR10, 2.8–3.2)</strong> em <strong>hl2</strong>.  </li>
+<li><strong>Swing</strong>: <strong>SMA 50/200</strong> (close).  </li>
+<li><strong>Porquê</strong>: VWAP = benchmark; hl2 no Supertrend controla ruído de pavios.</li>
+</ul>
+<h3>4.4 Cripto (BTC/ETH)</h3>
+<ul>
+<li><strong>Intraday</strong>: <strong>EMA 21/50/200</strong> (ohlc4) + <strong>MACD 24/52/9</strong> (close).  </li>
+<li><strong>Swing</strong>: <strong>ALMA</strong> (curta) + <strong>SMA 200</strong> (close).  </li>
+<li><strong>Porquê</strong>: ohlc4 suaviza <em>wicks</em> extremos; MACD mais lento reduz falsos sinais.</li>
+</ul>
+<h3>4.5 Petróleo (WTI/Brent)</h3>
+<ul>
+<li><strong>Intraday</strong>: <strong>EMA 20/50</strong> (hlc3) + <strong>BB 20/2.1–2.3</strong>.  </li>
+<li><strong>Eventos (EIA)</strong>: <strong>VWAP</strong> + <strong>Keltner (EMA20 + ATR)</strong>.  </li>
+<li><strong>Porquê</strong>: hlc3 absorve spikes; VWAP/Keltner para <em>expansion → retest</em>.</li>
+</ul>
+<hr />
+<h2>5) Fórmulas (resumo rápido)</h2>
+<ul>
+<li><strong>SMA</strong>: ( \text{SMA}<em i="0">n = \frac{1}{n} \sum</em>_i )  }^{n-1} \text{Preço</li>
+<li><strong>EMA</strong>: ( \text{EMA}<em t-1="t-1">t = \alpha \cdot P_t + (1-\alpha) \cdot \text{EMA}</em> )  } ), ( \alpha = \frac{2}{n+1</li>
+<li><strong>RMA (Wilder)</strong>: ( \text{RMA}<em t-1="t-1">t = \frac{\text{RMA}</em> )  } \cdot (n-1) + P_t}{n</li>
+<li><strong>WMA</strong>: pesos lineares 1..n (recente tem maior peso)  </li>
+<li><strong>VWMA</strong>: ( \sum (P \cdot V) / \sum V )  </li>
+<li><strong>HMA</strong>: ( \text{HMA}<em _sqrt_n="\sqrt{n">n = \text{WMA}</em>_n] )  }}[2\cdot \text{WMA}_{n/2} - \text{WMA</li>
+<li><strong>KAMA</strong>: suavização variável por <em>Efficiency Ratio</em> (ER)  </li>
+<li><strong>DEMA/TEMA</strong>: combinações de EMA: DEMA = 2·EMA − EMA(EMA); TEMA = 3·EMA − 3·EMA(EMA) + EMA(EMA(EMA))</li>
+</ul>
+<hr />
+<h2>6) Boas práticas &amp; armadilhas</h2>
+<ul>
+<li><strong>Consistência</strong>: mantêm a <strong>mesma source</strong> entre indicadores do mesmo setup (ex.: tudo em <strong>hlc3</strong>).  </li>
+<li><strong>Não sobre-otimizar</strong>: se um parâmetro só funciona num período curto, é ruído.  </li>
+<li><strong>Médias demasiado rápidas</strong> ⇒ <strong>whipsaw</strong>; demasiado lentas ⇒ atrasos.  </li>
+<li><strong>Backtest honesto</strong>: usa a <strong>mesma fonte</strong> que vais usar ao vivo; não mistures <strong>Heikin-Ashi</strong> com execução em velas normais sem entender o <em>lag</em>.  </li>
+<li><strong>Cross-check</strong>: combina <strong>EMA (direção)</strong> + <strong>VWAP (benchmark)</strong> + <strong>ATR (risco)</strong>.</li>
+</ul>
+<hr />
+<h2>7) Tabela de decisão (2 cliques mentais)</h2>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Média</th>
+<th>Fonte de preço</th>
+<th>Comentário</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intraday tendência rápida</td>
+<td><strong>EMA 9/21/50</strong></td>
+<td><strong>hlc3/ohlc4</strong></td>
+<td>Reatividade com menos <em>wicks</em></td>
+</tr>
+<tr>
+<td>Abertura de sessão</td>
+<td><strong>EMA 9/21 + VWAP</strong></td>
+<td><strong>open/close + VWAP</strong></td>
+<td>OR + fluxo institucional</td>
+</tr>
+<tr>
+<td>Swing macro</td>
+<td><strong>SMA 50/200</strong></td>
+<td><strong>close</strong></td>
+<td>Estrutura de longo prazo</td>
+</tr>
+<tr>
+<td>Volatilidade extrema</td>
+<td><strong>Keltner / BB</strong></td>
+<td><strong>hlc3/hl2</strong></td>
+<td>Bandas mais robustas</td>
+</tr>
+<tr>
+<td>Mercado alterna trend/range</td>
+<td><strong>KAMA / HMA</strong></td>
+<td><strong>ohlc4</strong></td>
+<td>Adaptação sem perder demasiada rapidez</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Nota final</h3>
+<p>Usa estes presets como <strong>pontos de partida</strong>. Faz <em>journal</em> das tuas escolhas (média + source) e mede o impacto em <strong>falsos sinais</strong> e <strong>atraso de entrada/saída</strong>. Itera mensalmente.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Médias Móveis & Tipos de Preço em Indicadores — O Que Usar, Onde, Como e Porquê (PT-PT)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

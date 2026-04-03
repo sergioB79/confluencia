@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GER40 — Manual de Operação — Confluência</title>
+  <meta name="description" content="Sistema de Trading · Abril 2026 # GER40 Manual de Operação Três templates. Um índice. Zero improvisação. T04 · 1D/4H · Regime T05 · 1H/30M · Setup T06 · 15M/5M...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="GER40 — Manual de Operação">
+  <meta property="og:description" content="Sistema de Trading · Abril 2026 # GER40 Manual de Operação Três templates. Um índice. Zero improvisação. T04 · 1D/4H · Regime T05 · 1H/30M · Setup T06 · 15M/5M...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/ger40-manual.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GER40 — Manual de Operação">
+  <meta name="twitter:description" content="Sistema de Trading · Abril 2026 # GER40 Manual de Operação Três templates. Um índice. Zero improvisação. T04 · 1D/4H · Regime T05 · 1H/30M · Setup T06 · 15M/5M...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/ger40-manual.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>GER40 — Manual de Operação</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">GER40 — Manual de Operação</h1>
+    <p class="article-excerpt-lead">Sistema de Trading · Abril 2026 # GER40 Manual de Operação Três templates. Um índice. Zero improvisação. T04 · 1D/4H · Regime T05 · 1H/30M · Setup T06 · 15M/5M...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">18 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="GER40 — Manual de Operação">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>GER40 — Manual de Operação</h1>
+<p>Sistema de Trading · Abril 2026<br />
+ # GER40<br />
+Manual de<br />
+Operação<br />
+ Três templates. Um índice. Zero improvisação.</p>
+<p>T04 · 1D/4H · Regime<br />
+ T05 · 1H/30M · Setup<br />
+ T06 · 15M/5M · Execução</p>
+<p>ger40_manual · v1.0 · Abril 2026</p>
+<p>01<br />
+ ## Arquitectura do Sistema</p>
+<p>Três templates, três perguntas. O contexto flui do topo para baixo — nunca ao contrário. Cada template tem função única e não substituível.</p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Timeframes</th>
+<th>Papel</th>
+<th>Pergunta que responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T04</strong></td>
+<td>1D + 4H</td>
+<td>Contexto &amp; Regime</td>
+<td>Onde estamos? Em que regime? Qual é o bias?</td>
+</tr>
+<tr>
+<td><strong>T05</strong></td>
+<td>1H + 30M</td>
+<td>Desenvolvimento de Setup</td>
+<td>Há setup a formar? Qual a zona? Confirma-se?</td>
+</tr>
+<tr>
+<td><strong>T06</strong></td>
+<td>15M + 5M</td>
+<td>Execução</td>
+<td>É agora? Entro, giro e saio com precisão.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regra de ouro:</strong> T04 define o campo de jogo. T05 identifica o momento. T06 só executa o que os TFs superiores já validaram. Sem atalhos.</p>
+<p>## Fluxo de Decisão</p>
+<p>T04 — 1D/4H<br />
+ Regime<br />
+ Bull / Bear / Ranging<br />
+Ichimoku + ADX + SQZ</p>
+<p>T05 — 1H/30M<br />
+ Setup<br />
+ BOS + OB + FVG<br />
+Mínimo 6/10 confirmados</p>
+<p>T06 — 15M/5M<br />
+ Execução<br />
+ CHoCH + Sweep + StochRSI<br />
+Mínimo 8/10 confirmados</p>
+<p>RESULTADO<br />
+ Trade / No Trade<br />
+ RRR ≥ 2.5:1</p>
+<p>## Especificidades do GER40</p>
+<p>ATR e regime de volatilidade<br />
+ ATR normal no 1D: 150–200 pts. ATR acima de 400 pts = regime de pânico. Em pânico, o sistema não opera — a estrutura torna-se imprevisível sem excepção.</p>
+<p>Killzones alemãs<br />
+ Frankfurt/London open (08h–10h UTC) e NY open (13h30–15h UTC) são as janelas de maior edge. Fora destas janelas a probabilidade cai — aguardar.</p>
+<p>Catalisadores macro<br />
+ BCE quinta-feira e feriados bancários alemães reduzem liquidez e aumentam fakeouts. O Economic Calendar é indicador obrigatório no T04 — não opcional.</p>
+<p>EMA 200 no 1D<br />
+ A EMA 200 diária é a linha de separação bull/bear estrutural no GER40. Acima = bias long por defeito. Abaixo = bias short. Não discutir com ela.</p>
+<p>02<br />
+ ## Os Três Templates</p>
+<p>Template 04 — Contexto &amp; Regime<br />
+ 1D + 4H · Leitura estrutural — sem execução</p>
+<p>HTF</p>
+<p>Responde: onde estamos e o que está a acontecer? Regime, valor justo e campos de batalha. Nenhuma entrada aqui.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Ichimoku Cloud</strong></td>
+<td>20/60/120/30</td>
+<td>Regime de mercado + S/R dinâmico</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>VWAP AA</strong></td>
+<td>Âncora: início trimestre</td>
+<td>Valor justo institucional</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Pivot Points</strong></td>
+<td>Weekly / Classic</td>
+<td>Campos de batalha semanais R1/R2/S1/S2</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>ADX + DI</strong></td>
+<td>14</td>
+<td>ADX&gt;25 trending / &lt;20 ranging</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>EMA 21/50/200</strong></td>
+<td>10-in-1 MAs — dotted</td>
+<td>Posicionamento relativo</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Squeeze Momentum</strong> (LazyBear)</td>
+<td>BB 20/2.0 · KC 20/1.5</td>
+<td>Compressão e expansão de volatilidade</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Daily Open Line</strong></td>
+<td>Previous Day H/L</td>
+<td>Viés de sessão</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Economic Calendar</strong></td>
+<td>News* [toodegrees]</td>
+<td>Catalisadores macro pendentes</td>
+</tr>
+</tbody>
+</table>
+<p>## Sinais de Leitura Rápida</p>
+<table>
+<thead>
+<tr>
+<th>Condição</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preço acima Kumo + EMAs alinhadas ↑</td>
+<td>Bull market — só longs</td>
+</tr>
+<tr>
+<td>Preço abaixo Kumo + EMAs alinhadas ↓</td>
+<td>Bear market — só shorts ou flat</td>
+</tr>
+<tr>
+<td>ADX &gt; 25</td>
+<td>Tendência com tracção — seguir</td>
+</tr>
+<tr>
+<td>ADX &lt; 20</td>
+<td>Ranging — aguardar ou mudar abordagem</td>
+</tr>
+<tr>
+<td>Squeeze activo (pontos cinzentos)</td>
+<td>Energia a acumular — preparar para expansão</td>
+</tr>
+<tr>
+<td>ATR &gt; 400 pts</td>
+<td>Volatilidade de capitulação — não perseguir</td>
+</tr>
+<tr>
+<td>Preço abaixo AVWAP trimestral</td>
+<td>Vendedores dominantes no médio prazo</td>
+</tr>
+</tbody>
+</table>
+<p>Leitura Actual — 1 Abril 2026</p>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Estado</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ichimoku</strong></td>
+<td>Preço muito abaixo da Kumo</td>
+<td>Bear market técnico activo</td>
+</tr>
+<tr>
+<td><strong>EMA Ribbon</strong></td>
+<td>21 &lt; 50 &lt; 200</td>
+<td>Alinhamento bearish total</td>
+</tr>
+<tr>
+<td><strong>AVWAP Trim.</strong></td>
+<td>~23,809 — preço abaixo</td>
+<td>Resistência dinâmica activa</td>
+</tr>
+<tr>
+<td><strong>ADX / DI</strong></td>
+<td>11.2 / DI- 29.7</td>
+<td>Pânico — não tendência ordenada</td>
+</tr>
+<tr>
+<td><strong>ATR</strong></td>
+<td>556.9 pts</td>
+<td>⚠️ Volatilidade de capitulação</td>
+</tr>
+<tr>
+<td><strong>CVD</strong></td>
+<td>Barras vermelhas crescentes</td>
+<td>Vendedores dominantes</td>
+</tr>
+<tr>
+<td><strong>SQZ MOM</strong></td>
+<td>Vermelho em expansão</td>
+<td>Momentum bearish activo</td>
+</tr>
+<tr>
+<td><strong>Macro</strong></td>
+<td>PMIs + BCE quinta</td>
+<td>Catalisadores pendentes</td>
+</tr>
+</tbody>
+</table>
+<p>BEARISH · ATR extremo → aguardar compressão</p>
+<p>Template 05 — Desenvolvimento de Setup<br />
+ 1H + 30M · Confirmar — não executar</p>
+<p>MTF</p>
+<p>Identifica se há setup a formar, confirma a direcção e localiza zonas de interesse para execução no T06. Mínimo 6/10 para avançar.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>LuxAlgo SMC</strong></td>
+<td>Historical · Colored · Internal+Swing ON</td>
+<td>Estrutura, BOS/CHoCH, OBs, FVGs, EQH/EQL</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>VWAP AA</strong></td>
+<td>Âncora: swing H/L mais recente</td>
+<td>Valor justo do movimento actual</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Session Boxes</strong> (LuxAlgo)</td>
+<td>Frankfurt/London/NY/Close</td>
+<td>Contextualiza setup por sessão</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>MACD</strong></td>
+<td>12/26/9</td>
+<td>Momentum direcional e divergências</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>RSI</strong></td>
+<td>14 · níveis 40/50/60/70</td>
+<td>Momentum + extremos em trending</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>EMA 9 + EMA 21</strong></td>
+<td>Sólidas (≠ dotted do T04)</td>
+<td>Timing e direcção de curto prazo</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>CVD</strong></td>
+<td>Anchor: 4 hours</td>
+<td>Confirmação de fluxo real</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>VPVR</strong></td>
+<td>Visible Range</td>
+<td>POC, VAH, VAL — magnetes e atrito</td>
+</tr>
+</tbody>
+</table>
+<p>Leitura Actual — 1 Abril 2026 | 07h16 UTC</p>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Estado</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SMC</strong></td>
+<td>BOS bullish + HH/HL no 1H</td>
+<td>Estrutura local bullish</td>
+</tr>
+<tr>
+<td><strong>VPVR POC</strong></td>
+<td>23,630 — preço abaixo</td>
+<td>Resistência de volume acima</td>
+</tr>
+<tr>
+<td><strong>AVWAP swing</strong></td>
+<td>~23,055</td>
+<td>Preço ~100pts acima — não em valor justo</td>
+</tr>
+<tr>
+<td><strong>MACD</strong></td>
+<td>13.81 — a achatar</td>
+<td>Momentum bullish a perder força</td>
+</tr>
+<tr>
+<td><strong>RSI</strong></td>
+<td>73.65 — overbought</td>
+<td>Zona de exaustão potencial</td>
+</tr>
+<tr>
+<td><strong>ADX</strong></td>
+<td>8.48 / DI+ 49.44</td>
+<td>Rally sem força de tendência</td>
+</tr>
+</tbody>
+</table>
+<p>Cenário A — Long<br />
+ Pullback ao AVWAP ~23,055 + OB ~22,700 → long para POC 23,630</p>
+<p>Cenário B — Short<br />
+ Rally até POC ~23,630 → rejeição → short para VAL 22,714 / OB 22,600</p>
+<p>BULLISH LOCAL · OVERBOUGHT · Aguardar 08h00 UTC</p>
+<p>Template 06 — Execução<br />
+ 15M + 5M · Entrar, gerir e sair com precisão</p>
+<p>LTF</p>
+<p>Setup validado no T05 — aqui só se executa. Mínimo 8/10. Idealmente todos os 10.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>LuxAlgo SMC</strong></td>
+<td>Internal ON · OBs 2 · Swing OFF</td>
+<td>CHoCH gatilho, OBs recentes, FVGs</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>VWAP AA</strong></td>
+<td>Âncora: abertura sessão corrente</td>
+<td>Session VWAP — valor justo da sessão</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Liquidity Levels</strong> (LuxAlgo)</td>
+<td>Length 10 · Levels 3 · Histogram OFF</td>
+<td>Pools de liquidez imediatos — sweeps</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Stochastic RSI</strong></td>
+<td>Stoch 14 / RSI 14 / K 3 / D 3</td>
+<td>Timing de entrada preciso</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>EMA 9 + EMA 21</strong></td>
+<td>Sólidas — stop reference dinâmico</td>
+<td>Micro-pullback e referência de stop</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>ATR</strong></td>
+<td>14</td>
+<td>Dimensionamento de stop e alvo</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>CVD</strong></td>
+<td>Anchor: 1 hour (≠ 4H do T05)</td>
+<td>Fluxo da hora corrente — confirmação</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>VPVR</strong></td>
+<td>Visible Range — sessão corrente</td>
+<td>POC intraday, alvos, zonas de atrito</td>
+</tr>
+</tbody>
+</table>
+<p>Leitura Actual — 1 Abril 2026 | 07h34 UTC</p>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Estado</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SMC</strong></td>
+<td>BOS bullish + sweep ~23,275</td>
+<td>Liquidity sweep confirmado</td>
+</tr>
+<tr>
+<td><strong>VPVR POC</strong></td>
+<td>22,727 — preço muito acima</td>
+<td>Território de baixo volume</td>
+</tr>
+<tr>
+<td><strong>AVWAP sessão</strong></td>
+<td>~23,070</td>
+<td>Preço ~200pts acima — sobreextendido</td>
+</tr>
+<tr>
+<td><strong>StochRSI</strong></td>
+<td>100 / 100</td>
+<td>⚠️ Overbought extremo — não long</td>
+</tr>
+<tr>
+<td><strong>ATR (5M)</strong></td>
+<td>25 pts</td>
+<td>Normal — stop ~12pts abaixo OB</td>
+</tr>
+<tr>
+<td><strong>CVD</strong></td>
+<td>464 — positivo</td>
+<td>Compradores no controlo, catalisador consumido</td>
+</tr>
+</tbody>
+</table>
+<p>Opção A — Long<br />
+ Pullback para AVWAP ~23,070 + OB ~22,850, StochRSI reset &lt;20 → alvo ~23,275+</p>
+<p>Opção B — Short<br />
+ CHoCH 5M + CVD negativo → short para AVWAP ~23,070 / POC ~22,727</p>
+<p>SOBREEXTENDIDO · Aguardar London open 08h00 UTC</p>
+<p>03<br />
+ ## Estratégias Prontas a Usar</p>
+<p>Quatro setups calibrados para o GER40, mapeados aos três templates. Condições, parâmetros de risco e notas operacionais.</p>
+<p>A<br />
+ Liquidity Sweep ReversalReversão após sweep de liquidez<br />
+ A+</p>
+<p>O preço vai buscar liquidez (EQH/EQL) e reverte com CHoCH no 5M. O setup de maior probabilidade no GER40 — especialmente em abertura de Frankfurt/London.</p>
+<p>Condições de Entrada</p>
+<ul>
+<li><strong>T04:</strong> Regime definido, ATR normal (&lt;400 pts), sem notícia de alto impacto iminente</li>
+<li><strong>T05:</strong> BOS confirmado no 1H na direcção do trade + OB ou FVG na zona de rejeição</li>
+<li><strong>T06:</strong> Liquidity sweep confirmado no 5M + CHoCH interno na direcção do trade</li>
+<li>Preço em OB ou FVG do 5M/15M após o sweep</li>
+<li>Session VWAP do lado correcto + StochRSI em cruzamento em extremo</li>
+<li>CVD a virar na direcção do trade durante/após o sweep</li>
+<li>Killzone activa (08h–10h UTC ou 13h30–15h UTC)</li>
+</ul>
+<p>EntradaFecho do 5M de volta na direcção do trade após CHoCH pós-sweep<br />
+ Stop Loss0.5× ATR abaixo/acima do OB de entrada<br />
+ TP1 (50%)POC intraday (VPVR sessão) — fechar 50% e mover para breakeven<br />
+ TP2FVG seguinte ou nível SMC do T05 · Saída forçada: CHoCH contrário no 15M</p>
+<p><strong>Nota:</strong> Na abertura de Frankfurt (08h UTC), o GER40 frequentemente sweepao high/low do pré-mercado. Ter análise pronta antes das 07h45 UTC.</p>
+<p>B<br />
+ OB Confluence ReturnPullback a Order Block com confluência<br />
+ A</p>
+<p>Após impulso com BOS confirmado, o preço faz pullback para um Order Block relevante. Entrada quando o OB é testado com rejeição e CVD vira.</p>
+<p>Condições de Entrada</p>
+<ul>
+<li><strong>T04:</strong> Regime claro — sem ranging (ADX &gt; 20)</li>
+<li><strong>T05:</strong> BOS no 1H + OB identificado no 30M/1H + AVWAP do swing como S/R</li>
+<li><strong>T06:</strong> Preço em OB + FVG na zona + CHoCH no 5M dentro do OB</li>
+<li>StochRSI reset em extremo (&lt;20 long / &gt;80 short) durante o pullback</li>
+<li>CVD sem divergência contra o trade</li>
+</ul>
+<p>EntradaPrimeiro teste do OB com rejeição (wick + CVD a virar)<br />
+ Stop Loss0.5× ATR abaixo/acima do OB<br />
+ TP1POC intraday ou anterior swing high/low (onde BOS ocorreu)<br />
+ TP2FVG aberto no T05 ou VPVR VAH/VAL</p>
+<p><strong>Nota:</strong> OBs com volume forte na vela de impulso têm maior taxa de rejeição. VPVR confirma se o OB coincide com zona de baixo volume — movimento mais rápido esperado.</p>
+<p>C<br />
+ Session VWAP ReversionReversão ao VWAP de sessão<br />
+ B+</p>
+<p>Quando o preço se afasta mais de 150–200 pts do Session VWAP sem BOS contrário, a tendência de retorno é estatisticamente forte no GER40.</p>
+<p>Condições de Entrada</p>
+<ul>
+<li><strong>T04:</strong> ATR normal — sem regime de pânico, sem notícia activa</li>
+<li><strong>T05:</strong> Preço &gt;150 pts do AVWAP do swing, RSI em extremo, MACD a achatar</li>
+<li><strong>T06:</strong> Preço &gt;150 pts do Session VWAP + CHoCH no 5M de volta para o VWAP</li>
+<li>StochRSI em extremo (&gt;80 short / &lt;20 long) com divergência no CVD</li>
+<li>Sem BOS contrário ao trade — apenas CHoCH interno</li>
+</ul>
+<p>EntradaCHoCH no 5M após extremo com CVD a divergir do preço<br />
+ Stop Loss0.5× ATR além do extremo<br />
+ TP1Session VWAP — alvo primário da reversão<br />
+ TP2POC intraday do lado oposto do VWAP</p>
+<p><strong>Nota:</strong> Não usar em dias de tendência forte (ADX &gt; 35 no T04). Em tendência, o VWAP actua como suporte e o extremo pode continuar. Só funciona em dias balanceados.</p>
+<p>D<br />
+ Frankfurt Open Range BreakBreakout do range de abertura Frankfurt<br />
+ B</p>
+<p>Nos primeiros 30–45 minutos de Frankfurt forma-se um range. O breakout direcional com volume no London open frequentemente determina a direcção do dia.</p>
+<p>Condições de Entrada</p>
+<ul>
+<li><strong>T04:</strong> Regime não neutro, ATR &lt;350 pts, sem notícia de alto impacto nos primeiros 60 min</li>
+<li><strong>T05:</strong> Range de Frankfurt claramente definido (High e Low identificados)</li>
+<li><strong>T06:</strong> Breakout do range com Volume Delta forte + BOS no 5M</li>
+<li>Session VWAP do lado do breakout após a quebra</li>
+<li>EMA 9 e 21 a acompanhar na direcção do breakout</li>
+</ul>
+<p>EntradaFecho do 5M acima/abaixo do range Frankfurt com CVD confirmatório (08h–08h30 UTC)<br />
+ Stop LossMeio do range Frankfurt ou 0.5× ATR além da quebra<br />
+ TP1Extensão 1:1 do range Frankfurt na direcção do breakout<br />
+ TP2OB/FVG do T05 ou Pivot Weekly R1/S1</p>
+<p><strong>Nota:</strong> Em dias de PMI alemão ou BCE — evitar. O catalisador pode criar range falso. Verificar o Economic Calendar antes das 07h UTC.</p>
+<p>04<br />
+ ## Checklists de Operação</p>
+<p>Usar antes de qualquer trade. Sequencial — T04 → T05 → T06. Nunca saltar etapas.</p>
+<p>## T04 — Leitura de Regime<br />
+ Preencher uma vez por dia, antes das 07h45 UTC.</p>
+<ul>
+<li>Qual é o regime no 1D? (acima / dentro / abaixo da Kumo)</li>
+<li>EMA 21/50/200 em ordem? (↑ bull / ↓ bear / misturadas = ranging)</li>
+<li>ADX &gt; 25 (direcional) ou &lt; 20 (ranging)?</li>
+<li>ATR no nível normal (&lt;200 pts) ou de pânico (&gt;400 = não operar)?</li>
+<li>Squeeze Momentum: compressão activa ou em expansão?</li>
+<li>CVD confirma a direcção do preço ou diverge?</li>
+<li>Daily Open Line: preço acima (bullish) ou abaixo (bearish)?</li>
+<li>Economic Calendar: há notícia de alto impacto hoje?</li>
+<li>→ Conclusão: qual é o bias e o regime para hoje?</li>
+</ul>
+<p>## T05 — Validação de Setup<br />
+ Mínimo 6/10 para avançar ao T06. Abaixo disso — aguardar.</p>
+<ul>
+<li>BOS confirmado na direcção do trade no 1H?</li>
+<li>CHoCH visível no 30M após pullback?</li>
+<li>Preço em OB ou FVG relevante no 1H/30M?</li>
+<li>AVWAP do swing a actuar como suporte/resistência?</li>
+<li>MACD com cruzamento ou divergência alinhada?</li>
+<li>RSI sem extremo contrário ao trade?</li>
+<li>EMA 9 &gt; EMA 21 (long) ou 9 &lt; 21 (short)?</li>
+<li>CVD sem divergência contra o trade?</li>
+<li>VPVR: preço em zona de baixo volume ou a testar POC?</li>
+<li>Setup dentro de killzone (07h–10h ou 13h30–15h UTC)?</li>
+<li>→ 6/10 confirmados: ir ao T06 para execução</li>
+</ul>
+<p>## T06 — Execução LTF<br />
+ Mínimo 8/10. RRR ≥ 2.5:1 obrigatório antes de entrar.</p>
+<ul>
+<li>Setup validado no T05 (mínimo 6/10)?</li>
+<li>Liquidity sweep confirmado no 5M?</li>
+<li>CHoCH interno no 5M na direcção do trade?</li>
+<li>Preço em OB ou FVG do 5M/15M?</li>
+<li>Session VWAP do lado correcto?</li>
+<li>StochRSI em cruzamento em zona extrema (&lt;20 long / &gt;80 short)?</li>
+<li>EMA 9 &gt; EMA 21 (long) ou 9 &lt; 21 (short)?</li>
+<li>CVD a virar na direcção do trade?</li>
+<li>ATR calculado — stop e alvo definidos antes de entrar?</li>
+<li>RRR mínimo 2.5:1 confirmado?</li>
+<li>→ 8/10: executar. Abaixo disso: aguardar.</li>
+</ul>
+<p>StochRSI em 100/100 (overbought extremo): <strong>não entrar long</strong>. StochRSI em 0/0: <strong>não entrar short</strong>. São condições de saída, não de entrada.</p>
+<p>05<br />
+ ## Dicas Operacionais</p>
+<p>Específicas para o GER40. Cada dica reflecte uma particularidade do índice ou do sistema.</p>
+<p>## Timing e Sessões</p>
+<p>07h–07h45 UTC — Análise, não acçãoOs primeiros 45 minutos são para ler o range de Frankfurt e confirmar o bias do T04/T05. Entrar antes do London open sem confirmação é especulação, não sistema.<br />
+ 08h00 UTC — London open como gatilhoA abertura de London frequentemente sweepao range de Frankfurt. É o momento de maior probabilidade no GER40. Ter o plano pronto antes das 08h — não ao mesmo tempo.<br />
+ 10h–13h30 UTC — Dead zoneEntre o fim da janela London e o NY open, o GER40 consolida com spreads alargados. Evitar operação activa neste período — sem edge estrutural.<br />
+ 13h30–15h UTC — NY openSegunda janela de alta probabilidade. Frequentemente reverte ou confirma o movimento de London. CVD e VPVR são especialmente úteis neste período.</p>
+<p>## Volume e Fluxo</p>
+<p>CVD — âncora diferente em T05 e T06T05 usa CVD ancorado em 4H (visão do setup). T06 usa CVD ancorado em 1H (execução). A mudança de âncora é intencional — não uniformizar os dois templates.<br />
+ VPVR — zonas de baixo volumeEm zonas de baixo volume, os movimentos são mais rápidos e menos previsíveis. Quando o setup entra nessas zonas, alargar o alvo — o preço tende a ir mais longe.<br />
+ POC como magnete e resistênciaO POC actua como magnete quando o preço está longe e como resistência quando abordado de baixo. Identificar este estado antes de entrar define o alvo correctamente.<br />
+ CVD divergência — o sinal mais fiávelPreço a subir + CVD a descer = distribuição. Preço a descer + CVD a subir = acumulação. Estas divergências no T05 precedem os sweeps que o T06 vai executar.</p>
+<p>## ATR e Gestão de Risco</p>
+<p>ATR &gt; 400 pts = sistema paradoEm regime de pânico, stops baseados em 0.5× ATR ficam impossíveis de gerir com position sizing normal. O sistema observa — não opera. Sem excepções.<br />
+ 0.5× ATR no T06Stop de 0.5× ATR no 5M já está calibrado para a amplitude do GER40. O índice tem maior amplitude intra-vela que o EURUSD — este valor reflecte isso.<br />
+ TP1 sempre no POC intradayO POC do VPVR de sessão é o primeiro alvo natural. Fechar 50% aí e mover stop para breakeven elimina o risco da segunda metade completamente.<br />
+ RRR 2.5:1 mínimoO GER40 exige RRR mais alto que o EURUSD pela sua maior amplitude. Com win rate de 40% e RRR 2.5:1 o sistema é lucrativo. Abaixo disso, sem edge suficiente.</p>
+<p>## Erros Comuns a Evitar</p>
+<p>Entrar com StochRSI em 100/100Extremo absoluto não é gatilho de entrada — é sinal de não entrar na mesma direcção. É condição de saída de quem já está dentro, não de abertura de novos longs.<br />
+ Ignorar T04 em dias de pânicoATR de 500+ pts cria oportunidades aparentes que destroem contas. O T04 existe exactamente para este filtro. Quando o ATR grita "não", todos os outros templates ficam em silêncio.<br />
+ Avançar para T06 com menos de 6/10 no T05O threshold de 6/10 existe por razão. Menos de 6 confluências significa setup ainda não formado — não que se pode entrar "com mais cuidado".<br />
+ Operar sem calendário verificadoPMI alemão, BCE, Bundesbank — catalisadores específicos do GER40 criam spike de volatilidade que invalidam a estrutura técnica. O calendário é indicador obrigatório, não decorativo.</p>
+<p>## Configurações TradingView</p>
+<p>Ichimoku: 20/60/120/30O GER40 usa 20/60/120/30, diferente do 10/30/60/30 do EURUSD. Settings maiores reduzem ruído e alinham melhor com o ciclo deste activo específico.<br />
+ EMAs: dotted T04, sólidas T05/T06A hierarquia visual é intencional. EMAs pontilhadas no T04 (contexto), sólidas no T05/T06 (acção). De relance, o estilo diz em que template estás.<br />
+ SMC: Swing OFF no T06No 5M o Swing Structure gera ruído. Usar só Internal Structure — CHoCH interno no 5M é o gatilho. OBs: máximo 2 mais recentes visíveis.<br />
+ Session VWAP: re-ancorar por sessãoLondon: âncora às 08h00 UTC. NY: âncora às 13h30 UTC. Nunca manter âncora de sessão anterior — o equilíbrio da sessão corrente é o único relevante para o T06.</p>
+<p>06<br />
+ ## Referência Rápida</p>
+<p>## Killzones GER40</p>
+<table>
+<thead>
+<tr>
+<th>Sessão</th>
+<th>Horário UTC</th>
+<th>Prob.</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frankfurt / London open</strong></td>
+<td>08:00 – 10:00</td>
+<td>⭐⭐⭐ Alta</td>
+<td>Melhor janela. Sweep do range Frankfurt frequente.</td>
+</tr>
+<tr>
+<td><strong>NY open</strong></td>
+<td>13:30 – 15:00</td>
+<td>⭐⭐⭐ Alta</td>
+<td>Segundo momento de alta probabilidade.</td>
+</tr>
+<tr>
+<td><strong>Pre-Frankfurt</strong></td>
+<td>07:00 – 08:00</td>
+<td>⭐⭐ Média</td>
+<td>Formação de range — análise, não acção.</td>
+</tr>
+<tr>
+<td><strong>Cash close</strong></td>
+<td>21:00 – 22:00</td>
+<td>⭐⭐ Média</td>
+<td>Reversão ou aceleração final.</td>
+</tr>
+<tr>
+<td><strong>Fora das janelas</strong></td>
+<td>—</td>
+<td>❌ Baixa</td>
+<td>Spread alto — evitar operação activa.</td>
+</tr>
+</tbody>
+</table>
+<p>## Thresholds de Execução</p>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Valor</th>
+<th>Condição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T05 mínimo</strong></td>
+<td>6/10</td>
+<td>Avançar para T06 — não executar ainda</td>
+</tr>
+<tr>
+<td><strong>T06 mínimo</strong></td>
+<td>8/10</td>
+<td>Executar trade — idealmente 10/10</td>
+</tr>
+<tr>
+<td><strong>RRR mínimo</strong></td>
+<td>2.5:1</td>
+<td>Abaixo disto — setup sem edge suficiente</td>
+</tr>
+<tr>
+<td><strong>ATR máximo (1D)</strong></td>
+<td>400 pts</td>
+<td>Acima disto — sistema parado sem excepções</td>
+</tr>
+</tbody>
+</table>
+<p>## Gestão do Trade</p>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Valor / Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stop Loss</strong></td>
+<td>0.5× ATR abaixo/acima do OB de entrada</td>
+</tr>
+<tr>
+<td><strong>Alvo 1 (50%)</strong></td>
+<td>POC intraday (VPVR sessão) — fechar 50% aqui</td>
+</tr>
+<tr>
+<td><strong>Alvo 2</strong></td>
+<td>FVG seguinte ou nível SMC identificado no T05</td>
+</tr>
+<tr>
+<td><strong>Trailing stop</strong></td>
+<td>Mover para breakeven após Alvo 1 atingido</td>
+</tr>
+<tr>
+<td><strong>Saída forçada</strong></td>
+<td>CHoCH contrário no 15M — fechar tudo imediatamente</td>
+</tr>
+<tr>
+<td><strong>Re-entrada após stop</strong></td>
+<td>Nova checklist completa T05 + T06 — sem atalhos</td>
+</tr>
+</tbody>
+</table>
+<p>## Invalidações Imediatas</p>
+<table>
+<thead>
+<tr>
+<th>Condição</th>
+<th>Acção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CHoCH contrário no 15M com posição aberta</td>
+<td>Fechar tudo — estrutura quebrou</td>
+</tr>
+<tr>
+<td>CVD a virar contra o trade de forma abrupta</td>
+<td>Reduzir 50% ou sair a breakeven</td>
+</tr>
+<tr>
+<td>ATR a disparar para &gt;400 pts intra-day</td>
+<td>Fechar tudo — regime de pânico</td>
+</tr>
+<tr>
+<td>Notícia de alto impacto inesperada</td>
+<td>Fechar antes da notícia — sempre</td>
+</tr>
+<tr>
+<td>StochRSI em 100/100 com posição long</td>
+<td>Considerar saída parcial — sobreextendido</td>
+</tr>
+</tbody>
+</table>
+<p>## ATR — Interpretação Rápida</p>
+<table>
+<thead>
+<tr>
+<th>ATR 1D</th>
+<th>Regime</th>
+<th>Acção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 150 pts</td>
+<td>Compressão</td>
+<td>SQZ activo — aguardar expansão antes de operar</td>
+</tr>
+<tr>
+<td>150 – 200 pts</td>
+<td>Normal</td>
+<td>Sistema operacional — stops e alvos calibrados</td>
+</tr>
+<tr>
+<td>200 – 350 pts</td>
+<td>Elevado</td>
+<td>Stops mais largos — reduzir tamanho de posição</td>
+</tr>
+<tr>
+<td>350 – 400 pts</td>
+<td>Muito elevado</td>
+<td>Só setups A+ com confluência máxima</td>
+</tr>
+<tr>
+<td>&gt; 400 pts</td>
+<td>Pânico</td>
+<td>Sistema parado — observar, não operar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O sistema filtra mais do que executa.</strong></p>
+<p>A maioria dos dias não tem setup válido — e está tudo bem. O edge está na paciência, não na frequência.</p>
+<p>GER40 Manual de Operação · v1.0 · Abril 2026 · Templates T04–T06</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('GER40 — Manual de Operação')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

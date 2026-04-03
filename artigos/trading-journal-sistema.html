@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Trading Journal — Confluência</title>
+  <meta name="description" content="**S. Batalha · Nazaré · 2026** *GBPUSD · EURUSD · USDJPY · XAUUSD · WTI · GER40* --- Este artigo descreve um sistema de trading journal originalmente...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Sistema de Trading Journal">
+  <meta property="og:description" content="**S. Batalha · Nazaré · 2026** *GBPUSD · EURUSD · USDJPY · XAUUSD · WTI · GER40* --- Este artigo descreve um sistema de trading journal originalmente...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/trading-journal-sistema.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sistema de Trading Journal">
+  <meta name="twitter:description" content="**S. Batalha · Nazaré · 2026** *GBPUSD · EURUSD · USDJPY · XAUUSD · WTI · GER40* --- Este artigo descreve um sistema de trading journal originalmente...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/trading-journal-sistema.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Sistema de Trading Journal</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Sistema de Trading Journal</h1>
+    <p class="article-excerpt-lead">**S. Batalha · Nazaré · 2026** *GBPUSD · EURUSD · USDJPY · XAUUSD · WTI · GER40* --- Este artigo descreve um sistema de trading journal originalmente...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">14 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Sistema de Trading Journal">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Sistema de Trading Journal</h1>
+<p><strong>S. Batalha · Nazaré · 2026</strong><br />
+<em>GBPUSD · EURUSD · USDJPY · XAUUSD · WTI · GER40</em></p>
+<hr />
+<h2>Intro: Este sistema funciona em qualquer ferramenta</h2>
+<p>Este artigo descreve um sistema de trading journal originalmente desenvolvido para a plataforma Anytype, mas o conceito é universal. A lógica — <strong>o que rastrear, como conectar ideias com trades, como revisar sistematicamente</strong> — aplica-se a qualquer ferramenta estruturada:</p>
+<ul>
+<li><strong>Anytype</strong> (a base deste design)</li>
+<li><strong>Notion</strong> (bases relacional)</li>
+<li><strong>Obsidian</strong> (markdown linking)</li>
+<li><strong>Spreadsheets</strong> (planilhas com abas interligadas)</li>
+<li><strong>Papel e caneta</strong> (se bem estruturado)</li>
+</ul>
+<p>O importante não é a ferramenta. É ter uma arquitetura clara que separa <strong>pensamento</strong> (Ideas) de <strong>execução</strong> (Trades), <strong>plano</strong> (Signals) de <strong>resultado</strong> (Outcome), e <strong>erro</strong> de <strong>lição aprendida</strong>.</p>
+<hr />
+<h2>1. Arquitectura do Sistema</h2>
+<p>O sistema organiza-se em seis tipos de registo interligados. O fluxo natural é:</p>
+<p><strong>Asset → Idea → Signal → Trade → (Mistake) → Week Review</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Função</th>
+<th>Ligado a</th>
+<th>Volume esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📊 Asset</td>
+<td>Ficha de cada instrumento</td>
+<td>Signal, Trade</td>
+<td>6 objetos fixos</td>
+</tr>
+<tr>
+<td>💡 Idea</td>
+<td>Tese de mercado / hipótese</td>
+<td>Asset, Signal</td>
+<td>2–5 por semana</td>
+</tr>
+<tr>
+<td>🎯 Signal</td>
+<td>Setup técnico AAA+</td>
+<td>Asset, Trade, Idea</td>
+<td>1–3 por semana</td>
+</tr>
+<tr>
+<td>📋 Trade</td>
+<td>Registo de execução real</td>
+<td>Signal, Asset</td>
+<td>1–3 por semana</td>
+</tr>
+<tr>
+<td>⚠️ Mistake</td>
+<td>Erro, desvio, lição</td>
+<td>Trade</td>
+<td>quando ocorre</td>
+</tr>
+<tr>
+<td>📅 Week Review</td>
+<td>Revisão e métricas semanais</td>
+<td>Trade, Signal</td>
+<td>1 por semana</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Um Signal pode existir sem gerar Trade (cancelado ou não activado).<br />
+O Mistake é opcional — só se cria quando há algo a registar.</p>
+</blockquote>
+<hr />
+<h2>2. Campos por Tipo de Registo</h2>
+<h3>2.1 Asset</h3>
+<p><em>Seis objectos fixos — um por instrumento. Não se criam novos; actualiza-se o existente.</em></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Valores / Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instrument</td>
+<td>Selecção</td>
+<td>GBPUSD · EURUSD · USDJPY · XAUUSD · WTI · GER40</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>Selecção</td>
+<td>Forex · Commodity · Index</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>Multi-selecção</td>
+<td>London · New York · Asian · Overlap</td>
+</tr>
+<tr>
+<td>Typical Spread</td>
+<td>Número</td>
+<td>ex: 0.8 pips</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>Texto</td>
+<td>Características, comportamento padrão</td>
+</tr>
+<tr>
+<td>Last Updated</td>
+<td>Data</td>
+<td>automático</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Checkbox</td>
+<td>true/false — ativo no watchlist actual</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2.2 Idea</h3>
+<p><em>Captura de teses antes de qualquer execução. Separa o pensamento da acção.</em></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Valores / Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Texto</td>
+<td>ex: XAUUSD — retest 2320 como suporte</td>
+</tr>
+<tr>
+<td>Asset</td>
+<td>Ligação</td>
+<td>→ Asset</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Selecção</td>
+<td>Long · Short · Neutral</td>
+</tr>
+<tr>
+<td>Timeframe</td>
+<td>Selecção</td>
+<td>M15 · H1 · H4 · D1 · W1</td>
+</tr>
+<tr>
+<td>Thesis</td>
+<td>Texto</td>
+<td>Tese macro ou técnica em texto livre</td>
+</tr>
+<tr>
+<td>Confluence</td>
+<td>Multi-selecção</td>
+<td>SMC · ICT · S&amp;R · EMA · Volume · Macro</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Selecção</td>
+<td>Raw · Developing · Validated · Discarded</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>Data</td>
+<td>data de criação da ideia</td>
+</tr>
+<tr>
+<td>Signal</td>
+<td>Ligação</td>
+<td>→ Signal (se evoluir para setup)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2.3 Signal</h3>
+<p><em>Setup técnico completo com todos os níveis definidos antes da entrada.</em></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Valores / Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Texto</td>
+<td>ex: GBPUSD Long H4 — OB 1.2650</td>
+</tr>
+<tr>
+<td>Asset</td>
+<td>Ligação</td>
+<td>→ Asset</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Selecção</td>
+<td>Long · Short</td>
+</tr>
+<tr>
+<td>Timeframe</td>
+<td>Selecção</td>
+<td>H1 · H4 · D1</td>
+</tr>
+<tr>
+<td>Entry Zone</td>
+<td>Texto</td>
+<td>ex: 1.2645 – 1.2660</td>
+</tr>
+<tr>
+<td>Stop Loss</td>
+<td>Número</td>
+<td>preço exato do SL</td>
+</tr>
+<tr>
+<td>Take Profit 1</td>
+<td>Número</td>
+<td>TP1</td>
+</tr>
+<tr>
+<td>Take Profit 2</td>
+<td>Número</td>
+<td>TP2 (opcional)</td>
+</tr>
+<tr>
+<td>RRR</td>
+<td>Número</td>
+<td>calculado: (TP-Entry)/(Entry-SL)</td>
+</tr>
+<tr>
+<td>Conviction</td>
+<td>Selecção</td>
+<td>A+ · A · B · C</td>
+</tr>
+<tr>
+<td>Confluence</td>
+<td>Multi-selecção</td>
+<td>SMC · ICT · S&amp;R · EMA · Volume · Macro · News</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Selecção</td>
+<td>Watching · Active · Triggered · Cancelled · Expired</td>
+</tr>
+<tr>
+<td>Week</td>
+<td>Número</td>
+<td>semana ISO do ano (ex: 10)</td>
+</tr>
+<tr>
+<td>Idea</td>
+<td>Ligação</td>
+<td>→ Idea (origem)</td>
+</tr>
+<tr>
+<td>Trade</td>
+<td>Ligação</td>
+<td>→ Trade (se executado)</td>
+</tr>
+<tr>
+<td>Screenshot</td>
+<td>Media</td>
+<td>print do setup</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>Texto</td>
+<td>contexto adicional, invalidações</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2.4 Trade</h3>
+<p><em>Registo da execução real. O único tipo com dados financeiros concretos.</em></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Valores / Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Texto</td>
+<td>ex: GBPUSD L 1.2652 — W10</td>
+</tr>
+<tr>
+<td>Asset</td>
+<td>Ligação</td>
+<td>→ Asset</td>
+</tr>
+<tr>
+<td>Signal</td>
+<td>Ligação</td>
+<td>→ Signal (origem)</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Selecção</td>
+<td>Long · Short</td>
+</tr>
+<tr>
+<td>Entry Price</td>
+<td>Número</td>
+<td>preço real de entrada</td>
+</tr>
+<tr>
+<td>Exit Price</td>
+<td>Número</td>
+<td>preço real de saída</td>
+</tr>
+<tr>
+<td>Stop Loss</td>
+<td>Número</td>
+<td>SL real (pode diferir do Signal)</td>
+</tr>
+<tr>
+<td>Lot Size</td>
+<td>Número</td>
+<td>volume em lotes</td>
+</tr>
+<tr>
+<td>Risk %</td>
+<td>Número</td>
+<td>% do capital arriscado</td>
+</tr>
+<tr>
+<td>P&amp;L (pips)</td>
+<td>Número</td>
+<td>resultado em pips</td>
+</tr>
+<tr>
+<td>P&amp;L (€)</td>
+<td>Número</td>
+<td>resultado monetário</td>
+</tr>
+<tr>
+<td>RRR Achieved</td>
+<td>Número</td>
+<td>R realizado</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Selecção</td>
+<td>Win · Loss · Breakeven · Partial</td>
+</tr>
+<tr>
+<td>Entry Date</td>
+<td>Data</td>
+<td>data/hora de entrada</td>
+</tr>
+<tr>
+<td>Exit Date</td>
+<td>Data</td>
+<td>data/hora de saída</td>
+</tr>
+<tr>
+<td>Duration (h)</td>
+<td>Número</td>
+<td>tempo em trade</td>
+</tr>
+<tr>
+<td>Followed Plan</td>
+<td>Checkbox</td>
+<td>seguiu o setup original?</td>
+</tr>
+<tr>
+<td>Emotion</td>
+<td>Selecção</td>
+<td>Neutral · FOMO · Fear · Confident · Revenge</td>
+</tr>
+<tr>
+<td>Mistake</td>
+<td>Ligação</td>
+<td>→ Mistake (se aplicável)</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>Texto</td>
+<td>o que aconteceu, gestão durante o trade</td>
+</tr>
+<tr>
+<td>Week Review</td>
+<td>Ligação</td>
+<td>→ Week Review</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2.5 Mistake</h3>
+<p><em>Registo estruturado de erros. Não é punição — é o mecanismo de aprendizagem.</em></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Valores / Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Texto</td>
+<td>ex: Entrei sem esperar confirmação H4</td>
+</tr>
+<tr>
+<td>Trade</td>
+<td>Ligação</td>
+<td>→ Trade</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>Selecção</td>
+<td>Entry · SL · TP · Size · Timing · Emotion · Plan</td>
+</tr>
+<tr>
+<td>Severity</td>
+<td>Selecção</td>
+<td>Minor · Major · Critical</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Texto</td>
+<td>o que aconteceu exatamente</td>
+</tr>
+<tr>
+<td>Root Cause</td>
+<td>Texto</td>
+<td>porquê (ir fundo, não superficial)</td>
+</tr>
+<tr>
+<td>Rule Violated</td>
+<td>Texto</td>
+<td>qual regra do plano foi quebrada</td>
+</tr>
+<tr>
+<td>Fix</td>
+<td>Texto</td>
+<td>como evitar da próxima vez</td>
+</tr>
+<tr>
+<td>Recurrence</td>
+<td>Checkbox</td>
+<td>já aconteceu antes?</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>Data</td>
+<td>data do erro</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2.6 Week Review</h3>
+<p><em>Síntese semanal com métricas calculadas e reflexão qualitativa. Criado toda segunda-feira.</em></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Valores / Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td>Texto</td>
+<td>ex: Week 10 — 2026</td>
+</tr>
+<tr>
+<td>Week Number</td>
+<td>Número</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Date Start</td>
+<td>Data</td>
+<td>segunda-feira</td>
+</tr>
+<tr>
+<td>Date End</td>
+<td>Data</td>
+<td>sexta-feira</td>
+</tr>
+<tr>
+<td>Trades</td>
+<td>Ligação</td>
+<td>→ Trade (múltiplos)</td>
+</tr>
+<tr>
+<td>Total Trades</td>
+<td>Número</td>
+<td>contagem</td>
+</tr>
+<tr>
+<td>Wins</td>
+<td>Número</td>
+<td></td>
+</tr>
+<tr>
+<td>Losses</td>
+<td>Número</td>
+<td></td>
+</tr>
+<tr>
+<td>Win Rate %</td>
+<td>Número</td>
+<td>calculado</td>
+</tr>
+<tr>
+<td>P&amp;L Total (€)</td>
+<td>Número</td>
+<td>soma da semana</td>
+</tr>
+<tr>
+<td>Best Trade</td>
+<td>Ligação</td>
+<td>→ Trade</td>
+</tr>
+<tr>
+<td>Worst Trade</td>
+<td>Ligação</td>
+<td>→ Trade</td>
+</tr>
+<tr>
+<td>Avg RRR</td>
+<td>Número</td>
+<td>média dos RRR realizados</td>
+</tr>
+<tr>
+<td>Signals Created</td>
+<td>Número</td>
+<td>setups identificados</td>
+</tr>
+<tr>
+<td>Signals Taken</td>
+<td>Número</td>
+<td>dos criados, quantos foram executados</td>
+</tr>
+<tr>
+<td>Macro Context</td>
+<td>Texto</td>
+<td>eventos macro da semana</td>
+</tr>
+<tr>
+<td>What Worked</td>
+<td>Texto</td>
+<td>reflexão positiva</td>
+</tr>
+<tr>
+<td>What Didn't</td>
+<td>Texto</td>
+<td>reflexão crítica</td>
+</tr>
+<tr>
+<td>Lesson</td>
+<td>Texto</td>
+<td>uma lição principal da semana</td>
+</tr>
+<tr>
+<td>Next Week Focus</td>
+<td>Texto</td>
+<td>intenção para a semana seguinte</td>
+</tr>
+<tr>
+<td>Mood</td>
+<td>Selecção</td>
+<td>🟢 Good · 🟡 Mixed · 🔴 Difficult</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Templates</h2>
+<h3>Template: Signal</h3>
+<pre><code>## {{Instrument}} {{Direction}} — W{{Week}}
+
+### Tese
+[Uma frase: porquê este setup, qual a lógica de mercado]
+
+### Contexto Macro
+- DXY:
+- Sentimento geral:
+- Eventos da semana:
+
+### Estrutura Técnica
+- Timeframe de referência:
+- Padrão / estrutura:
+- Confluências:
+
+### Níveis
+- Entry Zone:
+- Stop Loss:
+- TP1:
+- TP2:
+- RRR estimado:
+
+### Invalidação
+[O que tornaria este setup inválido]
+
+### Gestão
+[Como vais gerir o trade: BE, parciais, trailing]
+
+### Screenshot
+[Attach print do setup]
+</code></pre>
+<hr />
+<h3>Template: Trade</h3>
+<pre><code>## {{Instrument}} {{Direction}} — {{Entry Price}} — W{{Week}}
+
+### Execução
+- Entry real:
+- SL real:
+- Lot size:
+- Risk %:
+
+### Durante o Trade
+[Anotações em tempo real: o que observaste, como te sentiste]
+
+### Saída
+- Exit price:
+- Razão da saída: [TP atingido / SL / manual / trailing]
+- P&amp;L (pips):
+- P&amp;L (€):
+- RRR realizado:
+
+### Seguiu o plano?  [ ] Sim  [ ] Não
+[Se não, o que mudou e porquê]
+
+### Estado emocional
+[Neutral / FOMO / Fear / Confident / Revenge]
+
+### O que correu bem
+
+### O que podia ter sido melhor
+</code></pre>
+<hr />
+<h3>Template: Idea</h3>
+<pre><code>## {{Asset}} — {{Direction}} — {{Date}}
+
+### Tese central
+[Uma ou duas frases. O mais claro possível.]
+
+### O que estou a observar
+- Estrutura:
+- Volume / momentum:
+- Macro / catalisador:
+
+### Condições para evoluir para Signal
+- [ ] Condição 1
+- [ ] Condição 2
+
+### Risco / invalidação
+[O que faria descartar esta ideia]
+</code></pre>
+<hr />
+<h3>Template: Mistake</h3>
+<pre><code>## [Categoria] — [Resumo em &lt;10 palavras]
+
+### O que aconteceu
+[Factual, sem julgamento]
+
+### Causa raiz
+[Pergunta 'porquê?' pelo menos 3 vezes]
+- Porquê 1:
+- Porquê 2:
+- Porquê 3:
+
+### Regra violada
+[Citar a regra do plano de trading]
+
+### Impacto
+- Financeiro:
+- Psicológico:
+
+### Prevenção
+[Acção concreta, não intenção vaga]
+
+### Já aconteceu antes?  [ ] Sim  [ ] Não
+</code></pre>
+<hr />
+<h3>Template: Week Review</h3>
+<pre><code>## Week {{Week Number}} — {{Year}}
+
+### Métricas
+
+| Métrica          | Valor |
+|------------------|-------|
+| Total Trades     |       |
+| Wins / Losses    |       |
+| Win Rate         |       |
+| P&amp;L Total (€)    |       |
+| Avg RRR          |       |
+| Signals / Taken  |       |
+
+### Contexto macro da semana
+
+### O melhor trade — porquê funcionou
+
+### O pior trade — o que aconteceu
+
+### Padrão de erros desta semana
+
+### O que funcionou bem (processo, não resultado)
+
+### O que não funcionou (processo, não resultado)
+
+### Lição principal da semana
+
+### Intenção para a próxima semana
+- Foco técnico:
+- Foco psicológico:
+- Instrumentos em watchlist:
+</code></pre>
+<hr />
+<h2>4. Estrutura de Navegação</h2>
+<h3>Vistas de operação diária</h3>
+<table>
+<thead>
+<tr>
+<th>Vista</th>
+<th>O que vês</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📡 Active Signals</td>
+<td>Setups vivos agora</td>
+<td>Monitorização em tempo real</td>
+</tr>
+<tr>
+<td>📋 Open Trades</td>
+<td>Posições abertas</td>
+<td>Gestão de posições</td>
+</tr>
+<tr>
+<td>💡 Idea Pipeline</td>
+<td>Teses em desenvolvimento</td>
+<td>Foco em oportunidades</td>
+</tr>
+<tr>
+<td>⚠️ Mistakes Log</td>
+<td>Últimos erros</td>
+<td>Aprendizagem contínua</td>
+</tr>
+<tr>
+<td>📅 This Week Review</td>
+<td>Revisão em curso</td>
+<td>Contexto semanal</td>
+</tr>
+</tbody>
+</table>
+<h3>Vistas de análise e revisão</h3>
+<table>
+<thead>
+<tr>
+<th>Vista</th>
+<th>O que vês</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📊 Trade History</td>
+<td>Histórico completo</td>
+<td>Padrões de performance</td>
+</tr>
+<tr>
+<td>🏆 Win Trades</td>
+<td>Apenas vencedores</td>
+<td>O que funciona</td>
+</tr>
+<tr>
+<td>📉 Loss Trades</td>
+<td>Apenas derrotas</td>
+<td>O que falha</td>
+</tr>
+<tr>
+<td>🔁 Recurrent Errors</td>
+<td>Erros que se repetem</td>
+<td>Melhoria contínua</td>
+</tr>
+<tr>
+<td>📈 By Asset</td>
+<td>Performance por instrumento</td>
+<td>Especialização</td>
+</tr>
+<tr>
+<td>📆 Week Reviews</td>
+<td>Histórico semanal</td>
+<td>Tendências</td>
+</tr>
+<tr>
+<td>❌ Cancelled Signals</td>
+<td>Setups que não ativaram</td>
+<td>Calibração</td>
+</tr>
+</tbody>
+</table>
+<h3>Vistas por instrumento</h3>
+<p>Criar um grupo para cada ativo — exemplo para XAUUSD:</p>
+<table>
+<thead>
+<tr>
+<th>Vista</th>
+<th>Filtro</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XAUUSD — Signals</td>
+<td>Setup para ouro</td>
+<td>Histórico de ideias no asset</td>
+</tr>
+<tr>
+<td>XAUUSD — Trades</td>
+<td>Trades executados</td>
+<td>Performance por instrumento</td>
+</tr>
+<tr>
+<td>XAUUSD — Ideas</td>
+<td>Teses em curso</td>
+<td>Pipeline de oportunidades</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Workflow Semanal</h2>
+<h3>Rotina diária (5–10 min)</h3>
+<p><strong>Manhã — antes do mercado abrir</strong><br />
+- [ ] Abrir Active Signals — verificar setups em curso<br />
+- [ ] Verificar Open Trades — gestão de posições<br />
+- [ ] Criar Idea se houver tese nova no radar</p>
+<p><strong>Durante a sessão</strong><br />
+- [ ] Criar Signal quando setup está formado<br />
+- [ ] Criar Trade no momento da execução (não depois)<br />
+- [ ] Anotar emoções e decisões em tempo real no Trade</p>
+<p><strong>Fim de sessão</strong><br />
+- [ ] Actualizar Signal.Status (Triggered / Cancelled / Expired)<br />
+- [ ] Preencher Trade.Exit se posição fechada<br />
+- [ ] Criar Mistake se houve desvio ao plano</p>
+<h3>Revisão semanal — segunda-feira (30–45 min)</h3>
+<p><strong>① Calcular métricas</strong><br />
+- [ ] Abrir todos os Trades da semana anterior<br />
+- [ ] Preencher Week Review: Win Rate, P&amp;L, Avg RRR<br />
+- [ ] Ligar os Trades ao objeto Week Review</p>
+<p><strong>② Análise qualitativa</strong><br />
+- [ ] Identificar padrão de erros — há repetição?<br />
+- [ ] O melhor trade: o que foi feito bem no processo?<br />
+- [ ] O pior trade: decisão ou execução?</p>
+<p><strong>③ Preparação da semana seguinte</strong><br />
+- [ ] Revisar Ideas pendentes — alguma evoluiu?<br />
+- [ ] Verificar calendário macro<br />
+- [ ] Definir instrumentos em watchlist prioritária<br />
+- [ ] Escrever Next Week Focus no Week Review</p>
+<h3>Revisão mensal (60 min)</h3>
+<ul>
+<li>[ ] Trade History filtrado pelo mês — Win Rate, P&amp;L, melhor e pior instrumento</li>
+<li>[ ] Recurrent Errors — o que persiste?</li>
+<li>[ ] Mistakes por Category: quantos Emotion vs Entry?</li>
+<li>[ ] Uma regra a ajustar no plano de trading</li>
+</ul>
+<hr />
+<h2>6. Regras do Sistema</h2>
+<p><strong>R01 — Trade só existe se Signal existe</strong><br />
+Não executas sem um Signal documentado. Se entraste sem Signal, o primeiro acto é criar retroativamente — e criar um Mistake.</p>
+<p><strong>R02 — Preenche o Trade durante, não depois</strong><br />
+A emoção real regista-se no momento. Após 24h já estás a racionalizar. O campo Emotion perde valor se preenchido no dia seguinte.</p>
+<p><strong>R03 — Mistake não é culpa — é dado</strong><br />
+"Fui impaciente" não é causa raiz. "Entrei antes da confirmação porque senti medo de perder o movimento" já é.</p>
+<p><strong>R04 — Signal.Status deve estar sempre actualizado</strong><br />
+Um Signal com Status=Active que já activou é ruído no sistema. Actualiza diariamente.</p>
+<p><strong>R05 — Week Review é obrigatório — mesmo em semanas com zero trades</strong><br />
+Semanas sem trades têm dados: quantos signals criaste? O zero também é informação.</p>
+<p><strong>R06 — RRR mínimo 2.5 para Conviction A ou A+</strong><br />
+Setups abaixo de 2.5 só entram como Conviction B ou C. O sistema deve reflectir este critério.</p>
+<p><strong>R07 — Não apagar, arquivar</strong><br />
+Signal cancelado → Status=Cancelled. Idea descartada → Status=Discarded. O histórico tem valor.</p>
+<hr />
+<h2>7. Implementação em Ferramentas Comuns</h2>
+<p>A estrutura acima funciona em:</p>
+<h3>Anytype</h3>
+<ul>
+<li>Tipos = os 6 tipos descritos</li>
+<li>Database relations = as ligações Asset → Idea → Signal → Trade</li>
+<li>Properties = campos descritos acima</li>
+<li>Inline sets = vistas personalizadas por asset</li>
+</ul>
+<h3>Notion</h3>
+<ul>
+<li>Database por tipo (1 base de dados Asset, 1 de Idea, etc.)</li>
+<li>Relations = as ligações entre dbs</li>
+<li>Filters &amp; sorts = as vistas de operação/análise</li>
+<li>Templates = os templates de preenchimento</li>
+</ul>
+<h3>Obsidian</h3>
+<ul>
+<li>Ficheiros markdown por trade/idea/signal</li>
+<li>Frontmatter YAML = os campos</li>
+<li>Dataview plugin = queries para vistas</li>
+<li>Backlinks = as relações entre notas</li>
+</ul>
+<h3>Spreadsheet (Excel / Google Sheets)</h3>
+<ul>
+<li>Abas = cada tipo de registo</li>
+<li>Colunas = campos</li>
+<li>Pivot tables = análise semanal/mensal</li>
+<li>Filtering = vistas operacionais</li>
+</ul>
+<p>O importante é manter a <strong>arquitetura</strong> — a separação entre pensamento, plano, execução e reflexão. A ferramenta é apenas o meio.</p>
+<hr />
+<p><em>Trading Journal · Sistema Universal · S. Batalha · 2026</em></p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Sistema de Trading Journal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

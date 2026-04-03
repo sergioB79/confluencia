@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template 03 — EURUSD | 5M + 15M — Confluência</title>
+  <meta name="description" content="**Tipo:** Low Timeframe (LTF) **Função:** Entrada precisa, gestão de posição e invalidação **Asset:** EUR/USD **Criado:** Abril 2026 --- O 15M refina o setup...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Template 03 — EURUSD | 5M + 15M">
+  <meta property="og:description" content="**Tipo:** Low Timeframe (LTF) **Função:** Entrada precisa, gestão de posição e invalidação **Asset:** EUR/USD **Criado:** Abril 2026 --- O 15M refina o setup...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/template-eurusd-5m15m.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Template 03 — EURUSD | 5M + 15M">
+  <meta name="twitter:description" content="**Tipo:** Low Timeframe (LTF) **Função:** Entrada precisa, gestão de posição e invalidação **Asset:** EUR/USD **Criado:** Abril 2026 --- O 15M refina o setup...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/template-eurusd-5m15m.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Template 03 — EURUSD | 5M + 15M</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Template 03 — EURUSD | 5M + 15M</h1>
+    <p class="article-excerpt-lead">**Tipo:** Low Timeframe (LTF) **Função:** Entrada precisa, gestão de posição e invalidação **Asset:** EUR/USD **Criado:** Abril 2026 --- O 15M refina o setup...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">5 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Template 03 — EURUSD | 5M + 15M">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Template 03 — EURUSD | 5M + 15M</h1>
+<p><strong>Tipo:</strong> Low Timeframe (LTF)<br />
+<strong>Função:</strong> Entrada precisa, gestão de posição e invalidação<br />
+<strong>Asset:</strong> EUR/USD<br />
+<strong>Criado:</strong> Abril 2026</p>
+<hr />
+<h2>Propósito deste Template</h2>
+<p>O 15M refina o setup do Template 02 (1H).<br />
+O 5M é onde se executa.</p>
+<blockquote>
+<p>Este template responde a uma única pergunta: <em>agora ou não agora.</em><br />
+Contexto vem do Template 01. Setup vem do Template 02. Aqui só se executa.</p>
+</blockquote>
+<hr />
+<h2>Indicadores (9/10)</h2>
+<h3>Chart Principal (5)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>BOS/CHoCH + FVG</strong> (Nephew_Sam)</td>
+<td>Pivot lb/rb: 5/5 | Breakout: Close | FVG após BOS/CHoCH: ON | Extend: ON | Delete after fill: ON | Bull FVG: amarelo | Bear FVG: teal</td>
+<td>Estrutura de curto prazo + Fair Value Gaps contextualizados</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Dynamic Order Blocks</strong> (LuxAlgo)</td>
+<td>Default</td>
+<td>Blocos institucionais automáticos — nível de entrada</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Anchored VWAP</strong> (VWAP AA)</td>
+<td>Ancora: abertura sessão activa (London 07h UTC / NY 13h UTC)</td>
+<td>Equilíbrio do momento presente intra-sessão</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Previous Candle High/Low</strong></td>
+<td>Line starting on candle</td>
+<td>Invalidação visual imediata</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Pivot Points High Low MTF</strong></td>
+<td>1H + 4H + Daily</td>
+<td>S/R algorítmico multi-timeframe</td>
+</tr>
+</tbody>
+</table>
+<h3>Panes (4)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td><strong>Volume Delta</strong></td>
+<td>Default</td>
+<td>Pressão compradora vs vendedora vela a vela</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Stochastic</strong> (Fast)</td>
+<td>5 / 3 / 3</td>
+<td>Timing de entrada — extremos rápidos</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>MACD</strong> (Fast)</td>
+<td>5 / 13 / 3</td>
+<td>Momentum + divergências de curto prazo</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>ATR</strong></td>
+<td>Período 14</td>
+<td>Dimensionamento de SL em tempo real</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Slots livres: 1/10</strong> — reservado para uso situacional</p>
+<hr />
+<h2>Notas sobre o BOS/CHoCH + FVG</h2>
+<p>O indicador Nephew_Sam integra os FVGs directamente na lógica estrutural:</p>
+<ul>
+<li><strong>Só mostra FVGs após BOS ou CHoCH confirmado</strong> — filtra gaps sem contexto</li>
+<li><strong>Breakout Confirmation: Close</strong> — elimina fakeouts por wick</li>
+<li><strong>Delete FVGs after fill</strong> — chart limpo automaticamente</li>
+<li><strong>Bull FVG amarelo / Bear FVG teal</strong> — distinção visual imediata</li>
+</ul>
+<blockquote>
+<p>Isto é superior a um indicador FVG separado — só vês gaps com significado estrutural, não todos os desequilíbrios.</p>
+</blockquote>
+<hr />
+<h2>Lógica de Conjunto</h2>
+<pre><code>Template 02 confirmou:
+  → CHoCH no 1H alinhado com bias HTF
+  → Zona S&amp;D relevante identificada
+  → Killzone activa
+
+Template 03 executa:
+  ├── Há Order Block na zona de entrada?
+  │     └── Sim → nível de entrada definido
+  │
+  ├── Há FVG (pós-BOS/CHoCH) por preencher?
+  │     └── Sim → magneto de curto prazo confirmado
+  │
+  ├── Preço em relação ao VWAP de sessão?
+  │     └── Acima = buyers no controlo da sessão
+  │     └── Abaixo = sellers no controlo da sessão
+  │
+  ├── Pivot MTF relevante na zona?
+  │     └── Confluência com Order Block = nível de alta probabilidade
+  │
+  ├── Stochastic em extremo na direcção correcta?
+  │     └── Sim → timing confirmado
+  │
+  ├── MACD: cruzamento ou divergência?
+  │     └── Confirma → entrada
+  │
+  ├── Volume Delta alinhado?
+  │     └── Pressão na direcção do trade = entrada válida
+  │
+  └── ATR define SL?
+        └── SL = 1.5x ATR abaixo/acima da entrada
+</code></pre>
+<hr />
+<h2>Regras de Execução</h2>
+<ul>
+<li><strong>Máximo 30 segundos para decidir</strong> — se precisas de mais tempo o setup não está claro</li>
+<li><strong>Nunca entrar contra o BOS/CHoCH do 15M</strong> sem confluência de pelo menos 3 factores</li>
+<li><strong>SL obrigatório antes de entrar</strong> — ATR calcula, Previous Candle H/L confirma</li>
+<li><strong>FVG preenchido sem rejeição = invalidação</strong> — sair sem questionar</li>
+<li><strong>Stochastic overbought/oversold sem divergência</strong> não é sinal de entrada — é apenas condição</li>
+<li><strong>Volume Delta contrário ao trade</strong> = aguardar ou não entrar</li>
+</ul>
+<hr />
+<h2>Gestão de Posição</h2>
+<pre><code>Entrada:
+  → Order Block + FVG + Stochastic extremo + MACD confirma
+
+Stop Loss:
+  → 1.5x ATR abaixo/acima da entrada
+  → OU abaixo/acima do Previous Candle H/L
+  → (usar o mais conservador dos dois)
+
+Take Profit:
+  → TP1: próximo Pivot MTF (1H)
+  → TP2: próxima zona S&amp;D do Template 02
+  → Runner: próximo nível estrutural do Template 01
+
+Invalidação imediata:
+  → Fecho de vela abaixo/acima do Previous Candle H/L
+  → Volume Delta forte contrário sem recuperação
+  → CHoCH no 5M contra a posição
+</code></pre>
+<hr />
+<h2>Checklist de Entrada (5M/15M)</h2>
+<pre><code>[ ] Templates 01 e 02 lidos — bias e setup confirmados
+[ ] Killzone activa (London ou NY)?
+[ ] Order Block identificado na zona de entrada?
+[ ] FVG pós-BOS/CHoCH presente e por preencher?
+[ ] VWAP de sessão alinhado com bias?
+[ ] Pivot MTF em confluência?
+[ ] Stochastic em extremo correcto?
+[ ] MACD confirma (cruzamento ou divergência)?
+[ ] Volume Delta alinhado?
+[ ] SL calculado (ATR + Previous Candle H/L)?
+</code></pre>
+<hr />
+<h2>Notas de Configuração TV</h2>
+<ul>
+<li><strong>BOS/CHoCH</strong>: Pivot 5/5 — mais sensível que o 1H (10/10) — adequado para 5M/15M</li>
+<li><strong>Dynamic Order Blocks</strong>: activar "mitigation" para ver quando um OB foi testado</li>
+<li><strong>VWAP AA</strong>: re-ancorar em cada nova sessão — nunca manter ancora de sessão anterior</li>
+<li><strong>Previous Candle H/L</strong>: "Line starting on candle" — linha visual limpa, não histórico</li>
+<li><strong>PP High Low MTF</strong>: três camadas — 1H (sólido), 4H (suave), Daily (fino)</li>
+<li><strong>Stochastic 5/3/3</strong>: mais rápido que o standard — adequado para 5M</li>
+<li><strong>MACD 5/13/3</strong>: settings rápidas — evitar standard 12/26/9 no LTF (demasiado lag)</li>
+<li><strong>ATR 14</strong>: valor em pips — verificar que está em pips e não em preço</li>
+</ul>
+<hr />
+<h2>Layout de Panes (sugestão)</h2>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│  CHART: BOS/CHoCH+FVG + Order Blocks + VWAP AA +   │
+│         Previous Candle H/L + PP MTF                │
+├─────────────────────────────────────────────────────┤
+│  PANE 1: Volume Delta                               │
+├─────────────────────────────────────────────────────┤
+│  PANE 2: Stochastic (5/3/3)                         │
+├─────────────────────────────────────────────────────┤
+│  PANE 3: MACD (5/13/3)                              │
+├─────────────────────────────────────────────────────┤
+│  PANE 4: ATR (14)                                   │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2>Relação com Outros Templates</h2>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>TF</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Template 01</strong></td>
+<td>4H + 1D</td>
+<td>Contexto-mãe — regime e bias</td>
+</tr>
+<tr>
+<td><strong>Template 02</strong></td>
+<td>1H + 4H</td>
+<td>Fluxo e setup</td>
+</tr>
+<tr>
+<td><strong>Template 03</strong></td>
+<td>5M + 15M</td>
+<td>Entrada e gestão — este documento</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Regra de Ouro do LTF</h2>
+<blockquote>
+<p>Se o Template 01 diz não e o Template 02 diz talvez, o Template 03 não abre.<br />
+O LTF só executa o que os TFs superiores já aprovaram.</p>
+</blockquote>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Template 03 — EURUSD | 5M + 15M')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

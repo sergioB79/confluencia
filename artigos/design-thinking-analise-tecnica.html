@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untitled — Confluência</title>
+  <meta name="description" content="Guia Prático · Inovação em Análise Técnica · Forex Design Thinking para Análise Técnica Um processo criativo centrado no utilizador aplicado a um campo que...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Untitled">
+  <meta property="og:description" content="Guia Prático · Inovação em Análise Técnica · Forex Design Thinking para Análise Técnica Um processo criativo centrado no utilizador aplicado a um campo que...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/design-thinking-analise-tecnica.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Untitled">
+  <meta name="twitter:description" content="Guia Prático · Inovação em Análise Técnica · Forex Design Thinking para Análise Técnica Um processo criativo centrado no utilizador aplicado a um campo que...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/design-thinking-analise-tecnica.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Untitled</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Untitled</h1>
+    <p class="article-excerpt-lead">Guia Prático · Inovação em Análise Técnica · Forex Design Thinking para Análise Técnica Um processo criativo centrado no utilizador aplicado a um campo que...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">16 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Untitled">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <p>Guia Prático · Inovação em Análise Técnica · Forex</p>
+<p>Design Thinking<br />
+para Análise Técnica </p>
+<p>Um processo criativo centrado no utilizador aplicado a um campo que resiste à subjectividade. As cinco fases do Design Thinking como framework para inovar, testar e validar métodos de análise técnica em forex. </p>
+<p>01 Empatia</p>
+<p>→</p>
+<p>02 Definição</p>
+<p>→</p>
+<p>03 Ideação</p>
+<p>→</p>
+<p>04 Prototipagem</p>
+<p>→</p>
+<p>05 Teste</p>
+<p>"A análise técnica é um campo que acumula métodos sem eliminar os que não funcionam, adopta ferramentas sem perguntar para quem servem, e raramente questiona a hipótese que justifica cada indicador. Design Thinking é precisamente o processo que faz essas perguntas." </p>
+<p>O Problema Central</p>
+<p>A análise técnica acumula mas não filtra</p>
+<p>Desde os anos 1970, o campo acumulou centenas de indicadores, padrões e sistemas. Poucos foram eliminados por evidência. A maioria sobrevive por tradição, por marketing ou por overfitting em dados históricos. O resultado é um campo rico em ferramentas e pobre em clareza sobre quais funcionam, para quem, e em que condições.</p>
+<p>A Proposta</p>
+<p>Tratar o método de análise como produto a ser desenhado</p>
+<p>Design Thinking parte de uma pergunta que a análise técnica raramente faz: <em>para quem é este método?</em> Quem é o trader que o usa, quais são as suas limitações cognitivas, o seu contexto de execução, o seu estilo de operação? Um indicador desenhado para um market maker institucional pode ser completamente inadequado para um trader discretionário de retalho — mesmo que o backtest diga o contrário.</p>
+<p>O que não é</p>
+<p>Não é creatividade sem rigor</p>
+<p>Design Thinking não é brainstorming sem critério. É um processo iterativo com fases definidas, outputs concretos e critérios de validação. Aplicado à análise técnica, não substitui o backtesting estatístico — precede-o, enquadrando as perguntas certas antes de procurar as respostas nos dados.</p>
+<p>O que produz</p>
+<p>Métodos desenhados para o utilizador real</p>
+<p>O output de aplicar Design Thinking à análise técnica não é um novo indicador. É um método que foi desenhado com consciência de quem o vai usar, testado em condições realistas, e refinado com base em falhas documentadas — não em curvas de equity optimizadas.</p>
+<p>01</p>
+<p>Empathy</p>
+<p>Fase 1 Observação Compreensão</p>
+<p>Empatia — Compreender o Utilizador Real</p>
+<p>Antes de criar um método, compreender quem o vai usar, como opera, e onde o método actual falha.</p>
+<p>+</p>
+<p>Design Thinking — O que é Empatia</p>
+<p>Na fase de Empatia, o designer não parte das suas próprias suposições sobre o problema. Observa o utilizador no seu contexto real, faz perguntas abertas, e procura compreender não apenas o que o utilizador faz, mas porque o faz — incluindo comportamentos que parecem irracionais ou contraditórios.</p>
+<p>A empatia é desconfortável porque obriga a abandonar certezas. O designer que acredita saber qual é o problema raramente descobre o problema real — porque o problema real é frequentemente diferente do problema declarado.</p>
+<p>Pergunta central de DT</p>
+<p>Quem é o utilizador? O que tenta fazer? Onde falha actualmente? O que sente quando falha?</p>
+<p>Aplicação à Análise Técnica</p>
+<p>A maioria dos métodos de análise técnica foi criada por traders específicos para o seu próprio contexto — mas é adoptada por traders completamente diferentes sem adaptação. Um sistema criado por um swing trader com 20 anos de experiência pode ser completamente inadequado para um day trader iniciante, mesmo que os resultados históricos sejam positivos.</p>
+<p>A fase de Empatia em análise técnica começa por caracterizar honestamente o utilizador do método: qual o seu timeframe real de atenção, as suas limitações cognitivas sob stress, o seu contexto de execução, e as suas falhas recorrentes documentadas no journal.</p>
+<p>Para o campo</p>
+<p>Que tipo de trader usa RSI divergence? Em que condições falha sistematicamente? O que faz o trader quando o sinal falha?</p>
+<p>Para o sistema próprio</p>
+<p>Em que estados emocionais executo este método? Onde a minha atenção falha durante a análise? Que informação ignoro mesmo quando está disponível?</p>
+<p>Para o mercado</p>
+<p>Este método foi criado para que estrutura de mercado? Essa estrutura ainda existe da mesma forma após a algoritmização?</p>
+<p>Ferramentas de Empatia aplicadas ao trading</p>
+<p>Journal de Falhas</p>
+<p>Registo detalhado de onde o método falhou — não apenas o resultado, mas o contexto, o estado emocional e a decisão específica que errou.</p>
+<p>Screen Recording</p>
+<p>Gravar sessões de análise e rever o processo de decisão — não o resultado. Onde hesitou? O que ignorou? O que o distraiu?</p>
+<p>Análise de Padrões de Erro</p>
+<p>Classificar trades perdedores por tipo de falha: análise errada, execução errada, gestão errada, contexto errado. A distribuição revela o problema real.</p>
+<p>Entrevistas de Regime</p>
+<p>Para cada método, documentar em que regimes de mercado foi desenvolvido e em que regimes é actualmente aplicado. A divergência é frequentemente o problema.</p>
+<p>Output desta fase</p>
+<p>→Perfil detalhado do utilizador real do método — não do utilizador idealizado</p>
+<p>→Mapa de falhas recorrentes: onde, quando e em que condições o método falha</p>
+<p>→Lista de suposições não verificadas sobre o método actualmente em uso</p>
+<p>💡</p>
+<p>A análise técnica raramente pergunta <strong>para quem foi desenhado este indicador</strong>. O RSI foi criado por J. Welles Wilder em 1978 para commodities com características específicas. A pergunta de empatia é: quem é o trader de EUR/USD em 2026 que o usa, e o método foi adaptado para esse utilizador?</p>
+<p>02</p>
+<p>Definition</p>
+<p>Fase 2 Síntese Formulação</p>
+<p>Definição — Formular o Problema Correcto</p>
+<p>A maioria das soluções falha porque resolve o problema errado. Definir com precisão é mais difícil — e mais valioso — do que criar soluções.</p>
+<p>+</p>
+<p>Design Thinking — O que é Definição</p>
+<p>A fase de Definição sintetiza o que foi aprendido na Empatia numa formulação precisa do problema a resolver. Não é uma lista de problemas — é uma declaração de problema que captura a tensão central entre o que o utilizador precisa e o que existe actualmente.</p>
+<p>A ferramenta central de DT nesta fase é o <em>Point of View</em> (POV): "[Utilizador] precisa de [necessidade] porque [insight inesperado]." A formulação POV força precisão e elimina soluções prematuras disfarçadas de definições de problema.</p>
+<p>Teste de boa definição</p>
+<p>Uma boa definição de problema gera múltiplas soluções possíveis. Uma má definição já implica a solução.</p>
+<p>Aplicação à Análise Técnica</p>
+<p>O problema declarado em análise técnica é frequentemente "preciso de um indicador melhor" ou "preciso de um sistema com win rate mais alto". Estes são problemas mal definidos — implicam soluções que podem não resolver a causa raiz.</p>
+<p>A fase de Definição obriga a reformular: o problema não é "o indicador é impreciso" — pode ser "não consigo distinguir entre sinal válido e ruído no contexto de baixa liquidez" ou "o meu processo de decisão colapsa em eventos de alta volatilidade".</p>
+<p>Problema declarado vs problema real</p>
+<p>"Preciso de melhor timing de entrada" → real: "entro tarde porque espero demasiada confirmação por medo de estar errado"</p>
+<p>Formulação POV para AT</p>
+<p>O trader discretionário de forex precisa de identificar mudança de regime rapidamente porque as suas regras de entrada são optimizadas para trending markets e falham em ranging markets sem aviso claro.</p>
+<p>Perguntas "Como Poderíamos"</p>
+<p>Como poderíamos detectar mudança de regime antes de perder 3 trades consecutivos? Como poderíamos tornar a distinção trending/ranging objectiva e executável em menos de 60 segundos?</p>
+<p>Ferramentas de Definição aplicadas ao trading</p>
+<p>POV Statement</p>
+<p>[Trader] precisa de [capacidade específica] porque [razão que explica a falha actual do sistema ou do processo].</p>
+<p>"Como Poderíamos" (HMW)</p>
+<p>Reformular o problema como pergunta aberta que não implica a solução. "Como poderíamos…" é o formato que abre ideação genuína.</p>
+<p>Análise de Causa Raiz</p>
+<p>5 Porquês aplicados a falhas de sistema: porque falhou? → porque aquele contexto? → porque aquela entrada? → porque aquela regra? → porque aquela hipótese?</p>
+<p>Mapa de Stakeholders</p>
+<p>Para métodos do campo: quem beneficia do método actual (vendedores de cursos, plataformas com indicadores premium)? Isso informa porque o método persiste apesar de evidência fraca.</p>
+<p>Output desta fase</p>
+<p>→POV Statement preciso: utilizador + necessidade + insight</p>
+<p>→Lista de perguntas "Como Poderíamos" que abrem ideação sem implicar solução</p>
+<p>→Distinção clara entre problema declarado e problema real identificado na empatia</p>
+<p>💡</p>
+<p>O campo da análise técnica tem um problema estrutural de definição: <strong>a solução (indicador novo) antecede sistematicamente a definição do problema</strong>. A maioria dos indicadores foi criada para resolver um problema que o criador tinha — não para resolver o problema do utilizador final. Design Thinking inverte esta ordem.</p>
+<p>03</p>
+<p>Ideation</p>
+<p>Fase 3 Geração Divergência</p>
+<p>Ideação — Gerar Soluções sem Julgamento Prematuro</p>
+<p>A análise técnica converge demasiado depressa para a solução óbvia. Ideação força a exploração do espaço de possibilidades antes de seleccionar.</p>
+<p>+</p>
+<p>Design Thinking — O que é Ideação</p>
+<p>Ideação é a fase de divergência: gerar o máximo de soluções possíveis para o problema definido, sem avaliação crítica imediata. O julgamento prematuro é o inimigo da ideação — elimina soluções criativas antes de serem desenvolvidas o suficiente para mostrar o seu valor.</p>
+<p>A regra fundamental é separar a geração de ideias da sua avaliação. Primeiro quantidade, depois qualidade. Uma ideia aparentemente absurda pode conter o princípio de uma solução genuínaer que uma ideia "sensata" nunca revelaria.</p>
+<p>Princípio de ideação</p>
+<p>A primeira solução que ocorre é geralmente a mais óbvia — e a menos inovadora. Ideação começa onde a primeira solução termina.</p>
+<p>Aplicação à Análise Técnica</p>
+<p>Em análise técnica, a ideação tende a ser estreita: "preciso de melhor timing → vou testar uma MA diferente". O espaço de soluções explorado raramente sai do vocabulário já conhecido do campo.</p>
+<p>Ideação genuína aplicada à AT questiona os pressupostos do campo: e se o problema não for o indicador mas a forma como é apresentado visualmente? E se a solução não for técnica mas processual — uma checklist de contexto que precede a leitura do indicador? E se a solução vier de outro campo completamente diferente?</p>
+<p>Analogias de outros campos</p>
+<p>Como detecta um médico de urgência deterioração rápida do paciente? Como um piloto identifica mudança de condições atmosféricas? Que princípios são transferíveis para detecção de regime em mercados?</p>
+<p>Inversão do problema</p>
+<p>Em vez de "como identifico bons setups", perguntar "como identifico claramente os maus setups e elimino-os sistematicamente"? A inversão frequentemente revela soluções mais robustas.</p>
+<p>Solução extrema</p>
+<p>E se eliminasse todos os indicadores? E se usasse apenas preço e volume? E se o método fosse completamente verbal — descrito em prosa — sem representação visual?</p>
+<p>Ferramentas de Ideação aplicadas ao trading</p>
+<p>SCAMPER</p>
+<p>Substituir, Combinar, Adaptar, Modificar, Pôr noutro uso, Eliminar, Reorganizar — aplicado a qualquer método de análise técnica existente.</p>
+<p>Analogia de Campo</p>
+<p>Importar princípios de meteorologia, medicina de urgência, controlo de tráfego aéreo — campos que também gerem decisão em ambiente de incerteza com informação incompleta.</p>
+<p>Worst Possible Idea</p>
+<p>Gerar deliberadamente as piores soluções possíveis e depois invertê-las. O que seria o pior indicador de entrada? A inversão do pior pode ser inesperadamente boa.</p>
+<p>Combinação Forçada</p>
+<p>Combinar dois métodos que normalmente não são usados juntos: análise de fluxo de ordens + padrões de velas + dados de posicionamento do COT. Que sistema emerge?</p>
+<p>Perspectiva do Institucional</p>
+<p>Como resolveria este problema um banco central? Um fundo de arbitragem estatística? Um trader de alta frequência? Perspectivas diferentes revelam dimensões do problema invisíveis.</p>
+<p>Restrição Deliberada</p>
+<p>Resolver o problema com apenas 1 timeframe. Ou apenas 1 indicador. Ou sem gráfico — só com dados numéricos. Restrições forçam criatividade genuína.</p>
+<p>Output desta fase</p>
+<p>→Lista de 10–20 soluções possíveis — incluindo as aparentemente absurdas</p>
+<p>→3–5 ideias seleccionadas para prototipagem com critérios explícitos de selecção</p>
+<p>→Pelo menos 1 ideia de fora do vocabulário habitual do campo</p>
+<p>💡</p>
+<p>A análise técnica é um campo de convergência prematura. <strong>A solução óbvia domina porque o custo de explorar alternativas parece alto</strong> — mas o custo de não explorar é um campo que continua a reciclar as mesmas ferramentas dos anos 1970 com nova embalagem.</p>
+<p>04</p>
+<p>Prototype</p>
+<p>Fase 4 Construção Baixo Custo</p>
+<p>Prototipagem — Construir para Aprender, não para Lançar</p>
+<p>O protótipo não é a solução final. É o instrumento mais barato possível para testar se a ideia tem mérito antes de investir em validação completa.</p>
+<p>+</p>
+<p>Design Thinking — O que é Prototipagem</p>
+<p>Prototipagem em DT não é construir o produto final — é construir o mínimo necessário para testar as suposições críticas da ideia. Um protótipo de papel, uma simulação manual, um mockup sem funcionalidade real — o objectivo é aprender, não impressionar.</p>
+<p>A distinção fundamental: um protótipo falha depressa e barato. Um produto falha tarde e caro. O valor da prototipagem é exactamente a antecipação do fracasso — identificar o que não funciona antes de comprometer recursos significativos.</p>
+<p>Critério de protótipo adequado</p>
+<p>O mais simples possível que permita testar a suposição crítica. Nada mais. Nada menos.</p>
+<p>Aplicação à Análise Técnica</p>
+<p>Em trading, a prototipagem de um novo método de análise não começa com backtesting completo. Começa com o mínimo que permite testar a hipótese central: uma análise manual de 20 casos históricos, um paper trade de 2 semanas, ou simplesmente a aplicação do método em modo de observação sem execução.</p>
+<p>O erro comum é saltar directamente para backtesting optimizado — que é caro computacionalmente, sujeito a overfitting, e não testa a usabilidade do método. Um método tecnicamente correcto que o trader não consegue executar consistentemente é um método com falha de design — e o backtesting não revela esse problema.</p>
+<p>Protótipo de papel</p>
+<p>Aplicar o método a 30 gráficos históricos manualmente, documentando o processo de decisão — não apenas o resultado. Revela falhas de usabilidade que o backtest esconde.</p>
+<p>Protótipo de processo</p>
+<p>Definir o método em linguagem natural antes de o codificar. Se não conseguir descrever o método em prosa clara, o método tem um problema de definição — não de implementação.</p>
+<p>Protótipo de storyboard</p>
+<p>Desenhar o fluxo completo de uma decisão usando o método: o que o trader vê, o que pensa, o que decide, o que executa. Revela onde o método cria ambiguidade ou exige julgamento subjectivo excessivo.</p>
+<p>Ferramentas de Prototipagem aplicadas ao trading</p>
+<p>Replay Manual</p>
+<p>TradingView bar replay aplicado a dados históricos com o novo método. Testa a usabilidade em tempo real simulado — não em retrospectiva.</p>
+<p>Descrição Prosa</p>
+<p>Escrever o método em texto corrido, sem fórmulas ou gráficos. Se não é descritível com clareza em prosa, não é executável com consistência.</p>
+<p>Checklist de Entrada</p>
+<p>Transformar o método numa checklist e aplicá-la manualmente a 20 setups históricos. Cada item que cria dúvida é uma falha de design do método.</p>
+<p>Paper Trading Limitado</p>
+<p>2–3 semanas de execução simulada com registo completo de processo — não apenas resultado. O objectivo é testar a decisão, não o P&amp;L.;</p>
+<p>Output desta fase</p>
+<p>→Descrição do método em linguagem natural — executável por outro trader sem explicação adicional</p>
+<p>→Checklist de aplicação com critérios objectivos — sem itens que exijam julgamento subjectivo não definido</p>
+<p>→Lista de suposições críticas identificadas no protótipo — a testar na fase seguinte</p>
+<p>💡</p>
+<p>O backtesting é o equivalente de lançar o produto sem protótipo: <strong>investe em validação antes de confirmar que o método é usável</strong>. Um método com Profit Factor de 1.8 que o trader não consegue executar consistentemente tem valor real de zero. O protótipo testa a usabilidade antes de o backtest testar a performance.</p>
+<p>05</p>
+<p>Testing</p>
+<p>Fase 5 Validação Iteração</p>
+<p>Teste — Validar com Critério, Iterar com Disciplina</p>
+<p>O teste não é para confirmar que a ideia funciona. É para descobrir como falha — e decidir se a falha é corrigível ou fundamental.</p>
+<p>+</p>
+<p>Design Thinking — O que é Teste</p>
+<p>A fase de Teste em DT não é binária — não é "funciona" ou "não funciona". É uma fase de aprendizagem: o protótipo é exposto a utilizadores reais em contexto real, e as reacções — incluindo as inesperadas — informam o próximo ciclo de iteração.</p>
+<p>A postura correcta no teste é curiosidade, não defesa. Quem testa para confirmar a sua ideia não aprende nada. Quem testa para descobrir como a ideia falha aprende tudo o que precisa para a melhorar — ou para a abandonar a tempo.</p>
+<p>Princípio de teste</p>
+<p>Testar a suposição mais crítica primeiro. Se essa suposição falhar, o método falha — independentemente de tudo o resto funcionar.</p>
+<p>Aplicação à Análise Técnica</p>
+<p>O teste de um método de análise técnica tem duas dimensões que raramente são separadas: teste de performance (o método tem edge estatístico?) e teste de usabilidade (o trader consegue executar o método de forma consistente em condições reais?).</p>
+<p>Design Thinking adiciona uma terceira dimensão: teste de adequação (o método resolve o problema identificado na fase de Definição?). Um método pode ter edge estatístico e ser executável mas não resolver o problema original — porque o problema foi mal definido.</p>
+<p>Teste de performance</p>
+<p>Backtesting out-of-sample com amostra mínima de 200 trades. Walk-forward analysis. Sensibilidade de parâmetros. Custos reais incluídos.</p>
+<p>Teste de usabilidade</p>
+<p>Execução real em conta demo por 4–6 semanas. Taxa de erros de execução. Tempo médio de decisão. Frequência de hesitação ou de desvio da regra.</p>
+<p>Critério de abandono</p>
+<p>Definir antes do teste: que resultado leva ao abandono do método? Profit Factor abaixo de X? Taxa de erro de execução acima de Y%? Sem critério pré-definido, o abandono nunca acontece.</p>
+<p>Ferramentas de Teste aplicadas ao trading</p>
+<p>Walk-Forward Analysis</p>
+<p>Divisão rigorosa in-sample/out-of-sample com janelas deslizantes. Testa robustez temporal — não apenas performance em dados históricos fixos.</p>
+<p>Execution Error Rate</p>
+<p>Percentagem de trades onde o trader desviou da regra do método. Acima de 15% indica falha de usabilidade — não falha do trader.</p>
+<p>Regime Breakdown</p>
+<p>Analisar performance por regime de mercado separadamente: trending, ranging, alta volatilidade, baixa volatilidade. Um método que só funciona em trending não é robusto — é sazonal.</p>
+<p>Monte Carlo de Usabilidade</p>
+<p>Simular a performance do método com a taxa de erro de execução real observada. Um método com PF 1.8 e 20% de erro de execução pode ter PF efectivo de 1.1.</p>
+<p>Retrospectiva de Iteração</p>
+<p>Após cada ciclo de teste: o que aprendemos? O que muda no método? O que muda no processo? O que muda na definição do problema? Design Thinking é circular — o teste informa a empatia seguinte.</p>
+<p>Critérios de Go/No-Go</p>
+<p>Definidos antes do teste: que thresholds de performance e usabilidade justificam avançar para produção? Sem critérios pré-definidos, o teste não tem poder de decisão.</p>
+<p>Output desta fase</p>
+<p>→Decisão documentada: avançar para produção, iterar, ou abandonar — com razão explícita</p>
+<p>→Se iterar: identificação precisa do que falhou e hipótese de correcção</p>
+<p>→Se avançar: critérios de desactivação em produção já definidos antes de entrar</p>
+<p>💡</p>
+<p>Design Thinking é circular, não linear. <strong>O teste raramente termina o processo — reinicia-o.</strong> Um método que passou nos testes iniciais mas que o mercado muda em 18 meses exige uma nova fase de Empatia para perceber o que mudou. A inovação em análise técnica não é um evento — é um processo contínuo.</p>
+<p>Síntese — O que Design Thinking muda na Análise Técnica</p>
+<p>01 Empatia</p>
+<p>O método é desenhado para o utilizador real — não para o utilizador idealizado que o criador tinha em mente.</p>
+<p>02 Definição</p>
+<p>O problema é formulado antes da solução. A solução óbvia não é adoptada sem questionar se resolve o problema correcto.</p>
+<p>03 Ideação</p>
+<p>O espaço de soluções é explorado antes de convergir. O campo sai do vocabulário dos anos 1970 e importa princípios de outros domínios.</p>
+<p>04 Prototipagem</p>
+<p>A usabilidade é testada antes da performance. Um método não executável tem valor zero independentemente do backtest.</p>
+<p>05 Teste</p>
+<p>A validação tem critérios pré-definidos e distingue performance, usabilidade e adequação ao problema definido.</p>
+<p>O que Design Thinking traz à análise técnica não é criatividade sem rigor. É <strong>rigor antes da criatividade</strong> — a definição precisa do problema antes da geração de soluções — e <strong>criatividade antes do rigor quantitativo</strong> — a exploração de alternativas antes do backtesting que as valida ou elimina. O campo da análise técnica é rico em soluções. É pobre em problemas bem definidos. Design Thinking inverte esta proporção. </p>
+<p>Design Thinking para Análise Técnica · v1.0 · 2026<br />
+Poisson Multi-Engine · Guia Prático</p>
+<p>Baseado em: IDEO Design Thinking Framework<br />
+Stanford d.school · Uso pessoal</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Untitled')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

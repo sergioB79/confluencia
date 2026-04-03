@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsenal do Trader — Ferramentas, Apps, Sites, Programas & Dispositivos (PT‑PT) — Confluência</title>
+  <meta name="description" content="> **Objetivo**: lista **extensiva** e prática de recursos que um trader pode usar. Organizada por categoria, com exemplos e breve “porquê/para quê”. **Não é...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Arsenal do Trader — Ferramentas, Apps, Sites, Programas & Dispositivos (PT‑PT)">
+  <meta property="og:description" content="> **Objetivo**: lista **extensiva** e prática de recursos que um trader pode usar. Organizada por categoria, com exemplos e breve “porquê/para quê”. **Não é...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/arsenal-trader.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arsenal do Trader — Ferramentas, Apps, Sites, Programas & Dispositivos (PT‑PT)">
+  <meta name="twitter:description" content="> **Objetivo**: lista **extensiva** e prática de recursos que um trader pode usar. Organizada por categoria, com exemplos e breve “porquê/para quê”. **Não é...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/arsenal-trader.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Arsenal do Trader — Ferramentas, Apps, Sites, Programas & Dispositivos (PT‑PT)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Arsenal do Trader — Ferramentas, Apps, Sites, Programas & Dispositivos (PT‑PT)</h1>
+    <p class="article-excerpt-lead">> **Objetivo**: lista **extensiva** e prática de recursos que um trader pode usar. Organizada por categoria, com exemplos e breve “porquê/para quê”. **Não é...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">6 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Arsenal do Trader — Ferramentas, Apps, Sites, Programas & Dispositivos (PT‑PT)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Arsenal do Trader — Ferramentas, Apps, Sites, Programas &amp; Dispositivos (PT‑PT)</h1>
+<blockquote>
+<p><strong>Objetivo</strong>: lista <strong>extensiva</strong> e prática de recursos que um trader pode usar. Organizada por categoria, com exemplos e breve “porquê/para quê”. <strong>Não é recomendação/afiliado</strong>; escolhe conforme o teu estilo, ativos e orçamento.</p>
+</blockquote>
+<hr />
+<h2>1) Plataformas de Gráfico &amp; Execução</h2>
+<ul>
+<li><strong>TradingView</strong> — gráfico multi‑ativo, <em>screener</em>, alertas, Pine Script, partilha.</li>
+<li><strong>MetaTrader 5 (MT5)</strong> / <strong>cTrader</strong> — execução FX/CFD, EAs/cBots, backtest básico.</li>
+<li><strong>Sierra Chart</strong>, <strong>NinjaTrader</strong>, <strong>MultiCharts</strong>, <strong>Quantower</strong> — <em>futures/order‑flow</em>, DOM, <em>footprint</em> (depende do <em>feed</em>).</li>
+<li><strong>Bookmap</strong>, <strong>Jigsaw Daytradr</strong>, <strong>ATAS</strong>, <strong>ExoCharts</strong> — <em>heatmap</em>, tape, <em>footprint</em> avançado.</li>
+<li><strong>Thinkorswim</strong>, <strong>tastytrade</strong> — opções (US); análise IV/greeks.</li>
+<li><strong>IBKR TWS</strong> (Interactive Brokers) — execução multi‑mercado, <em>smart routing</em>, API.</li>
+</ul>
+<p><strong>Para quê:</strong> mapear níveis, executar, automatizar alertas/estratégias, ver fluxo (DOM/Delta/Footprint).</p>
+<hr />
+<h2>2) Feeds de Dados &amp; Newswire</h2>
+<ul>
+<li><strong>Bloomberg Terminal</strong>, <strong>Refinitiv Eikon</strong> — <em>pro</em>: macro, <em>news</em>, <em>functions</em> (caro).</li>
+<li><strong>Reuters</strong>, <strong>Dow Jones/WSJ</strong>, <strong>Financial Times</strong>, <strong>The Economist</strong> — jornalismo de referência.</li>
+<li><strong>Koyfin</strong>, <strong>TradingEconomics</strong>, <strong>MacroMicro</strong> — gráficos macro, indicadores, <em>dashboards</em>.</li>
+<li><strong>Nasdaq Data Link (ex‑Quandl)</strong>, <strong>FRED</strong>, <strong>ECB SDW</strong>, <strong>OECD</strong>, <strong>Eurostat</strong> — séries económicas.</li>
+<li><strong>Benzinga Pro</strong>, <strong>TTN (TradeTheNews)</strong> — <em>squawk</em> de notícias para intraday.</li>
+</ul>
+<p><strong>Para quê:</strong> contexto macro, <em>earnings</em>, <em>guidance</em>, <em>surprises</em>, calendário económico.</p>
+<hr />
+<h2>3) Calendário Económico &amp; Eventos</h2>
+<ul>
+<li><strong>ForexFactory</strong>, <strong>Investing.com</strong>, <strong>TradingEconomics</strong> — impacto, previsões e histórico.</li>
+<li><strong>Earnings Whispers</strong>, <strong>Nasdaq Earnings Calendar</strong> — resultados corporativos.</li>
+<li><strong>FedWatch (CME)</strong> — probabilidades de taxas; <strong>Treasury</strong> leilões; <strong>EIA</strong> (petróleo).</li>
+</ul>
+<p><strong>Para quê:</strong> evitar/potar notícias, preparar <em>bias</em> por sessão.</p>
+<hr />
+<h2>4) <em>Screeners</em> &amp; <em>Scanners</em></h2>
+<ul>
+<li><strong>TradingView Screener</strong>, <strong>Finviz</strong>, <strong>StockCharts</strong> — ações por filtros técnicos/fundamentais.</li>
+<li><strong>TrendSpider</strong>, <strong>Trade Ideas</strong> — varredura avançada, <em>backtest</em> visual.</li>
+<li><strong>Seasonax</strong>, <strong>MarketSmith</strong> — sazonalidade, padrões históricos.</li>
+</ul>
+<p><strong>Para quê:</strong> encontrar <em>setups</em> A+, sazonalidade, momentum, <em>gap plays</em>.</p>
+<hr />
+<h2>5) Order Flow, Volume Profile &amp; Tape</h2>
+<ul>
+<li><strong>Bookmap</strong>, <strong>Sierra Chart</strong>, <strong>Jigsaw</strong>, <strong>ATAS</strong>, <strong>ExoCharts</strong> — <em>heatmap</em>, <em>depth</em>, <em>absorption</em>.</li>
+<li><strong>VolFix</strong>, <strong>Quantower</strong>, <strong>MotiveWave</strong> — <em>footprint</em>, <em>volume profile</em>, <em>delta</em>, CVD.</li>
+</ul>
+<p><strong>Para quê:</strong> ler liquidez real, absorção/sweeps, aceitar/ rejeitar níveis.</p>
+<hr />
+<h2>6) Cripto — <em>Analytics</em> &amp; Execução</h2>
+<ul>
+<li><strong>Glassnode</strong>, <strong>CryptoQuant</strong>, <strong>IntoTheBlock</strong> — <em>on‑chain</em>, UTXO, fluxos.</li>
+<li><strong>Kaiko</strong>, <strong>CoinAPI</strong> — <em>market data</em> consolidado.</li>
+<li><strong>TradingLite</strong>, <strong>TensorCharts</strong>, <strong>Coinalyze</strong>, <strong>CoinGlass</strong> — <em>heatmap</em>, funding, OI.</li>
+<li><strong>CoinGecko</strong>, <strong>CoinMarketCap</strong> — <em>screeners</em> gerais, <em>watchlists</em>.</li>
+<li><strong>DEXTools</strong>, <strong>DexScreener</strong> — <em>DEX</em> <em>pairs</em> e <em>liquidity pools</em>.</li>
+<li><strong>CCXT</strong> (biblioteca) — execução/API multi‑exchange.</li>
+</ul>
+<p><strong>Para quê:</strong> funding/OI, <em>perps basis</em>, <em>venue</em> spreads, <em>flows</em> spot↔derivados.</p>
+<hr />
+<h2>7) Backtesting, Quant &amp; Código</h2>
+<ul>
+<li><strong>Python</strong>: <code>pandas</code>, <code>numpy</code>, <code>TA‑Lib</code>, <strong>vectorbt</strong>, <strong>backtrader</strong>, <strong>zipline‑reloaded</strong>.</li>
+<li><strong>R</strong>: <code>quantmod</code>, <code>TTR</code>, <code>PerformanceAnalytics</code>.</li>
+<li><strong>MATLAB</strong>, <strong>Amibroker</strong>, <strong>Wealth‑Lab</strong> — <em>quant</em> comercial.</li>
+<li><strong>QuantConnect</strong>, <strong>Kats</strong> (Time Series), <strong>statsmodels</strong>, <strong>Prophet</strong> — <em>research</em> e <em>cloud backtest</em>.</li>
+<li><strong>ML/AI</strong>: <strong>scikit‑learn</strong>, <strong>PyTorch</strong>, <strong>TensorFlow</strong>, <strong>XGBoost</strong>, <strong>LightGBM</strong>.</li>
+</ul>
+<p><strong>Para quê:</strong> validar hipóteses, simular custos/slippage, otimizar parâmetros e risco.</p>
+<hr />
+<h2>8) Registo &amp; <em>Journaling</em></h2>
+<ul>
+<li><strong>Edgewonk</strong>, <strong>TraderSync</strong>, <strong>Tradervue</strong>, <strong>Chartlog</strong> — diários de trade com métricas.</li>
+<li><strong>Obsidian</strong>, <strong>Notion</strong>, <strong>Evernote</strong> — notas, <em>playbooks</em>, <em>checklists</em>.</li>
+<li><strong>Google Sheets/Excel</strong> + <strong>Apps Script</strong> — <em>dashboards</em> e automações.</li>
+<li><strong>Screenshot</strong>: <strong>ShareX</strong>, <strong>Greenshot</strong>; <strong>OBS</strong> para gravação.</li>
+</ul>
+<p><strong>Para quê:</strong> <em>feedback loop</em>, WR/RRR/expectância, <em>tags</em> por setup/sessão/fase.</p>
+<hr />
+<h2>9) Risco &amp; Gestão de Posição</h2>
+<ul>
+<li><strong>Calculadoras</strong>: <em>position sizing</em>, Kelly fracionado, ATR‑based — (planilhas ou apps).</li>
+<li><strong>Risk dashboards</strong>: <strong>Tableau</strong>, <strong>Power BI</strong>, <strong>Grafana</strong> (com CSV/DB).</li>
+<li><strong>Alertas</strong>: TradingView, <strong>Pushover</strong>, <strong>Pushbullet</strong>, <strong>Telegram bots</strong>.</li>
+</ul>
+<p><strong>Para quê:</strong> dimensionar risco, monitorizar DD, alertas para níveis e notícias.</p>
+<hr />
+<h2>10) Automatização &amp; Integração</h2>
+<ul>
+<li><strong>Zapier</strong>, <strong>IFTTT</strong>, <strong>Make (Integromat)</strong> — ligar alertas → e‑mail/Telegram/Sheets.</li>
+<li><strong>AutoHotkey</strong> (Windows), <strong>PowerToys</strong>, <strong>Keyboard Maestro</strong> (Mac) — <em>hotkeys</em>, janelas.</li>
+<li><strong>Python API</strong>: <strong>IBKR</strong>, <strong>MT5</strong>, <strong>ccxt</strong>, <strong>Alpaca</strong>, <strong>OANDA</strong>.</li>
+<li><strong>Webhooks</strong>: TradingView → Flask/FastAPI → MT5/IBKR.</li>
+</ul>
+<p><strong>Para quê:</strong> pipelines de alerts, execução semi‑auto, <em>daily briefings</em> por e‑mail.</p>
+<hr />
+<h2>11) Análise Fundamental &amp; Documentos</h2>
+<ul>
+<li><strong>EDGAR (SEC)</strong>, <strong>Company House (UK)</strong>, <strong>CMVM</strong> — relatórios/contas/IR.</li>
+<li><strong>Koyfin</strong>, <strong>Tikr</strong> — <em>multiples</em>, <em>comparables</em>.</li>
+<li><strong>Macrobond</strong> (pro), <strong>St. Louis FRED</strong>, <strong>ECB</strong>, <strong>BLS</strong>, <strong>BEA</strong> — macro oficial.</li>
+</ul>
+<p><strong>Para quê:</strong> <em>drivers</em> macro, <em>valuation</em>, <em>guidance</em>, risco sectorial.</p>
+<hr />
+<h2>12) Infraestrutura (VPS, Rede, Segurança)</h2>
+<ul>
+<li><strong>VPS/Cloud</strong>: <strong>Hetzner</strong>, <strong>Contabo</strong>, <strong>AWS Lightsail</strong>, <strong>OVH</strong> — baixa latência perto do <em>trade server</em>.</li>
+<li><strong>Router de qualidade</strong> (QoS), <strong>ligações redundantes</strong> (fibra + 4G/5G hotspot).</li>
+<li><strong>UPS</strong> (ex.: <strong>APC</strong>) — evitar <em>blackouts</em> em posição.</li>
+<li><strong>Password manager</strong>: <strong>Bitwarden</strong> / <strong>1Password</strong>; <strong>2FA keys</strong> (<strong>YubiKey</strong>).</li>
+<li><strong>VPN</strong>: <strong>Mullvad</strong>, <strong>Proton</strong> (se preciso) — evitar bloqueios regionais.</li>
+<li><strong>Backup</strong>: <strong>Backblaze</strong>, <strong>Arq</strong>, <strong>Time Machine</strong>; <strong>GitHub/GitLab</strong> para scripts.</li>
+</ul>
+<p><strong>Para quê:</strong> uptime, baixa latência, segurança operacional, <em>disaster recovery</em>.</p>
+<hr />
+<h2>13) Ergonomia &amp; Saúde (hardware físico)</h2>
+<ul>
+<li><strong>Monitores</strong> 27–34" (2–3 unidades) ou <strong>ultrawide</strong>; <strong>braços VESA</strong>.</li>
+<li><strong>Cadeira</strong> ergonómica; <strong>mesa regulável</strong> (sentado/levantado); <strong>tapete anti‑fadiga</strong>.</li>
+<li><strong>Rato/teclado</strong> ergonómicos; <strong>Stream Deck</strong> (atalhos para layouts/ordens).</li>
+<li><strong>Headset NC</strong> (cancelamento de ruído), <strong>luz</strong> regulável (temp. de cor).</li>
+<li><strong>Relógio/HRV</strong> (ex.: <strong>Polar H10</strong>, <strong>Oura</strong>) — monitorizar <em>stress</em>.</li>
+<li><strong>Garrafa de água</strong>, <strong>cronómetro</strong> (Pomodoro 30/3).</li>
+</ul>
+<p><strong>Para quê:</strong> reduzir fadiga, manter foco, replicar condições A+ diariamente.</p>
+<hr />
+<h2>14) Sentimento &amp; <em>Positioning</em></h2>
+<ul>
+<li><strong>AAII</strong>, <strong>Fear &amp; Greed</strong>, <strong>CFTC COT</strong>, <strong>Put/Call ratio</strong>, <strong>Breadth</strong> (AD line).</li>
+<li><strong>Twitter/X listas</strong>, <strong>Reddit r/Flow</strong>, <strong>Stocktwits</strong> (usar com filtro crítico).</li>
+</ul>
+<p><strong>Para quê:</strong> <em>contrarian reads</em>, <em>overcrowded trades</em>, confirmação de <em>risk‑on/off</em>.</p>
+<hr />
+<h2>15) Portefólio &amp; <em>Analytics</em></h2>
+<ul>
+<li><strong>Koyfin</strong>, <strong>Sharesight</strong>, <strong>Kubera</strong> — <em>tracking</em> e métricas.</li>
+<li><strong>Risk parity</strong>/<strong>vol targeting</strong> — planilhas ou <strong>QuantConnect</strong>/<strong>Python</strong>.</li>
+<li><strong>Monte Carlo</strong> (carteira) — <em>stress testing</em> com <code>numpy</code>/<code>scipy</code> ou apps dedicadas.</li>
+</ul>
+<p><strong>Para quê:</strong> visão global, riscos correlacionados, <em>rebalancing</em>.</p>
+<hr />
+<h2>16) Cripto — Custódia &amp; Segurança</h2>
+<ul>
+<li><strong>Hardware wallets</strong>: <strong>Ledger</strong>, <strong>Trezor</strong>; <em>multisig</em> (<strong>Caravan</strong>).</li>
+<li><strong>Whitelists</strong>, <strong>2FA hard tokens</strong>, <em>withdrawal delays</em>.</li>
+<li><strong>Address book</strong> e <strong>test sends</strong> antes de quantias grandes.</li>
+</ul>
+<p><strong>Para quê:</strong> reduzir risco operacional de custódia.</p>
+<hr />
+<h2>17) Fiscalidade &amp; Registos</h2>
+<ul>
+<li><strong>Export CSV</strong> de corretoras/venues; <strong>CoinTracking</strong>, <strong>Koinly</strong> (cripto).</li>
+<li><strong>Mapas IRS</strong> (Anexo G/J) — planilhas; <strong>OCR</strong> para extratos (ex.: <strong>Tesseract</strong>).</li>
+<li><strong>Calendário fiscal</strong> no <strong>Google Calendar</strong> (reminders).</li>
+</ul>
+<p><strong>Para quê:</strong> cumprir sem stress, incluir custos (comissão/swap), base de custo correta.</p>
+<hr />
+<h2>18) Produtividade &amp; Rotina</h2>
+<ul>
+<li><strong>Notion/Obsidian</strong> — <em>playbooks</em>, checklists, <em>templates</em> de sessão.</li>
+<li><strong>Todoist/TickTick</strong> — <em>routines</em> diárias/semanais.</li>
+<li><strong>Raycast/Alfred</strong> — <em>launchers</em>; <strong>PowerToys</strong> (snap layouts); <strong>AutoHotkey</strong> (hotkeys).</li>
+</ul>
+<p><strong>Para quê:</strong> fricção zero para preparar, executar e rever.</p>
+<hr />
+<h2>19) Visualização de Mercado &amp; Mapas</h2>
+<ul>
+<li><strong>Finviz Heatmap</strong>, <strong>Koyfin Dashboards</strong>, <strong>TradingView Heatmaps</strong>.</li>
+<li><strong>Open‑interest/funding</strong> (cripto), <strong>Vol/IV</strong> (opções), <strong>FX strength meters</strong> (indicativos).</li>
+</ul>
+<p><strong>Para quê:</strong> contexto em 30 segundos; escolher a batalha certa.</p>
+<hr />
+<h2>20) Packs “prontos a usar” (por estilo)</h2>
+<h3>20.1 Scalper (índices/Ouro/FX)</h3>
+<ul>
+<li>Plataforma: <strong>Sierra/Bookmap</strong> + <strong>TradingView</strong> (mapa).</li>
+<li>Dados: <em>futures feed</em> + <strong>Benzinga Pro</strong> <em>squawk</em>.</li>
+<li>Ferramentas: <strong>Stream Deck</strong>, <strong>UPS</strong>, <strong>VPS</strong> perto do servidor.</li>
+<li>Diário: <strong>Tradervue</strong> + <strong>ShareX</strong> auto‑screenshot.</li>
+<li>Automação: TradingView → <strong>Telegram bot</strong>/<strong>Pushover</strong>.</li>
+</ul>
+<h3>20.2 Intraday Discricionário</h3>
+<ul>
+<li>Plataforma: <strong>TradingView</strong> + <strong>Quantower</strong> (profile).</li>
+<li>Calendário: <strong>TradingEconomics</strong> + <strong>ForexFactory</strong>.</li>
+<li>Diário: <strong>Edgewonk</strong>/<strong>TraderSync</strong> + Obsidian.</li>
+<li>Risco: planilha de <em>position sizing</em> + <strong>Grafana</strong> mini‑dashboard.</li>
+</ul>
+<h3>20.3 Swing/Macro</h3>
+<ul>
+<li>Dados: <strong>Koyfin</strong>, <strong>FRED/ECB</strong>, <strong>FT</strong>.</li>
+<li>Execução: <strong>IBKR TWS</strong>.</li>
+<li>Backtest: <strong>Python (vectorbt)</strong>, <strong>Amibroker</strong>.</li>
+<li>Portefólio: <strong>Sharesight/Kubera</strong>.</li>
+</ul>
+<h3>20.4 Cripto <em>Derivs</em></h3>
+<ul>
+<li>Execução/API: <strong>CCXT</strong> + alertas TradingView.</li>
+<li>Analytics: <strong>Glassnode/CoinGlass/Coinalyze</strong>.</li>
+<li>Custódia: <strong>Ledger/Trezor</strong>; <em>opsec</em> 2FA/YubiKey.</li>
+<li>Jornal: <strong>Notion</strong> com <em>templates</em> de sessão.</li>
+</ul>
+<hr />
+<h2>21) Dicas de Seleção (rápidas)</h2>
+<ul>
+<li><strong>Primeiro o processo, depois a ferramenta</strong>: o <em>stack</em> deve <strong>servir</strong> o teu <em>playbook</em>, não o contrário.</li>
+<li><strong>Testa latência</strong> &amp; estabilidade em horas reais (08:00/14:30).</li>
+<li><strong>Evita redundância</strong>: escolhe 1 <em>screener</em>, 1 profile/order‑flow, 1 diário.</li>
+<li><strong>Custo total</strong>: inclui dados, comissões, swaps, VPS, <em>add‑ons</em>.</li>
+<li><strong>Segurança &amp; backup</strong> sempre (UPS, 2FA, password manager, cópias automáticas).</li>
+</ul>
+<hr />
+<h3>Conclusão</h3>
+<p>Constrói o teu <strong>arsenal</strong> como uma <strong>equipa pequena e bem treinada</strong>: poucas ferramentas, muito bem integradas. Quando cada peça tem um papel claro (mapa → trigger → execução → diário), a tua performance <strong>sobe</strong> e o ruído <strong>desaparece</strong>.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Arsenal do Trader — Ferramentas, Apps, Sites, Programas & Dispositivos (PT‑PT)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

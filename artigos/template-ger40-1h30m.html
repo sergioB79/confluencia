@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template 05 — GER40 | 1H + 30M | Desenvolvimento de Setup — Confluência</title>
+  <meta name="description" content="**Objectivo:** Identificar se há setup a formar, confirmar direcção, localizar zonas de interesse para execução no T06. Não se entra aqui — confirma-se. --- |...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Template 05 — GER40 | 1H + 30M | Desenvolvimento de Setup">
+  <meta property="og:description" content="**Objectivo:** Identificar se há setup a formar, confirmar direcção, localizar zonas de interesse para execução no T06. Não se entra aqui — confirma-se. --- |...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/template-ger40-1h30m.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Template 05 — GER40 | 1H + 30M | Desenvolvimento de Setup">
+  <meta name="twitter:description" content="**Objectivo:** Identificar se há setup a formar, confirmar direcção, localizar zonas de interesse para execução no T06. Não se entra aqui — confirma-se. --- |...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/template-ger40-1h30m.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>Template 05 — GER40 | 1H + 30M | Desenvolvimento de Setup</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">Template 05 — GER40 | 1H + 30M | Desenvolvimento de Setup</h1>
+    <p class="article-excerpt-lead">**Objectivo:** Identificar se há setup a formar, confirmar direcção, localizar zonas de interesse para execução no T06. Não se entra aqui — confirma-se. --- |...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">5 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="Template 05 — GER40 | 1H + 30M | Desenvolvimento de Setup">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>Template 05 — GER40 | 1H + 30M | Desenvolvimento de Setup</h1>
+<p><strong>Objectivo:</strong> Identificar se há setup a formar, confirmar direcção, localizar zonas de interesse para execução no T06. Não se entra aqui — confirma-se.</p>
+<hr />
+<h2>Indicadores &amp; Configurações</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>LuxAlgo SMC</strong></td>
+<td>Ver config abaixo</td>
+<td>Estrutura, BOS/CHoCH, OBs, FVGs, EQH/EQL</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>VWAP AA</strong></td>
+<td>Âncora: swing high/low mais recente relevante</td>
+<td>Valor justo do movimento actual — linha sólida</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Session Boxes (LuxAlgo)</strong></td>
+<td>Ver config abaixo</td>
+<td>Contextualiza setup por sessão</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>MACD</strong></td>
+<td>12 / 26 / 9</td>
+<td>Momentum direcional e divergências</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>RSI</strong></td>
+<td>Período 14 — níveis 40/50/60/70</td>
+<td>Momentum + overbought/oversold em trending</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>EMA 9 + EMA 21</strong></td>
+<td>"10 in 1 MAs" — ambas sólidas</td>
+<td>Timing e direcção de curto prazo</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>CVD</strong></td>
+<td>Anchor period: 4 hours</td>
+<td>Confirmação de fluxo real</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>VPVR</strong></td>
+<td>Visible Range</td>
+<td>POC, VAH, VAL — magnetes e zonas de atrito</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Configurações Detalhadas</h2>
+<h3>LuxAlgo SMC</h3>
+<ul>
+<li>Mode: <code>Historical</code></li>
+<li>Style: <code>Colored</code></li>
+<li>Color Candles: <code>OFF</code></li>
+<li>Show Internal Structure: <code>ON</code></li>
+<li>Show Swing Structure: <code>ON</code></li>
+<li>Show Strong/Weak High/Low: <code>ON</code></li>
+<li>Internal Order Blocks: <code>ON</code> — quantidade <code>3</code></li>
+<li>Swing Order Blocks: <code>OFF</code></li>
+<li>Order Block Filter: <code>ATR</code></li>
+<li>Order Block Mitigation: <code>High/Low</code></li>
+<li>Fair Value Gaps: <code>ON</code></li>
+<li>Auto Threshold FVG: <code>ON</code></li>
+<li>Highs &amp; Lows MTF: <code>OFF</code></li>
+<li>Premium/Discount Zones: <code>OFF</code></li>
+<li>Equal High/Low: <code>ON</code> — Bars Confirmation <code>3</code>, Threshold <code>0.1</code></li>
+</ul>
+<h3>Session Boxes</h3>
+<table>
+<thead>
+<tr>
+<th>Sessão</th>
+<th>Horário UTC</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-market / Frankfurt</td>
+<td>07h00 — 09h00</td>
+<td>Formação de range + open real</td>
+</tr>
+<tr>
+<td>London principal</td>
+<td>08h00 — 17h00</td>
+<td>Sessão de maior liquidez</td>
+</tr>
+<tr>
+<td>NY open</td>
+<td>13h30 — 16h00</td>
+<td>Segundo momento de alta probabilidade</td>
+</tr>
+<tr>
+<td>Cash close</td>
+<td>21h00 — 22h00</td>
+<td>Reversão ou aceleração final</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Killzones de maior probabilidade:</strong> 08h00-10h00 UTC e 13h30-15h00 UTC</p>
+<h3>ADX + DI</h3>
+<ul>
+<li>Len: <code>14</code></li>
+<li>Threshold: <code>25</code></li>
+</ul>
+<h3>CVD</h3>
+<ul>
+<li>Anchor period: <code>4 hours</code></li>
+<li>Use custom timeframe: <code>OFF</code></li>
+</ul>
+<h3>EMA 9 + 21</h3>
+<ul>
+<li>Estilo: <strong>sólidas</strong> (diferente das dotted do T04 — hierarquia visual mantida)</li>
+<li>EMA 9: linha fina, cor quente (ex: amarelo)</li>
+<li>EMA 21: linha média (ex: branco)</li>
+</ul>
+<hr />
+<h2>Framework de Leitura</h2>
+<pre><code>ESTRUTURA     → SMC (BOS/CHoCH/OBs/FVGs) + Session Boxes
+               &quot;Há quebra de estrutura? Em que sessão? Onde é o OB?&quot;
+
+VALOR JUSTO   → AVWAP do swing actual
+               &quot;O pullback chegou a valor justo do movimento?&quot;
+
+MOMENTUM      → MACD + RSI (40/60) + EMA 9/21
+               &quot;O momentum confirma a direcção? Há divergência?&quot;
+
+FLUXO         → CVD + VPVR
+               &quot;Há volume real? O POC está a actuar como magnete ou resistência?&quot;
+</code></pre>
+<hr />
+<h2>Sinais de leitura rápida</h2>
+<table>
+<thead>
+<tr>
+<th>Condição</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BOS bullish no 1H</td>
+<td>Estrutura local inverteu — viés long</td>
+</tr>
+<tr>
+<td>CHoCH bearish no 30M após rally</td>
+<td>Potencial reversão — preparar short no T06</td>
+</tr>
+<tr>
+<td>Preço em OB + CVD positivo</td>
+<td>Absorção confirmada — setup long válido</td>
+</tr>
+<tr>
+<td>RSI &gt; 70 em bear market</td>
+<td>Zona de venda, não de compra</td>
+</tr>
+<tr>
+<td>RSI &lt; 30 em bull market</td>
+<td>Zona de compra, não de venda</td>
+</tr>
+<tr>
+<td>ADX &lt; 20</td>
+<td>Ranging — aguardar resolução</td>
+</tr>
+<tr>
+<td>Preço abaixo POC (VPVR)</td>
+<td>Resistência de volume acima</td>
+</tr>
+<tr>
+<td>MACD a achatar em extremo RSI</td>
+<td>Exaustão — possível reversão</td>
+</tr>
+<tr>
+<td>CVD divergente do preço</td>
+<td>Fluxo não confirma movimento — cuidado</td>
+</tr>
+<tr>
+<td>Setup fora de killzone</td>
+<td>Probabilidade reduzida — aguardar</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Checklist de Setup (antes de ir para T06)</h2>
+<pre><code>□ BOS confirmado na direcção do trade (1H)
+□ CHoCH visível no 30M após pullback
+□ Preço em OB ou FVG relevante
+□ AVWAP do swing a actuar como suporte/resistência
+□ MACD com divergência ou cruzamento alinhado
+□ RSI confirmando direcção (não em extremo contra o trade)
+□ EMA 9 &gt; EMA 21 (long) ou EMA 9 &lt; EMA 21 (short)
+□ CVD sem divergência contra o trade
+□ VPVR: preço em zona de baixo volume ou a testar POC
+□ Setup dentro de killzone (07h-10h ou 13h30-15h UTC)
+</code></pre>
+<p><strong>Mínimo 6/10 confirmados → ir ao T06 para execução</strong></p>
+<hr />
+<h2>Leitura do Setup (Placeholder para análise actual)</h2>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Estado</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMC</td>
+<td>[BOS direction / HH/HL status]</td>
+<td>[Estrutura local bullish / bearish?]</td>
+</tr>
+<tr>
+<td>VPVR POC</td>
+<td>[~XX,XXX — preço acima/abaixo?]</td>
+<td>[Resistência / Suporte?]</td>
+</tr>
+<tr>
+<td>AVWAP swing</td>
+<td>[~XX,XXX — diff de preço]</td>
+<td>[Em valor justo ou sobreextendido?]</td>
+</tr>
+<tr>
+<td>MACD</td>
+<td>[Valor, direção]</td>
+<td>[Momentum bullish / bearish / achatamento?]</td>
+</tr>
+<tr>
+<td>RSI</td>
+<td>[XX — zona]</td>
+<td>[Oversold / Neutral / Overbought?]</td>
+</tr>
+<tr>
+<td>ADX / DI</td>
+<td>[ADX XX / DI+ XX]</td>
+<td>[Força de tendência?]</td>
+</tr>
+<tr>
+<td>SQZMOM</td>
+<td>[Cor, valor]</td>
+<td>[Momentum positivo / negativo?]</td>
+</tr>
+<tr>
+<td>CVD</td>
+<td>[Valor, cor]</td>
+<td>[Compradores / Vendedores activos?]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Viés:</strong> [BULLISH / BEARISH / NEUTRAL — setup válido?]</p>
+<pre><code>CENÁRIOS POSSÍVEIS:
+
+Cenário A: [Condição X] → Setup long para [alvo]
+           Invalidação: [condição de invalidação]
+
+Cenário B: [Condição Y] → Setup short para [alvo]
+           Invalidação: [condição de invalidação]
+
+JANELA CRÍTICA PRÓXIMA: [Hora UTC e evento catalisador]
+</code></pre>
+<p><strong>Suporte chave:</strong> [nível] / [nível]<br />
+<strong>Resistência chave:</strong> [nível] / [nível]</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('Template 05 — GER40 | 1H + 30M | Desenvolvimento de Setup')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

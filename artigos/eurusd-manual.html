@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EUR/USD — Manual de Operação — Confluência</title>
+  <meta name="description" content="Sistema de Trading · Abril 2026 # EUR/USD Manual de Operação Três templates. Uma lógica. Zero atalhos. Template 01 · 4H/1D Template 02 · 1H/4H Template 03 ·...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="EUR/USD — Manual de Operação">
+  <meta property="og:description" content="Sistema de Trading · Abril 2026 # EUR/USD Manual de Operação Três templates. Uma lógica. Zero atalhos. Template 01 · 4H/1D Template 02 · 1H/4H Template 03 ·...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/eurusd-manual.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EUR/USD — Manual de Operação">
+  <meta name="twitter:description" content="Sistema de Trading · Abril 2026 # EUR/USD Manual de Operação Três templates. Uma lógica. Zero atalhos. Template 01 · 4H/1D Template 02 · 1H/4H Template 03 ·...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/eurusd-manual.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>EUR/USD — Manual de Operação</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">EUR/USD — Manual de Operação</h1>
+    <p class="article-excerpt-lead">Sistema de Trading · Abril 2026 # EUR/USD Manual de Operação Três templates. Uma lógica. Zero atalhos. Template 01 · 4H/1D Template 02 · 1H/4H Template 03 ·...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">15 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="EUR/USD — Manual de Operação">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>EUR/USD — Manual de Operação</h1>
+<p>Sistema de Trading · Abril 2026<br />
+ # EUR/USD<br />
+Manual de<br />
+Operação<br />
+ Três templates. Uma lógica. Zero atalhos.</p>
+<p>Template 01 · 4H/1D<br />
+ Template 02 · 1H/4H<br />
+ Template 03 · 5M/15M</p>
+<p>eurusd_manual · v1.0 · 2026</p>
+<p>01<br />
+ ## Arquitectura do Sistema</p>
+<p>O sistema é top-down. O contexto flui do timeframe maior para o menor — nunca ao contrário. Cada template tem uma função única e não substituível.</p>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Timeframes</th>
+<th>Tipo</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Template 01</strong></td>
+<td>4H + 1D</td>
+<td>HTF</td>
+<td>Regime, bias direcional, contexto-mãe</td>
+</tr>
+<tr>
+<td><strong>Template 02</strong></td>
+<td>1H + 4H</td>
+<td>MTF</td>
+<td>Fluxo, setup, killzones, timing</td>
+</tr>
+<tr>
+<td><strong>Template 03</strong></td>
+<td>5M + 15M</td>
+<td>LTF</td>
+<td>Entrada precisa, SL/TP, gestão</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regra de ouro:</strong> Se o Template 01 diz NÃO, o Template 03 não abre. O LTF só executa o que os TFs superiores já aprovaram.</p>
+<p>## Fluxo de Decisão</p>
+<p>PASSO 1<br />
+ Template 01<br />
+ Qual é o regime?<br />
+Bullish / Bearish / Neutral</p>
+<p>PASSO 2<br />
+ Template 02<br />
+ Há setup?<br />
+BOS/CHoCH + Killzone + S&amp;D</p>
+<p>PASSO 3<br />
+ Template 03<br />
+ É agora?<br />
+Confluências LTF + ATR + Entrada</p>
+<p>RESULTADO<br />
+ Trade / No Trade<br />
+ Decisão em ≤ 30s</p>
+<p>Nunca saltes etapas. Um setup impecável no 5M sem alinhamento no 1D é ruído, não edge.</p>
+<p>02<br />
+ ## Os Três Templates</p>
+<p>Template 01 — HTF<br />
+ 4H + 1D · Contexto e Regime</p>
+<p>Não se executa aqui</p>
+<p>Responde a uma única pergunta: onde estamos? É o mapa — nunca o gatilho.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Ichimoku Cloud</strong></td>
+<td>10/30/60/30</td>
+<td>Regime de mercado + S/R dinâmico</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Anchored VWAP</strong></td>
+<td>Início semana / movimento</td>
+<td>Valor justo institucional</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Pivot Points</strong></td>
+<td>Classic/Cam — Weekly</td>
+<td>S/R estruturais amplos</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>ADX + DI</strong></td>
+<td>14</td>
+<td>Força da tendência (não direção)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>CVD Divergence Oscillator</strong></td>
+<td>Default</td>
+<td>Pressão de volume real</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>COT COMM vs NON-COMM</strong></td>
+<td>Script EURUSD</td>
+<td>Posicionamento macro institucional</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>SQZ MOM L8</strong></td>
+<td>Default</td>
+<td>Compressão + força pós-squeeze</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>SMI</strong></td>
+<td>14/3/3</td>
+<td>Extremos sobrecompra/sobrevenda</td>
+</tr>
+</tbody>
+</table>
+<p>2 slots livres reservados</p>
+<p>## Regras Essenciais</p>
+<ul>
+<li>1D é sempre o contexto-mãe — o 4H só tem validade dentro da leitura Daily</li>
+<li>Se ADX &lt; 20 e SQZ sem expansão: mercado em compressão — aguardar</li>
+<li>COT é lento: usar para confirmar bias, nunca para timing</li>
+<li>Não executar em zonas neutras — sem edge no meio do range</li>
+</ul>
+<p>Template 02 — MTF<br />
+ 1H + 4H · Fluxo e Setup</p>
+<p>Responde: o que está a acontecer e onde entrar? O 4H refina. O 1H forma o setup.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>BOS/CHoCH</strong> (Nephew_Sam)</td>
+<td>Default</td>
+<td>Break of Structure + Change of Character</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Supply &amp; Demand VR</strong> (LuxAlgo)</td>
+<td>Default</td>
+<td>Zonas S&amp;D activas no TF visível</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Volumetric Order Flow</strong> (LuxAlgo)</td>
+<td>Default</td>
+<td>Volume por nível + POC</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>EMA Ribbon</strong></td>
+<td>20 / 50 / 200</td>
+<td>Tendência local + S/R dinâmico</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Sessions</strong> (LuxAlgo)</td>
+<td>London / NY / Asia</td>
+<td>Killzones e horas mortas</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Anchored VWAP</strong></td>
+<td>Abertura London ou NY</td>
+<td>Valor justo intra-sessão</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Liquidity Levels</strong> (LuxAlgo)</td>
+<td>Default</td>
+<td>Highs/lows com stops acumulados</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Volume Delta</strong></td>
+<td>Default</td>
+<td>Pressão compradora vs vendedora</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>RSI Divergence</strong></td>
+<td>14</td>
+<td>Timing de reversão</td>
+</tr>
+</tbody>
+</table>
+<p>## Regras Essenciais</p>
+<ul>
+<li>Killzone obrigatória: London 07h–10h UTC ou NY 12h–15h UTC</li>
+<li>CHoCH ≠ reversão confirmada — é sinal de atenção, não entrada imediata</li>
+<li>Liquidity sweep + rejeição numa zona S&amp;D = setup A+</li>
+<li>Volume Delta é o árbitro: delta fraco = movimento fraco</li>
+</ul>
+<p>Template 03 — LTF<br />
+ 5M + 15M · Entrada e Gestão</p>
+<p>Responde uma única pergunta: agora ou não agora? O 15M refina. O 5M executa.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Indicador</th>
+<th>Settings</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>BOS/CHoCH + FVG</strong> (Nephew_Sam)</td>
+<td>Pivot 5/5</td>
+<td>Breakout: Close</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Dynamic Order Blocks</strong> (LuxAlgo)</td>
+<td>Default</td>
+<td>Blocos institucionais — nível de entrada</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Anchored VWAP</strong></td>
+<td>Abertura sessão activa</td>
+<td>Equilíbrio intra-sessão</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Previous Candle H/L</strong></td>
+<td>Line on candle</td>
+<td>Invalidação visual imediata</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Pivot Points MTF</strong></td>
+<td>1H + 4H + Daily</td>
+<td>S/R multi-timeframe</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Volume Delta</strong></td>
+<td>Default</td>
+<td>Pressão vela a vela</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Stochastic</strong> (Fast)</td>
+<td>5 / 3 / 3</td>
+<td>Timing — extremos rápidos</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>MACD</strong> (Fast)</td>
+<td>5 / 13 / 3</td>
+<td>Momentum + divergências LTF</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>ATR</strong></td>
+<td>14</td>
+<td>Dimensionamento SL em tempo real</td>
+</tr>
+</tbody>
+</table>
+<p>## Regras Essenciais</p>
+<ul>
+<li>Máximo 30 segundos para decidir — setup não claro = não entrar</li>
+<li>SL obrigatório antes de entrar — ATR calcula, Previous Candle H/L confirma</li>
+<li>FVG preenchido sem rejeição = invalidação — sair sem questionar</li>
+<li>Volume Delta contrário = aguardar ou não entrar</li>
+</ul>
+<p>03<br />
+ ## Estratégias Prontas a Usar</p>
+<p>Quatro setups mapeados aos três templates. Cada um com condições de entrada, parâmetros de risco e notas operacionais.</p>
+<p>A</p>
+<p>Sweep &amp; Reversal<br />
+ Reversão após liquidez</p>
+<p>A+</p>
+<p>O preço faz sweep de liquidez acumulada (equal highs/lows ou previous high/low) com rejeição numa zona S&amp;D relevante, alinhado com o bias HTF.</p>
+<p>Condições de Entrada</p>
+<ul>
+<li><strong>T01:</strong> Regime claro (acima ou abaixo da Kumo), ADX &gt; 20</li>
+<li><strong>T02:</strong> Sweep de Liquidity Level confirmado + rejeição + BOS/CHoCH no 1H</li>
+<li><strong>T03:</strong> Order Block + FVG na zona de rejeição + Stochastic em extremo</li>
+<li>Volume Delta: pressão contrária ao sweep (confirmação da rejeição)</li>
+<li>Killzone activa — London ou NY obrigatório</li>
+</ul>
+<p>Entrada<br />
+ Fecho do 5M de volta acima/abaixo do nível de liquidez sweepado</p>
+<p>Stop Loss<br />
+ 1.5× ATR abaixo/acima do extremo do sweep</p>
+<p>TP1 (50%)<br />
+ Próximo Pivot 1H ou Liquidity Level interno</p>
+<p>TP2 + Runner<br />
+ Zona S&amp;D oposta T02 · Nível estrutural T01 (trailing)</p>
+<p><strong>Nota:</strong> Setup de maior probabilidade no sistema. Funciona especialmente bem em abertura de London quando o Asia range é sweepado.</p>
+<p>B</p>
+<p>FVG Return<br />
+ Retorno a desequilíbrio</p>
+<p>A</p>
+<p>Após movimento impulsivo com BOS confirmado, o preço retorna para preencher um Fair Value Gap criado no impulso. Entrada na zona FVG com confluência de Order Block.</p>
+<p>Condições de Entrada</p>
+<ul>
+<li><strong>T01:</strong> Bias direcional claro — não entrar em regime neutro</li>
+<li><strong>T02:</strong> BOS ou CHoCH no 1H confirmado (não CHoCH isolado)</li>
+<li><strong>T03:</strong> FVG pós-BOS identificado e por preencher + Order Block na mesma zona</li>
+<li>VWAP de sessão alinhado com bias (acima = long, abaixo = short)</li>
+<li>Stochastic em extremo na direcção correcta</li>
+</ul>
+<p>Entrada<br />
+ Primeiro toque no FVG com rejeição confirmada (vela de inversão ou engulfing no 5M)</p>
+<p>Stop Loss<br />
+ Abaixo/acima do Order Block ou 1.5× ATR — o mais conservador</p>
+<p>TP1<br />
+ Anterior high/low estrutural (onde o BOS ocorreu)</p>
+<p>TP2<br />
+ Próxima zona de liquidez ou S&amp;D do Template 02</p>
+<p><strong>Nota:</strong> FVGs criados com Volume Delta forte têm maior taxa de preenchimento. Evitar FVGs antigos (&gt; 8 velas) — perdem magnetismo.</p>
+<p>C</p>
+<p>EMA Confluence Trend<br />
+ Continuação de tendência</p>
+<p>B+</p>
+<p>Em mercados direcionais (ADX &gt; 25), pullback para a EMA 20 ou 50 com rejeição confirma continuação. Setup de baixo risco em tendências limpas.</p>
+<p>Condições de Entrada</p>
+<ul>
+<li><strong>T01:</strong> ADX &gt; 25, SQZ MOM em expansão, COT alinhado</li>
+<li><strong>T02:</strong> EMAs 20/50/200 em ordem (bull: 20&gt;50&gt;200 / bear: 20&lt;50&lt;200)</li>
+<li><strong>T02:</strong> Pullback para EMA 20 ou 50 sem quebrar estrutura BOS anterior</li>
+<li><strong>T03:</strong> Rejeição na EMA + Order Block ou Pivot MTF na mesma zona</li>
+<li>Volume Delta: velas de pullback com delta fraco (sem pressão contrária)</li>
+</ul>
+<p>Entrada<br />
+ Rejeição confirmada na EMA (wick + fecho de volta na direcção)</p>
+<p>Stop Loss<br />
+ Abaixo/acima da EMA 200 ou 1.5× ATR</p>
+<p>TP1<br />
+ Extensão 1:1 do movimento anterior medido desde o pullback</p>
+<p>TP2<br />
+ Próxima zona de resistência/suporte estrutural</p>
+<p><strong>Nota:</strong> Não usar com ADX &lt; 20 ou EMA Ribbon comprimido. A tendência precisa de ser legível visualmente.</p>
+<p>D</p>
+<p>Session Open Range Break<br />
+ Breakout de sessão</p>
+<p>B</p>
+<p>Nos primeiros 30 minutos de London (07h–07h30 UTC) ou NY (13h–13h30 UTC), identifica o range inicial e opera o breakout com volume.</p>
+<p>Condições de Entrada</p>
+<ul>
+<li><strong>T01:</strong> Regime não neutro — Kumo clara, ADX &gt; 18</li>
+<li><strong>T02:</strong> Sessions activas, VWAP de sessão recentemente ancorado</li>
+<li><strong>T03:</strong> Breakout do range inicial com Volume Delta forte + BOS no 5M</li>
+<li>Sem notícias de alto impacto nos primeiros 30 min da sessão</li>
+<li>Asia range definido (Low/High claros) — London tende a sweepá-lo</li>
+</ul>
+<p>Entrada<br />
+ Fecho do 5M acima/abaixo do range inicial com Volume Delta confirmatório</p>
+<p>Stop Loss<br />
+ Meio do range inicial ou 1.5× ATR</p>
+<p>TP1<br />
+ Extensão 1:1 do range inicial</p>
+<p>TP2<br />
+ Próximo Pivot HTF ou Liquidity Level</p>
+<p><strong>Nota:</strong> Dias com NFP, FOMC ou CPI — evitar. Verificar sempre o calendário económico antes das 07h UTC.</p>
+<p>04<br />
+ ## Checklists de Operação</p>
+<p>Usar antes de qualquer trade. Sequencial — nunca saltar etapas.</p>
+<p>## Template 01 — Leitura de Contexto<br />
+ Preencher uma vez por dia, antes da sessão de London.</p>
+<ul>
+<li>Qual é o regime no 1D? (acima / dentro / abaixo da Kumo)</li>
+<li>ADX &gt; 25? Direcional ou lateral?</li>
+<li>CVD confirma o movimento do preço?</li>
+<li>COT: Non-Commercials a acumular ou distribuir?</li>
+<li>Preço em relação ao AVWAP semanal?</li>
+<li>Pivots semanais: R1/R2/S1/S2 — onde está o preço?</li>
+<li>SQZ MOM: em compressão ou em expansão?</li>
+<li>SMI: em extremo ou neutro?</li>
+<li>→ Conclusão: qual é o bias para hoje?</li>
+</ul>
+<p>## Template 02 — Validação de Setup<br />
+ Preencher quando houver candidato a setup, dentro de uma killzone.</p>
+<ul>
+<li>Template 01 lido — qual é o bias HTF?</li>
+<li>Estamos numa killzone activa? (London 07h–10h / NY 12h–15h)</li>
+<li>BOS/CHoCH no 1H alinhado com bias HTF?</li>
+<li>Preço numa zona S&amp;D relevante?</li>
+<li>Houve sweep de liquidez antes do movimento?</li>
+<li>VWAP AA: preço acima (bull) ou abaixo (bear) na sessão?</li>
+<li>Volume Delta confirma pressão na direcção?</li>
+<li>RSI com divergência visível?</li>
+<li>POC Volumetric: preço acima ou abaixo do controlo?</li>
+<li>→ Conclusão: há setup válido para operar?</li>
+</ul>
+<p>## Template 03 — Execução LTF<br />
+ Preencher nos 5 minutos antes de entrar. Tempo máximo de decisão: 30 segundos.</p>
+<ul>
+<li>Templates 01 e 02 lidos — bias e setup confirmados</li>
+<li>Killzone activa (London ou NY)?</li>
+<li>Order Block identificado na zona de entrada?</li>
+<li>FVG pós-BOS/CHoCH presente e por preencher?</li>
+<li>VWAP de sessão alinhado com bias?</li>
+<li>Pivot MTF em confluência com zona de entrada?</li>
+<li>Stochastic em extremo na direcção correcta?</li>
+<li>MACD confirma (cruzamento ou divergência)?</li>
+<li>Volume Delta alinhado com a direcção?</li>
+<li>SL calculado (ATR 1.5× + Previous Candle H/L)?</li>
+<li>→ Decido em 30 segundos — setup está claro?</li>
+</ul>
+<p>Se ficares em dúvida em qualquer ponto do Template 03, a resposta é sempre: <strong>não entrar</strong>. O mercado abre amanhã.</p>
+<p>05<br />
+ ## Dicas Operacionais</p>
+<p>Conhecimento condensado de uso real. Cada dica tem uma razão de existir.</p>
+<p>## Timing e Sessões</p>
+<p>🕖 London Open (07h–10h UTC)<br />
+ A sessão de maior edge no EURUSD. Os primeiros 15–30 minutos tendem a sweeparo range da Asia. Estares posicionado antes das 07h com análise feita é vantagem real.</p>
+<p>🕐 NY Open (13h–15h UTC)<br />
+ Segunda janela de liquidez. Frequentemente reverte movimentos de London ou confirma a direcção do dia. Volume Delta é especialmente útil aqui.</p>
+<p>⛔ Dead Zones a evitar<br />
+ 10h–12h30 UTC: spread alto, movimento errático. Após 16h UTC: volume cai, fakeouts aumentam. Domingos à noite: spread extremo na abertura.</p>
+<p>📅 Calendário Económico<br />
+ Verificar antes de cada sessão. FOMC, NFP, CPI e discursos BCE/Fed eliminam o edge estrutural. Em dias high impact, o sistema observa — não opera.</p>
+<p>## Leitura de Volume</p>
+<p>Volume Delta como árbitro<br />
+ Se o preço sobe mas o Delta é negativo (mais vendas), o movimento é fraco e provavelmente falso. O Delta não mente — o preço por si só pode enganar.</p>
+<p>CVD Divergência (T01)<br />
+ Preço a fazer higher highs com CVD a fazer lower highs = distribuição silenciosa. É o sinal mais poderoso de esgotamento no HTF. Pode preceder reversões de dias ou semanas.</p>
+<p>POC do Volumetric (T02)<br />
+ Preço acima do POC = bulls no controlo do range. Abaixo = bears. Cruzar o POC com momentum forte é sinal de rotação de regime intra-sessão.</p>
+<p>Volume nas FVGs<br />
+ FVGs criados com Volume Delta alto têm maior probabilidade de preenchimento. FVGs criados com volume baixo podem ser ignorados — falta convicção institucional.</p>
+<p>## Gestão de Posição</p>
+<p>O SL é sagrado<br />
+ Nunca mover o SL contra a posição. Mover a favor (trailing) só após TP1 atingido. Um SL bem colocado pode salvar um mês de trabalho numa única vela.</p>
+<p>Parciais mudam o jogo<br />
+ Fechar 50% no TP1 transforma um trade em algo que não pode perder o investido. A segunda metade corre livre. Elimina 80% do FOMO e do overholding.</p>
+<p>ATR como régua<br />
+ SL abaixo de 1× ATR vai ser batido por ruído. SL acima de 2× ATR desperdiça capital. O sweet spot é 1.2×–1.5×. O ATR define o que é natural no mercado.</p>
+<p>RR mínimo por grade<br />
+ Setup A+: RR ≥ 1:2 · Setup A: RR ≥ 1:1.5 · Setup B+: RR ≥ 1:1.2 · Setup B: RR ≥ 1:1. Se o TP1 não fica pelo menos 1× o SL de distância — não há edge suficiente.</p>
+<p>## Erros Comuns a Evitar</p>
+<p>Entrar sem killzone activa<br />
+ Fora de London e NY, o EURUSD movimenta-se por ruído, não por fluxo institucional. Cada trade fora de killzone é aposta, não edge.</p>
+<p>CHoCH ≠ reversão<br />
+ Um Change of Character sinaliza fraqueza estrutural — não reversão confirmada. Só com BOS confirmado + confluências é setup de entrada. CHoCH sozinho = atenção, não acção.</p>
+<p>Sobrecarregar o chart<br />
+ Mais de 10 indicadores não dá mais edge — dá paralisia. Os templates têm exactamente 9 indicadores cada por design. Adicionar sem remover é erro sistémico.</p>
+<p>Re-entrar sem reset<br />
+ Após um SL, a tendência é querer recuperar. O trade seguinte tem de passar pela checklist completa como se fosse o primeiro do dia. Sem atalhos emocionais.</p>
+<p>## Configurações TradingView</p>
+<p>Ichimoku: 10/30/60/30<br />
+ O default 9/26/52 foi criado para a bolsa japonesa (5 dias/semana). O forex opera 24/5 — 10/30/60/30 alinha melhor com as sessões reais.</p>
+<p>VWAP AA: re-ancorar sempre<br />
+ Na abertura de cada sessão (07h UTC London, 13h UTC NY) re-ancorar. Um VWAP de ontem não mede o equilíbrio de hoje. Erro silencioso mas caro.</p>
+<p>Stochastic 5/3/3 no LTF<br />
+ No 5M/15M o standard 14/3/3 tem lag excessivo. O 5/3/3 é mais reactivo e alinha com o ritmo intra-sessão. No HTF usar 14 ou superior.</p>
+<p>BOS/CHoCH: Pivot 5/5 no LTF<br />
+ Template 03: usar 5/5 (mais sensível). Template 02: usar 10/10 (menos ruído). Mesma lógica, calibrada ao TF. Breakout por Close em ambos — nunca por wick.</p>
+<p>06<br />
+ ## Referência Rápida</p>
+<p>## Horários de Operação</p>
+<table>
+<thead>
+<tr>
+<th>Sessão</th>
+<th>Horário UTC</th>
+<th>Prioridade</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>London Open</strong></td>
+<td>07:00 – 10:00</td>
+<td>⭐⭐⭐</td>
+<td>Melhor janela. Asia range frequentemente sweepado.</td>
+</tr>
+<tr>
+<td><strong>London / NY Overlap</strong></td>
+<td>13:00 – 15:00</td>
+<td>⭐⭐⭐</td>
+<td>Maior volume do dia. Alta volatilidade com edge estrutural.</td>
+</tr>
+<tr>
+<td><strong>NY Session</strong></td>
+<td>13:00 – 17:00</td>
+<td>⭐⭐</td>
+<td>Segunda janela prioritária.</td>
+</tr>
+<tr>
+<td><strong>Dead Zone AM</strong></td>
+<td>10:00 – 12:30</td>
+<td>❌</td>
+<td>Evitar — spread alto, ruído sem direcção.</td>
+</tr>
+<tr>
+<td><strong>After NY / Asia</strong></td>
+<td>17:00 – 07:00</td>
+<td>—</td>
+<td>Asia range building. Sem operação activa.</td>
+</tr>
+</tbody>
+</table>
+<p>## Graus de Setup</p>
+<table>
+<thead>
+<tr>
+<th>Grade</th>
+<th>RR Mínimo</th>
+<th>Condições</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A+</strong></td>
+<td>1:2</td>
+<td>Sweep + S&amp;D + BOS/CHoCH + FVG + Volume Delta + Killzone</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>1:1.5</td>
+<td>S&amp;D + BOS/CHoCH + 2 confluências LTF + Killzone</td>
+</tr>
+<tr>
+<td><strong>B+</strong></td>
+<td>1:1.2</td>
+<td>EMA + BOS + Volume confirmado + Killzone</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>1:1</td>
+<td>Breakout range com Volume forte + Killzone</td>
+</tr>
+<tr>
+<td><strong>Sem grade</strong></td>
+<td>—</td>
+<td>Não operar — setup incompleto ou fora de killzone</td>
+</tr>
+</tbody>
+</table>
+<p>## Invalidações Imediatas</p>
+<table>
+<thead>
+<tr>
+<th>Condição</th>
+<th>Acção</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FVG preenchido sem rejeição</td>
+<td>Sair imediatamente — sem esperar próxima vela</td>
+</tr>
+<tr>
+<td>Fecho abaixo/acima Previous Candle H/L</td>
+<td>SL atingido — não mover — aceitar</td>
+</tr>
+<tr>
+<td>Volume Delta forte contrário ao trade</td>
+<td>Reduzir posição ou sair a breakeven</td>
+</tr>
+<tr>
+<td>CHoCH no 5M contra a posição</td>
+<td>Sair — estrutura LTF quebrou</td>
+</tr>
+<tr>
+<td>Notícia high impact inesperada</td>
+<td>Fechar posição antes da notícia — sempre</td>
+</tr>
+</tbody>
+</table>
+<p>## Parâmetros de Gestão</p>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Valor / Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stop Loss</strong></td>
+<td>1.2×–1.5× ATR (14) ou Previous Candle H/L — o mais conservador dos dois</td>
+</tr>
+<tr>
+<td><strong>TP1 (parcial 50%)</strong></td>
+<td>Próximo Pivot MTF 1H ou nível de liquidez</td>
+</tr>
+<tr>
+<td><strong>TP2</strong></td>
+<td>Zona S&amp;D oposta do Template 02</td>
+</tr>
+<tr>
+<td><strong>Runner (restante)</strong></td>
+<td>Nível estrutural Template 01 — trailing com Previous H/L do 15M</td>
+</tr>
+<tr>
+<td><strong>Trailing SL (pós TP1)</strong></td>
+<td>Previous Candle H/L no 15M</td>
+</tr>
+<tr>
+<td><strong>Tempo máximo de decisão</strong></td>
+<td>30 segundos — se não estiver claro, não entrar</td>
+</tr>
+<tr>
+<td><strong>Re-entrada após SL</strong></td>
+<td>Nova checklist completa — obrigatório, sem atalhos</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O sistema não é para ser seguido quando é fácil — é para ser seguido quando é difícil.</strong></p>
+<p>A disciplina é o edge.</p>
+<p>EUR/USD Manual de Operação · v1.0 · Abril 2026 · Templates 01–03</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('EUR/USD — Manual de Operação')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>

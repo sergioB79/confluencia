@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O Mapa do Gráfico — O que Marcar, Quando e Porquê (PT‑PT) — Confluência</title>
+  <meta name="description" content="> **Objetivo**: um manual prático do que **deves desenhar no gráfico**, **como** e **quando importa**: **trendlines**, **suportes & resistências**, **ranges**,...">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="O Mapa do Gráfico — O que Marcar, Quando e Porquê (PT‑PT)">
+  <meta property="og:description" content="> **Objetivo**: um manual prático do que **deves desenhar no gráfico**, **como** e **quando importa**: **trendlines**, **suportes & resistências**, **ranges**,...">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ base_url }}/artigos/mapa-do-grafico.html">
+  {% if cover %}
+  <meta property="og:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% else %}
+  <meta property="og:image" content="{{ base_url }}/assets/og-default.png">
+  {% endif %}
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="O Mapa do Gráfico — O que Marcar, Quando e Porquê (PT‑PT)">
+  <meta name="twitter:description" content="> **Objetivo**: um manual prático do que **deves desenhar no gráfico**, **como** e **quando importa**: **trendlines**, **suportes & resistências**, **ranges**,...">
+  {% if cover %}
+  <meta name="twitter:image" content="{{ base_url }}/assets/covers/{{ cover }}">
+  {% endif %}
+
+  <!-- Canonical -->
+  <link rel="canonical" href="{{ base_url }}/artigos/mapa-do-grafico.html">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>≋</text></svg>">
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-mark">≋</span>
+        Confluência
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Artigos</a>
+        <a href="../sobre.html">Sobre</a>
+      </div>
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Pesquisar artigos..." autocomplete="off">
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Article Hero ────────────────────────────────────── -->
+<section class="article-hero">
+  <div class="container">
+    <div class="article-breadcrumb">
+      <a href="../index.html">Início</a>
+      <span class="sep">→</span>
+      <a href="../index.html?cat={{ category }}">{{ category_label }}</a>
+      <span class="sep">→</span>
+      <span>O Mapa do Gráfico — O que Marcar, Quando e Porquê (PT‑PT)</span>
+    </div>
+
+    <div class="article-category-badge" style="color: {{ cat_color }}; border-color: {{ cat_color }};">
+      <span style="width: 6px; height: 6px; background: {{ cat_color }}; border-radius: 50%; display: inline-block;"></span>
+      {{ category_label }}
+    </div>
+
+    <h1 class="article-title">O Mapa do Gráfico — O que Marcar, Quando e Porquê (PT‑PT)</h1>
+    <p class="article-excerpt-lead">> **Objetivo**: um manual prático do que **deves desenhar no gráfico**, **como** e **quando importa**: **trendlines**, **suportes & resistências**, **ranges**,...</p>
+
+    <div class="article-byline">
+      <div class="author-avatar">SB</div>
+      <div class="author-info">
+        <div class="author-name">Sérgio L. Batalha</div>
+        <div class="author-meta">6 min de leitura · Abril 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Article Cover ───────────────────────────────────── -->
+<div class="article-cover">
+  {% if cover %}
+  <img src="../assets/covers/{{ cover }}" alt="O Mapa do Gráfico — O que Marcar, Quando e Porquê (PT‑PT)">
+  {% else %}
+  <div class="article-cover-placeholder">{{ title[0] }}</div>
+  {% endif %}
+</div>
+
+<!-- ── Article Layout ──────────────────────────────────── -->
+<div class="article-layout">
+  <!-- Main content -->
+  <article class="article-body">
+    <h1>O Mapa do Gráfico — O que Marcar, Quando e Porquê (PT‑PT)</h1>
+<blockquote>
+<p><strong>Objetivo</strong>: um manual prático do que <strong>deves desenhar no gráfico</strong>, <strong>como</strong> e <strong>quando importa</strong>: <strong>trendlines</strong>, <strong>suportes &amp; resistências</strong>, <strong>ranges</strong>, <strong>POC/VAH/VAL</strong>, <strong>H/L/O/C</strong>, <strong>HH/HL/LH/LL</strong>, <strong>CHoCH</strong>, <strong>BoS</strong>, <strong>Equal Highs/Lows (EHL)</strong>, e notas de contexto (<strong>VWAP, sessões, TFs</strong>). Mantém <strong>RRR ≥ 1:2.5</strong> e disciplina de <em>retest</em>; evita clicar no <strong>break</strong> sem <strong>aceitação</strong>.</p>
+</blockquote>
+<hr />
+<h2>1) Regras de ouro (antes de desenhar)</h2>
+<p>1) <strong>Âncora de TF</strong>: marca <strong>D1/H4</strong> primeiro; só depois H1/M15; entradas em M5.<br />
+2) <strong>Menos é mais</strong>: 3–5 objetos por gráfico chegam (nível, range, VWAP/POC, uma trendline, uma seta do plano).<br />
+3) <strong>Nível ≠ linha fina</strong>: pensa em <strong>zonas</strong> (caixas) — precisão vem do <em>retest</em>.<br />
+4) <strong>Aceitação</strong> &gt; <em>poke</em>: trata “fecho fora + reteste que segura” como válido; o resto é ruído.<br />
+5) <strong>Confluências</strong> ganham: nível + sessão + VWAP/POC + volume = A+.  </p>
+<hr />
+<h2>2) O que marcar e como (passo a passo)</h2>
+<h3>2.1 Suportes &amp; Resistências (S/R)</h3>
+<ul>
+<li><strong>Como desenhar</strong>: caixas <strong>H4/D1</strong> nas áreas com múltiplas reações (corpos e/ou pavios). Em H1, refina a aresta ativa.  </li>
+<li><strong>Quando importa</strong>: sempre — são a <strong>linguagem base</strong>. Fortes em <strong>aberturas</strong> e <strong>pós-dados</strong>.  </li>
+<li><strong>Confirmar</strong>: <strong>aceitação</strong> (fechos múltiplos) e <strong>retest</strong> com volume normalizado.  </li>
+<li><strong>Erros comuns</strong>: nivelar ao pixel; desenhar dezenas de linhas; ignorar a <strong>sessão</strong>.</li>
+</ul>
+<h3>2.2 Trendlines (TLs)</h3>
+<ul>
+<li><strong>Como desenhar</strong>: liga <strong>mínimos ascendentes</strong> (bull) ou <strong>máximos descendentes</strong> (bear). Min. <strong>3 toques</strong> para fiabilidade.  </li>
+<li><strong>Quando importa</strong>: em <strong>tendências claras</strong>; como guia de <strong>pullback</strong> (buy/sell the line + confluência).  </li>
+<li><strong>Confirmação</strong>: <em>break</em> + <strong>retest</strong> da TL <strong>+</strong> alinhamento com <strong>VWAP/nível</strong>.  </li>
+<li><strong>Erros</strong>: forçar ângulos; TLs contra <em>chop</em>; entrar no primeiro toque sem contexto.</li>
+</ul>
+<h3>2.3 Ranges (Value Areas/OR/Consolidações)</h3>
+<ul>
+<li><strong>Como desenhar</strong>: caixa do <strong>range</strong> (máx↔mín + mediana/POC se usas Profile). Para <strong>OR 30’</strong>, caixa nas primeiras 30 min.  </li>
+<li><strong>Quando importa</strong>: <strong>acumulação/distribuição</strong>; <strong>pré-Londres</strong>; <strong>pré-EUA</strong>.  </li>
+<li><strong>Confirmar</strong>: <strong>saída com volume</strong> + <strong>retest</strong> ao lado rompido (ou <strong>reclaim</strong> se falhar).  </li>
+<li><strong>Erros</strong>: comprar/vender o <strong>meio</strong> do range; ignorar dia‑tipo (trend vs balanced).</li>
+</ul>
+<h3>2.4 POC / VAH / VAL (Volume Profile)</h3>
+<ul>
+<li><strong>O que é</strong>: <strong>POC</strong> = preço de maior volume; <strong>VAH/VAL</strong> = limites da <strong>Value Area</strong> (≈70%).  </li>
+<li><strong>Como marcar</strong>: sessão (intraday) e <strong>composite</strong> (vários dias/semana).  </li>
+<li><strong>Quando importa</strong>: reversões em <strong>VA edges</strong>, <strong>reversão para POC</strong>, <strong>break &amp; accept</strong> fora da VA.  </li>
+<li><strong>Confirmar</strong>: <strong>aceitação</strong> (tempo/fechos) em torno do nível; <strong>volume</strong> coerente.  </li>
+<li><strong>Erros</strong>: operar LVNs sem entender que são <strong>corredores rápidos</strong> (boa continuidade, fraca reversão).</li>
+</ul>
+<h3>2.5 H / L / O / C (High, Low, Open, Close)</h3>
+<ul>
+<li><strong>Como marcar</strong>: <strong>YH/YL</strong> (máx/mín de ontem), <strong>Open</strong> da sessão, <strong>Close</strong> D1.  </li>
+<li><strong>Quando importa</strong>: <strong>YH/YL</strong> são <strong>pivots</strong>; <strong>Open</strong> define <em>bias</em> intraday; <strong>Close D1</strong> como referência macro.  </li>
+<li><strong>Confirmar</strong>: respeito/reclaim dos níveis; procura <strong>varrimentos (sweeps)</strong> e <strong>rejeições</strong>.  </li>
+<li><strong>Erros</strong>: ignorar o <strong>Open</strong> (depois culpas o “flip” a meio do dia).</li>
+</ul>
+<h3>2.6 HH / HL / LH / LL (Estrutura)</h3>
+<ul>
+<li><strong>Como marcar</strong>: etiqueta <strong>máximos/mínimos</strong> relevantes no TF de estrutura (H1/M15).  </li>
+<li><strong>Quando importa</strong>: sempre para <strong>bias</strong>. Sequências <strong>HH/HL</strong> (tendência bull), <strong>LH/LL</strong> (bear).  </li>
+<li><strong>Confirmar</strong>: <em>swing points</em> com <strong>volume</strong> e <strong>fecho</strong> além do pivô.  </li>
+<li><strong>Erros</strong>: contar micro‑ticks; mudar de <em>bias</em> sem quebra real de estrutura.</li>
+</ul>
+<h3>2.7 <strong>BoS</strong> (Break of Structure) &amp; <strong>CHoCH</strong> (Change of Character)</h3>
+<ul>
+<li><strong>BoS</strong> = quebra <strong>a favor</strong> da tendência (HH/HL continua; LH/LL continua).  </li>
+<li><strong>CHoCH</strong> = primeira quebra <strong>contra</strong> a sequência vigente (sinal de <strong>potencial reversão</strong>).  </li>
+<li><strong>Como marcar</strong>: setas/labels nos <strong>pivôs</strong> de estrutura; destaca o <strong>primeiro</strong> CHoCH.  </li>
+<li><strong>Quando importa</strong>: identificação rápida de <strong>transição de fase</strong> (acumulação→impulso, impulso→distribuição).  </li>
+<li><strong>Confirmar</strong>: <strong>retest</strong> ao pivô/nível quebrado + <strong>VWAP/POC</strong> a favor.  </li>
+<li><strong>Erros</strong>: chamar CHoCH a cada micro‑ripple; entrar sem reteste.</li>
+</ul>
+<h3>2.8 Equal Highs / Equal Lows (EHL) — “Liquidez”</h3>
+<ul>
+<li><strong>O que é</strong>: topos/fundos <strong>iguais</strong> (ou quase) onde <strong>stops</strong> tendem a acumular.  </li>
+<li><strong>Como marcar</strong>: linhas finas/zonas nos duplos topos/fundos; etiqueta <strong>EHL</strong>.  </li>
+<li><strong>Quando importa</strong>: como <strong>alvo</strong> (magneto) e como <strong>zona de sweep</strong> para <em>fade</em> ou <em>continuation</em>.  </li>
+<li><strong>Confirmar</strong>: <strong>sweep</strong> (varrimento) com <strong>clímax</strong> e <strong>reclaim</strong> (fade), ou <strong>break + accept</strong> (continuação).  </li>
+<li><strong>Erros</strong>: entrar <strong>antes</strong> do sweep; confundir micro EHL com estrutura relevante.</li>
+</ul>
+<h3>2.9 VWAP &amp; Desvios (±1σ, ±2σ)</h3>
+<ul>
+<li><strong>Como marcar</strong>: VWAP de sessão e <strong>semanal/mensal</strong>; bandas de desvio padrão.  </li>
+<li><strong>Quando importa</strong>: <strong>benchmark institucional</strong>; <strong>reversões</strong> nas extensões quando <strong>volume cai</strong>; <strong>continuação</strong> quando <strong>volume constrói</strong> fora.  </li>
+<li><strong>Confirmar</strong>: <em>convergence</em> com POC/VA edges e <strong>slope</strong> do VWAP.  </li>
+<li><strong>Erros</strong>: usar VWAP isolado sem contexto de <strong>dia‑tipo</strong> e <strong>volume</strong>.</li>
+</ul>
+<h3>2.10 Aberturas &amp; OR (Opening Range 15’–30’)</h3>
+<ul>
+<li><strong>Como marcar</strong>: caixa <strong>OR</strong> da primeira 15–30 min da sessão relevante (08:00 GER40, 14:30 EUA).  </li>
+<li><strong>Quando importa</strong>: classifica <strong>dia‑tipo</strong>; dá <strong>edge</strong> para <strong>break + pullback</strong>.  </li>
+<li><strong>Confirmar</strong>: <strong>volume acima da média</strong> na quebra; <strong>retest</strong> ao edge/VWAP.  </li>
+<li><strong>Erros</strong>: entrar no <strong>primeiro tique</strong> do break; ignorar <em>fakeouts</em> de baixo volume.</li>
+</ul>
+<hr />
+<h2>3) Onde e quando cada marcação pesa mais</h2>
+<table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>TF “âncora”</th>
+<th>Sessões A+</th>
+<th>Ativos onde brilha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S/R (caixas)</td>
+<td><strong>D1/H4</strong> (refina H1)</td>
+<td>Londres 08:00–11:00; Overlap 13:30–16:00</td>
+<td>FX majors, XAU, índices</td>
+</tr>
+<tr>
+<td>Trendlines</td>
+<td>H1/M15</td>
+<td>Aberturas; pós-dados</td>
+<td>Índices, FX, XAU</td>
+</tr>
+<tr>
+<td>Ranges (incl. OR)</td>
+<td>H1/M15 (OR M5)</td>
+<td>Pré-Londres; pré‑EUA</td>
+<td>Todos (especialmente GER40/US)</td>
+</tr>
+<tr>
+<td>POC/VAH/VAL</td>
+<td>H1 (comp.+sessão)</td>
+<td>Overlap; 1.ª hora US</td>
+<td>Índices/XAU/Cripto</td>
+</tr>
+<tr>
+<td>H/L/O/C (YH/YL/Open)</td>
+<td>D1/H1</td>
+<td>Todos; Open crítico</td>
+<td>FX/Índices</td>
+</tr>
+<tr>
+<td>HH/HL/LH/LL</td>
+<td>H1/M15</td>
+<td>Qualquer; macro confirma</td>
+<td>Todos</td>
+</tr>
+<tr>
+<td>BoS/CHoCH</td>
+<td>H1→M15</td>
+<td>Transições de fase</td>
+<td>Todos</td>
+</tr>
+<tr>
+<td>EHL (Equal Highs/Lows)</td>
+<td>H1/M15</td>
+<td>Sweeps em Overlap</td>
+<td>FX/XAU/Índices</td>
+</tr>
+<tr>
+<td>VWAP (+σ)</td>
+<td>Sessão/H1</td>
+<td>Aberturas; trend/balance</td>
+<td>Índices/XAU/WTI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4) Workflow de marcação (5 passos, 3 minutos)</h2>
+<p>1) <strong>Zoom out D1/H4</strong>: caixas S/R + linhas <strong>YH/YL/Close D1</strong>.<br />
+2) <strong>H1</strong>: define <strong>range</strong> do dia/semana; marca <strong>POC/VAH/VAL</strong> (composite + sessão anterior).<br />
+3) <strong>Sessão atual</strong>: <strong>VWAP</strong> e <strong>OR 30’</strong>.<br />
+4) <strong>Estrutura</strong>: etiqueta <strong>HH/HL/LH/LL</strong>, marca <strong>BoS/CHoCH</strong>.<br />
+5) <strong>Triggers</strong>: TL válida, EHL provável, zonas de <strong>retest</strong> (setas) + plano de <strong>SL/TP</strong> (ATR &amp; alvos lógicos).</p>
+<hr />
+<h2>5) Confirmação &amp; invalidação (checklist)</h2>
+<ul>
+<li><strong>Aceitação</strong>: há <strong>fechos</strong> para além do nível/edge?  </li>
+<li><strong>Volume</strong>: quebras com <strong>acima da média</strong> e reteste com <strong>normalização</strong>?  </li>
+<li><strong>VWAP/POC</strong>: a favor do lado do trade?  </li>
+<li><strong>Estrutura</strong>: <strong>BoS/CHoCH</strong> sustenta o <em>bias</em>?  </li>
+<li><strong>Stop</strong>: SL técnico (atrás do nível/void) + <strong>ATR</strong>; <strong>RRR ≥ 2.5</strong>.  </li>
+<li><strong>Invalidação</strong>: perda/reclaim do nível com <strong>volume</strong> contra — <strong>sair</strong> sem discutir.</li>
+</ul>
+<hr />
+<h2>6) Exemplos práticos (planos prontos)</h2>
+<ul>
+<li><strong>Break &amp; Retest do VAH + VWAP</strong>: saída da VA com volume; reteste ao VAH que segura; alvo <strong>POC/VA oposta</strong>; SL <strong>abaixo do VAH</strong>.  </li>
+<li><strong>Sweep de EHL + Reclaim</strong>: varre topo igual em YH; candle volta para dentro com volume a cair; compra na <strong>reclaim</strong>; alvo <strong>POC</strong>; SL acima do sweep.  </li>
+<li><strong>CHoCH em H1 + TL Break</strong>: primeira quebra contra a sequência, depois <em>break</em> da TL; entra no <strong>retest</strong>; alvo <strong>nível H1</strong>; <em>trail</em> por <strong>EMA21 M15</strong>.</li>
+</ul>
+<hr />
+<h2>7) Cores &amp; organização (para não te perderes)</h2>
+<ul>
+<li><strong>Estrutural (D1/H4)</strong>: caixas <strong>cinza</strong>.  </li>
+<li><strong>Intraday (H1/M15)</strong>: caixas <strong>azul</strong>.  </li>
+<li><strong>Sessão (VWAP/OR)</strong>: <strong>roxo</strong> / <strong>laranja</strong>.  </li>
+<li><strong>POC/VA</strong>: <strong>vermelho</strong> (POC), <strong>verde</strong> (VAH), <strong>amarelo</strong> (VAL).  </li>
+<li><strong>Anotações</strong>: usa setas e <em>labels</em> curtas (ex.: “BoS↑ H1”, “Reclaim VWAP”).</li>
+</ul>
+<hr />
+<h2>8) Erros que custam caro</h2>
+<ul>
+<li>Desenhar <strong>demais</strong> (paralisia).  </li>
+<li>Operar <strong>no meio</strong> do range.  </li>
+<li>Ignorar <strong>Open</strong> e <strong>YH/YL</strong>.  </li>
+<li>Confundir <strong>poke</strong> com <strong>aceitação</strong>.  </li>
+<li>Entrar <strong>sem reteste</strong> (FOMO).  </li>
+<li>SL escondido <strong>dentro</strong> do nível (leva sweep).</li>
+</ul>
+<hr />
+<h3>Conclusão</h3>
+<p>O teu gráfico deve parecer um <strong>mapa limpo</strong>: 2–3 <strong>zonas que importam</strong>, 1–2 <strong>linhas que guiam</strong>, e <strong>rótulos de estrutura</strong> que te dizem quando <strong>continua</strong> (BoS) ou <strong>vira</strong> (CHoCH). O resto é ruído. Marca, espera o <strong>retest</strong>, executa com <strong>RRR ≥ 2.5</strong> — e regista tudo no <strong>diário</strong>.</p>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="article-sidebar">
+    <!-- Related articles -->
+    {% if related_html %}
+    <div class="sidebar-block">
+      <div class="sidebar-label">Artigos Relacionados</div>
+      <div class="sidebar-related">
+        {{ related_html }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Share block -->
+    <div class="sidebar-block">
+      <div class="sidebar-label">Partilhar</div>
+      <div class="sidebar-share">
+        <button class="share-option" onclick="copyArticleLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Copiar link
+        </button>
+        <button class="share-option" onclick="shareTwitter('O Mapa do Gráfico — O que Marcar, Quando e Porquê (PT‑PT)')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"/>
+          </svg>
+          Twitter/X
+        </button>
+        <button class="share-option" onclick="shareLinkedIn()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ── References ───────────────────────────────────────── -->
+{% if references %}
+<section class="article-references">
+  <div class="references-title">Referências</div>
+  <ul class="references-list">
+    
+  </ul>
+</section>
+{% endif %}
+
+<!-- ── Related Articles ────────────────────────────────── -->
+<section class="related-section">
+  <div class="related-title">Artigos Relacionados</div>
+  <div class="related-grid">
+    {{ related_html }}
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">Confluência</span>
+      <span class="footer-copy">© 2026 Sérgio L. Batalha — PT-PT</span>
+      <div class="footer-links">
+        <a href="../sobre.html">Sobre</a>
+        <a href="../index.html">Artigos</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Toast ───────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <span class="dot"></span>
+  <span id="toastMsg">Link copiado</span>
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>
